@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="AI 추천 교차검증·출처 감사 법정 — 비교 리뷰를 쓰는 에디터와 결제 직전 꼼꼼한 구매자를 위해, 6개 AI의 실제 추천이 독립적인 합의인지 특정 사이트를 베낀 에코(쏠림)인지 인용 도메인 단위로 감사합니다. GenRank.com 주간 데이터 기반.">
-<title>🔎 AI 추천 교차검증·출처 감사 법정 — AI Jury Verdict</title>
+<meta name="description" content="AI 출처 에코 감사관 — 비교 리뷰를 쓰는 에디터와 결제 직전 꼼꼼한 구매자를 위해, AI 답변에 붙은 인용 출처(citations)를 도메인 단위로 감사해 출처 독립성 지수·주간 급변 이상치·블라인드 근거를 검증합니다. GenRank.com 주간 데이터 기반.">
+<title>🔎 AI 출처 에코 감사관 — 인용 편향·주간 급변·블라인드 근거 검증기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
@@ -16,19 +16,19 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <span class="brand-seal" aria-hidden="true">AI<span>6</span></span>
+      <span class="brand-seal" aria-hidden="true">출처</span>
       <div class="brand-text">
-        <strong>AI 추천 교차검증·출처 감사 법정</strong>
-        <span>AI JURY VERDICT · SOURCE AUDIT</span>
+        <strong>AI 출처 에코 감사관</strong>
+        <span>SOURCE ECHO AUDITOR · 인용 편향 · 주간 급변 · 블라인드 검증</span>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="주요 화면">
       <button type="button" class="tab is-active" role="tab" id="tab-audit" aria-selected="true" aria-controls="view-audit" data-tab="audit">🔎 출처 감사</button>
       <button type="button" class="tab" role="tab" id="tab-wow" aria-selected="false" aria-controls="view-wow" data-tab="wow">📡 주간 급변</button>
-      <button type="button" class="tab" role="tab" id="tab-blind" aria-selected="false" aria-controls="view-blind" data-tab="blind">🎭 블라인드 판결</button>
-      <button type="button" class="tab" role="tab" id="tab-verdict" aria-selected="false" aria-controls="view-verdict" data-tab="verdict">⚖️ 평결·대결</button>
-      <button type="button" class="tab" role="tab" id="tab-hall" aria-selected="false" aria-controls="view-hall" data-tab="hall">🏆 명예의 전당</button>
+      <button type="button" class="tab" role="tab" id="tab-blind" aria-selected="false" aria-controls="view-blind" data-tab="blind">🎭 블라인드 검증</button>
+      <button type="button" class="tab" role="tab" id="tab-rank" aria-selected="false" aria-controls="view-rank" data-tab="rank">📊 독립성 순위</button>
     </nav>
+    <span class="week-tag" id="weekTag">측정 주: <span class="js-week">2026-12-20</span></span>
     <a class="src-link" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">출처: GenRank.com ↗</a>
   </div>
 </header>
@@ -54,153 +54,79 @@
 
   <section class="hero" id="hero">
     <div class="hero-inner">
-      <p class="hero-kicker">발행 직전 · 결제 직전 — AI 추천 출처 감사 · 교차검증</p>
+      <p class="hero-kicker">발행 직전 · 결제 직전 — AI 답변의 인용 출처 감사</p>
       <h1>AI가 추천한 이유,<br>출처부터 감사하세요.</h1>
       <p class="hero-sub">
         비교 리뷰·추천 콘텐츠를 쓰는 <b>에디터·블로거</b>와, 광고·바이럴에 휘둘리지 않고 근거 원문까지 따지는 <b>꼼꼼한 구매자</b>가
-        <b>발행·결제 직전</b> 여는 <b>「AI 추천 교차검증·출처 감사 법정」</b>입니다.<br class="br-wide">
-        GenRank.com이 매주 측정한 6개 AI(네이버 AI 2명 + 글로벌 AI 4명)의 실제 답변 기록에서
-        <b>① 같은 사이트를 베껴 쓴 출처 에코인지</b>(출처 독립성 지수), <b>② 이번 주 갑자기 튀어오른 이상 급변인지</b>, <b>③ 브랜드·진영을 가린 블라인드 근거</b>로는 어느 답이 더 설득력 있는지를 먼저 판정합니다.
-        AI 6곳의 추천이 갈리는지 보는 평결·맞대결은 보조 도구로 함께 제공합니다.
+        <b>발행·결제 직전</b> 여는 <b>「AI 출처 에코 감사관」</b>입니다.<br class="br-wide">
+        GenRank.com이 매주 측정한 6개 AI(측정 주 <span class="js-week">2026-12-20</span>)의 실제 답변에 붙은 <b>인용 출처(citations)</b>를 도메인 단위로 감사해
+        <b>① 같은 사이트를 베껴 쓴 출처 에코인지</b>(출처 독립성 지수), <b>② 이번 주 갑자기 튀어오른 이상 급변인지</b>, <b>③ 이름을 가려도 근거와 인용 도메인이 타당한지</b>를 검증합니다.
       </p>
       <p class="hero-old">
         <b>지금까지는</b> 여러 AI에 같은 질문을 던져 답을 눈으로 비교하거나, 검색 상위 블로그·광고성 리뷰를 그대로 옮겨 적었습니다.
-        <b>이 앱은</b> “AI 6곳의 추천이 같은가”를 견주는 데 그치지 않고, <b>그 추천이 어느 출처에서 왔는지(인용 도메인)</b>와 <b>이번 주 갑자기 움직였는지</b>, <b>이름을 가려도 근거가 설득력 있는지</b>까지 감사합니다.
+        <b>이 앱은</b> AI들이 실제로 <b>어느 도메인을 인용했는지</b>를 모아 ‘독립 출처 교차검증’인지 ‘특정 도메인 쏠림(에코)’인지 10초 만에 지수로 보여 주고,
+        이번 주 갑자기 순위가 튀어오른 브랜드를 바이럴·캠페인 의심 신호와 함께 포착하며, 브랜드·AI 이름을 가린 채 근거와 인용 도메인만으로 판단하는 훈련까지 제공합니다.
       </p>
       <div class="hero-band" aria-label="누가 언제 여는가">
-        <div class="hb"><b>📝 비교 리뷰를 쓰는 에디터·블로거</b><span>글을 발행하기 직전, “이 추천이 AI 6곳의 진짜 합의인지, 한두 사이트를 베낀 에코인지” 출처부터 확인합니다.</span></div>
-        <div class="hb"><b>💳 결제 직전 꼼꼼한 구매자</b><span>사기 전에 “AI가 추천한 이유가 독립적인 근거인지, 이번 주 갑자기 튀어오른 브랜드인지” 점검합니다.</span></div>
-        <div class="hb"><b>🎭 선입견을 빼고 근거를 비교하려는 분</b><span>브랜드와 AI 정체를 가린 6개 답변 중 더 설득력 있는 답을 먼저 고르고, 그다음에 정체를 확인합니다.</span></div>
+        <div class="hb"><b>📝 비교 리뷰를 쓰는 에디터·블로거</b><span>글을 발행하기 직전, “이 AI 추천이 독립적인 근거인지, 한두 사이트를 베낀 에코인지” 출처부터 확인합니다.</span></div>
+        <div class="hb"><b>💳 결제 직전 꼼꼼한 구매자</b><span>사기 전에 “이 브랜드가 어느 출처에서 추천됐고, 이번 주 갑자기 튀어오른 바이럴은 아닌지” 점검합니다.</span></div>
+        <div class="hb"><b>🎭 선입견 없이 근거를 검증하려는 분</b><span>브랜드명과 AI 이름을 가린 답변의 근거 문장·인용 도메인만 보고 더 타당한 근거를 고른 뒤 정체를 확인합니다.</span></div>
       </div>
       <div class="hero-stats" id="heroStats" aria-label="데이터 규모"></div>
     </div>
   </section>
 
-  <!-- ============ 평결 법정 (보조 도구: A vs B · 전체 평결) ============ -->
-  <section class="view is-hidden" id="view-verdict" role="tabpanel" aria-labelledby="tab-verdict">
-    <div class="setup card" id="setup">
-      <div class="setup-row">
-        <div class="setup-label">사건 주제 <span class="setup-hint">인기 주제</span></div>
-        <div class="preset-chips" id="presetChips" role="group" aria-label="인기 결정 주제"></div>
-      </div>
-      <div class="setup-row setup-search-row">
-        <label class="sr-only" for="catSearch">카테고리 검색</label>
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input id="catSearch" type="search" placeholder="60개 카테고리 검색 — 예: 신용카드, 영화, 장난감, 항공사…" autocomplete="off">
-          <div class="suggest" id="suggest" hidden></div>
-        </div>
-        <label class="sr-only" for="catSelect">전체 카테고리</label>
-        <select id="catSelect" class="select select-cat"></select>
-      </div>
-
-      <div class="setup-divider" role="presentation"></div>
-
-      <div class="setup-row setup-mode-row">
-        <div class="mode-toggle" role="group" aria-label="평결 모드">
-          <button type="button" class="mode-btn" id="modeVs" data-mode="vs">⚔️ A vs B 맞대결</button>
-          <button type="button" class="mode-btn is-active" id="modeAll" data-mode="all">🏛️ 카테고리 전체 평결</button>
-        </div>
-        <div class="vs-picker" id="vsPicker">
-          <label class="sr-only" for="brandA">브랜드 A</label>
-          <select id="brandA" class="select"></select>
-          <span class="vs-mark">VS</span>
-          <label class="sr-only" for="brandB">브랜드 B</label>
-          <select id="brandB" class="select"></select>
-          <button type="button" class="btn btn-ghost" id="btnRandom" title="상위권에서 무작위 대결">🎲 랜덤</button>
-        </div>
-      </div>
-
-      <div class="setup-divider" role="presentation"></div>
-
-      <div class="setup-row setup-weight-row">
-        <div class="weight-head">
-          <div class="setup-label">배심원 구성 <span class="setup-hint">내 취향 가중치</span></div>
-          <div class="weight-readout" id="weightReadout" aria-live="polite"></div>
-        </div>
-        <div class="weight-controls">
-          <div class="weight-slider-wrap">
-            <span class="weight-end weight-end-left"><b>글로벌 AI</b> 4명<br><small>GPT · Claude · Gemini · 구글</small></span>
-            <input id="weightSlider" type="range" min="0" max="100" step="5" value="50" aria-label="네이버 AI 비중 (%)">
-            <span class="weight-end weight-end-right"><b>네이버 AI</b> 2명<br><small>네이버 브리핑 · 네이버 AI탭</small></span>
-          </div>
-          <div class="weight-presets" role="group" aria-label="가중치 프리셋">
-            <button type="button" class="chip" data-w="10">글로벌 기준파</button>
-            <button type="button" class="chip" data-w="50">균형 평결</button>
-            <button type="button" class="chip" data-w="90">한국 로컬 실사용파</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="case-head" id="caseHead"></div>
-    <div class="stage" id="stage" aria-live="polite"></div>
-    <div class="witness card" id="witness"></div>
-  </section>
-
-  <!-- ============ 출처 감사 (기본 화면) ============ -->
+  <!-- ============ ① 출처 에코 감사 (기본 화면) ============ -->
   <section class="view" id="view-audit" role="tabpanel" aria-labelledby="tab-audit">
     <div class="audit-head">
-      <p class="audit-kicker">AI 추천 교차검증 · CITATION ECHO AUDIT</p>
-      <h2>🔎 출처 감사 — AI 추천이 진짜 합의인지, 베낀 출처인지</h2>
-      <p>6개 AI가 같은 질문에 답하면서 <b>인용한 도메인</b>을 집계합니다. 한 사이트에 쏠리면 ‘특정 도메인 쏠림(에코 주의)’, 여러 출처로 흩어지면 ‘독립 출처 교차검증’입니다. 비교 리뷰를 발행하거나 결제하기 전에, 그 추천이 어디서 왔는지 확인하세요.</p>
+      <p class="audit-kicker">CITATION ECHO AUDIT · 인용 출처 에코 감사</p>
+      <h2>🔎 출처 에코 감사 — 이 AI 답변은 한두 사이트를 베껴 온 에코인가</h2>
+      <p>6개 AI가 같은 질문에 답하면서 <b>실제로 인용한 웹 도메인(citations)</b>을 집계합니다. 한 사이트에 쏠리면 ‘특정 도메인 쏠림(에코 주의)’, 여러 출처로 흩어지면 ‘독립 출처 교차검증 우수’입니다. <b>측정 주: <span class="js-week">2026-12-20</span></b> · 비교 리뷰를 발행하거나 결제하기 전에, 이 추천이 어디서 왔는지 확인하세요.</p>
     </div>
     <div class="audit-picker" id="auditPicker" role="group" aria-label="감사할 주제"></div>
     <div id="auditBody" class="audit-body" aria-live="polite"></div>
   </section>
 
-  <!-- ============ 주간 급변 (WoW Anomaly Radar) ============ -->
+  <!-- ============ ② 주간 급변 이상치 레이더 ============ -->
   <section class="view is-hidden" id="view-wow" role="tabpanel" aria-labelledby="tab-wow">
     <div class="audit-head">
-      <p class="audit-kicker">주간 급변 감지 · WoW ANOMALY RADAR</p>
-      <h2>📡 이번 주 갑자기 튀어오른 브랜드</h2>
-      <p>GenRank 공식 주간 순위의 <b>전주(2026-12-13) 대비 이번 주(2026-12-20) 변동이 ±5위 이상</b>인 브랜드를 60개 카테고리에서 모았습니다. 갑자기 튀어오른 브랜드는 그 주의 바이럴·캠페인·신제품 이슈로 언급이 일시적으로 몰렸을 수 있으니, 결제하거나 리뷰에 쓰기 전에 4주 언급률과 인용 출처를 함께 확인하세요.</p>
+      <p class="audit-kicker">WEEKLY ANOMALY RADAR · 주간 급변 이상치 레이더</p>
+      <h2>📡 이번 주 갑자기 튀어오른 브랜드 — 이상 변동 76건</h2>
+      <p>GenRank 주간 순위의 <b>전주(2026-12-13) → 이번 주(2026-12-20)</b> 변동이 <b>±5위 이상</b>인 브랜드를 60개 카테고리에서 모았습니다. <b>측정 주: <span class="js-week">2026-12-20</span></b> · 단일 AI 쏠림, ±10위 이상 대폭 변동, 전주 15위 밖 진입 같은 <b>일시적 바이럴·캠페인 개입 의심 신호</b>를 함께 표시하니, 결제하거나 리뷰에 쓰기 전에 근거를 확인하세요.</p>
     </div>
     <div id="wowBody" class="audit-body" aria-live="polite"></div>
   </section>
 
-  <!-- ============ 블라인드 근거 판결 ============ -->
+  <!-- ============ ③ 블라인드 근거 원문 검증 ============ -->
   <section class="view is-hidden" id="view-blind" role="tabpanel" aria-labelledby="tab-blind">
     <div class="audit-head">
-      <p class="audit-kicker">블라인드 근거 판결 · BLIND WITNESS TEST</p>
-      <h2>🎭 브랜드와 AI 이름을 가리고, 근거만 보세요.</h2>
-      <p>6개 AI의 실제 근거 문장에서 <b>브랜드 이름과 AI 정체·진영을 가렸습니다.</b> 근거와 인용 도메인만 읽고 <b>가장 설득력 있는 답변 하나</b>를 먼저 고르면, 마지막에 어느 AI의 어떤 브랜드 추천이었는지 공개됩니다. 선입견 없이 근거의 힘을 비교해 보세요.</p>
+      <p class="audit-kicker">BLIND EVIDENCE VERIFICATION · 블라인드 근거 원문 검증</p>
+      <h2>🎭 브랜드와 AI 이름을 가리고, 근거와 인용 도메인만 보세요.</h2>
+      <p>AI 답변에서 <b>브랜드·서비스 이름과 AI 정체를 모두 가렸습니다.</b> 답변 근거 문장과 <b>인용 도메인 다양성</b>만 보고 가장 타당한 근거 하나를 고르면, 마지막에 어느 AI의 어떤 브랜드 추천이었는지 공개됩니다. 선입견 없이 근거를 검증하는 팩트체크 훈련 도구입니다. <b>측정 주: <span class="js-week">2026-12-20</span></b></p>
     </div>
-    <div class="audit-picker" id="blindPicker" role="group" aria-label="블라인드 테스트 주제"></div>
+    <div class="audit-picker" id="blindPicker" role="group" aria-label="블라인드 검증 주제"></div>
     <div id="blindBody" class="blind-body" aria-live="polite"></div>
   </section>
 
-  <!-- ============ 명예의 전당 ============ -->
-  <section class="view is-hidden" id="view-hall" role="tabpanel" aria-labelledby="tab-hall">
-    <div class="hall-head">
-      <h2>AI 분열 명예의 전당</h2>
-      <p>60개 카테고리 중 <b>6명의 AI가 가장 한목소리인 곳</b>과 <b>가장 의견이 갈리는 곳</b>입니다. 카드를 누르면 바로 그 법정으로 이동합니다.</p>
+  <!-- ============ ④ 출처 독립성 순위 + 주간 급변 이상치 요약 ============ -->
+  <section class="view is-hidden" id="view-rank" role="tabpanel" aria-labelledby="tab-rank">
+    <div class="audit-head">
+      <p class="audit-kicker">SOURCE INDEPENDENCE RANKING · 출처 독립성 순위</p>
+      <h2>📊 출처 독립성 순위 — 인기 주제 10곳, 인용 출처가 가장 분산된 주제는</h2>
+      <p>원문 응답과 인용 출처가 공개된 인기 주제 10곳을 <b>출처 독립성 지수</b> 순으로 정렬했습니다. 지수가 높을수록 여러 사이트를 근거로 삼은 독립 교차검증, 낮을수록 특정 사이트 쏠림(에코 주의)입니다. <b>측정 주: <span class="js-week">2026-12-20</span></b></p>
     </div>
-    <div class="hall-cols">
-      <div class="hall-col">
-        <h3>🏆 만장일치 명예의 전당 <small>TOP 5</small></h3>
-        <div id="hallUnanimous" class="hall-list"></div>
-      </div>
-      <div class="hall-col">
-        <h3>⚡ 분열 명예의 전당 <small>TOP 5</small></h3>
-        <div id="hallSplit" class="hall-list"></div>
-      </div>
-    </div>
-    <div class="hall-all card">
-      <h3>전체 60개 카테고리 — 만장일치·분열 지수</h3>
-      <div class="hall-table" id="hallTable"></div>
-    </div>
+    <div id="rankBody" class="audit-body" aria-live="polite"></div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <span class="brand-seal small" aria-hidden="true">AI<span>6</span></span>
-      <div><strong>AI 추천 교차검증·출처 감사 법정</strong> <span>AI Jury Verdict · MIT License</span></div>
+      <span class="brand-seal small" aria-hidden="true">출처</span>
+      <div><strong>AI 출처 에코 감사관</strong> <span>Source Echo Auditor · MIT License</span></div>
     </div>
-    <p class="footer-attrib"><b>출처: GenRank.com</b> — <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">genrank.com</a> 주간 인덱스 API v2 데이터를 출처 표기와 함께 사용합니다.</p>
-    <p class="footer-note">이 앱의 지지율·순위·출처 독립성 지수·주간 급변 표시는 GenRank.com이 공개한 언급 횟수(mentions/trials)와 인용 출처(citations), 전주 순위(previous_rank)를 바탕으로 이 앱이 재계산한 분석이며, GenRank.com의 공식 순위가 아닙니다. 슬라이더로 바꾼 가중 순위는 이용자 설정에 따른 결과입니다. 개별 브랜드에 대한 추천이나 후원을 의미하지 않습니다.</p>
+    <p class="footer-attrib"><b>출처: GenRank.com</b> — <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">genrank.com</a> 주간 인덱스 API v2 데이터 · <b id="footerWeek">측정 주: 2026-12-20</b></p>
+    <p class="footer-note">이 앱의 출처 독립성 지수·도메인 분포·주간 급변 표시는 GenRank.com이 공개한 인용 출처(citations)와 전주 순위(previous_rank)·언급 횟수(mentions/trials)를 바탕으로 이 앱이 재계산한 분석이며, GenRank.com의 공식 순위·공식 판정이 아닙니다. 개별 브랜드에 대한 추천이나 후원을 의미하지 않습니다.</p>
     <p class="footer-meta" id="footerMeta"></p>
   </div>
 </footer>

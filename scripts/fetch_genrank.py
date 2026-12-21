@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GenRank API v2 데이터 수집 스크립트 — 「AI 배심원 판결기 (AI Jury Verdict)」
+"""GenRank API v2 데이터 수집 스크립트 — 「AI 출처 에코 감사관 (Source Echo Auditor)」
 
 사용법:
     export GENRANK_API_KEY=...      # 또는 볼트 named secret (셸에서 이름으로 참조)
@@ -41,10 +41,10 @@ _stats = {"live": 0, "cache": 0, "retries": 0}
 
 # --------------------------------------------------------------------------
 # 선정 카테고리 (~60개): 일상 소비·결정·비교가 재미있는 대표 카테고리.
-# 앞의 10개는 '인기 결정 주제'로, 질문/발언록(배심원 발언) 데이터를 함께 수집한다.
+# 앞의 10개는 '인기 결정 주제'로, 질문/원문 응답(인용 출처) 데이터를 함께 수집한다.
 # --------------------------------------------------------------------------
 SELECTED: list[tuple[str, str, str]] = [
-    # (key, 짧은 표시명, 대분류 그룹) — 앞의 10개는 인기 프리셋 + 배심원 발언록 수집 대상
+    # (key, 짧은 표시명, 대분류 그룹) — 앞의 10개는 인기 프리셋 + 원문 응답(인용 출처) 수집 대상
     ("services-restaurant-brands", "외식 프랜차이즈", "외식·카페"),
     ("software-entertainment-videostreaming", "영상 스트리밍", "미디어·콘텐츠"),
     ("services-financial-creditcards", "신용카드", "금융"),
@@ -207,7 +207,7 @@ def cmd_fetch_cats(args):
     print(f"done: {len(sel)} categories; stats={_stats}", file=sys.stderr)
 
 
-# 대표 질문 1건 선정: 카테고리 순위(브랜드 평결)와 가장 잘 맞는 일반 질문을 우선한다.
+# 대표 질문 1건 선정: 카테고리 순위와 가장 잘 맞는 일반 질문을 우선한다.
 WITNESS_PICK: dict[str, str] = {
     "services-restaurant-brands": "restaurant-brands-best-general",
     "software-entertainment-videostreaming": "video-streaming-apps-ko",
@@ -329,7 +329,7 @@ def cmd_build(_args):
             "score": r.get("score"),
         } for r in rankings.get("rankings", [])]
 
-        # 질문 + 배심원 발언록 (상위 10개만)
+        # 질문 + 원문 응답·인용 출처 (상위 10개만)
         questions_out = []
         witness = None
         q_data_path = _cache_path(f"/categories/{key}/questions", {"language": LANG, "limit": 3})
