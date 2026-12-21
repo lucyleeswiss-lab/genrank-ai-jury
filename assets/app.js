@@ -49,7 +49,7 @@
   const STATS = {};
 
   const state = {
-    tab: 'verdict',   // verdict | audit | blind | hall
+    tab: 'audit',     // audit(기본) | wow | blind | verdict | hall
     cat: 'services-restaurant-brands',
     mode: 'all',   // 'vs' | 'all'
     a: null,       // slug
@@ -57,6 +57,7 @@
     w: 50,         // 네이버 AI 비중 (%)
     brandQuery: '',    // 전체 평결 브랜드 필터 (0건 빈 상태 테스트용)
     wowOnly: false,    // 주간 급변(±ANOM위 이상) 브랜드만 보기
+    wowQuery: '',      // 주간 급변 탭 전역 필터
     blindPick: null,   // 블라인드 테스트에서 고른 답변의 model_id
     blindOrder: null,  // 섞인 답변 순서(model_id 배열)
     blindCat: null,    // blindOrder가 만들어진 카테고리 key
@@ -969,6 +970,81 @@
       <p class="audit-note">발췌는 GenRank.com이 공개한 6개 AI 원문 응답(최대 180자)이며, 브랜드명은 이 카테고리 상위 15개 브랜드와 응답별 추천 엔티티 이름을 기준으로 가렸습니다. 순서는 주제별로 고정된 난수 시드로 섞었습니다. · <a href="https://www.genrank.com/ko-kr/q/${encodeURIComponent(w.question.slug)}" target="_blank" rel="noopener">GenRank에서 질문 원본 보기 ↗</a></p>`;
   }
 
+  /* ------------------------------ 주간 급변 탭 (전역 WoW 레이더) ------------------------------ */
+  function globalAnomalies() {
+    const out = [];
+    CATS.forEach((cat) => {
+      const st = STATS[cat.key];
+      if (!st) return;
+      st.rows.forEach((r) => {
+        if (r.rankDelta != null && Math.abs(r.rankDelta) >= ANOM) out.push({ cat, r });
+      });
+    });
+    return out;
+  }
+
+  function wowRowHtml(item) {
+    const cat = item.cat, r = item.r;
+    const up = r.rankDelta > 0;
+    return `<div class="wow-row">
+      <div class="wr-delta ${up ? 'up' : 'down'}">${up ? '▲' + r.rankDelta : '▼' + (-r.rankDelta)}<small>${r.prevRank}→${r.officialRank}위</small></div>
+      <div class="wr-main">
+        <div class="wr-name-line"><span class="wr-name">${esc(r.name)}</span><span class="badge ${r.badge.cls}">${r.badge.label}</span><span class="badge ${up ? 'badge-spike' : 'badge-drop'}">📡 ${up ? '급등' : '급락'} ${up ? '▲' + r.rankDelta : '▼' + (-r.rankDelta)}</span></div>
+        <div class="wr-meta">${esc(cat.short)} · 공식 ${r.officialRank}위 · 가중 지지율 <b>${pct1(r.wRate)}%</b> · 네이버 ${pct1(r.nRate)}% / 글로벌 ${pct1(r.gRate)}% · 전체 언급 ${r.mentions}/${r.trials}</div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-wow-cat="${esc(cat.key)}" title="${esc(cat.short)} 평결에서 이 급변만 보기">평결에서 보기 →</button>
+    </div>`;
+  }
+
+  function renderWowList() {
+    const listEl = $('#wowList'); if (!listEl) return;
+    const q = state.wowQuery.trim().toLowerCase();
+    const all = globalAnomalies();
+    const filtered = all.filter((it) => !q || it.r.name.toLowerCase().includes(q) || it.cat.short.toLowerCase().includes(q) || it.cat.name.toLowerCase().includes(q));
+    const ups = filtered.filter((it) => it.r.rankDelta > 0).sort((a, b) => b.r.rankDelta - a.r.rankDelta);
+    const downs = filtered.filter((it) => it.r.rankDelta < 0).sort((a, b) => a.r.rankDelta - b.r.rankDelta);
+    const cnt = $('#wowCount'); if (cnt) cnt.textContent = `표시 ${filtered.length} / ${all.length}건`;
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty-state" id="wowEmpty" role="status">
+        <span class="es-icon" aria-hidden="true">🔍</span>
+        <b>조건에 맞는 급변 브랜드가 없습니다. (0건)</b>
+        <p>${q ? `검색어 “${esc(state.wowQuery.trim())}”와 일치하는 브랜드·카테고리가 이번 주 ±${ANOM}위 이상 급변 목록(${all.length}건)에 없습니다.` : `이번 주 ±${ANOM}위 이상 급변한 브랜드가 없습니다.`}</p>
+        <div class="es-actions"><button type="button" class="btn btn-gold btn-sm" id="btnWowReset">↺ 필터 초기화</button></div>
+      </div>`;
+      return;
+    }
+    listEl.innerHTML = `<div class="wow-panel"><h3>▲ 급등 ${ups.length}건 <small>전주보다 순위가 올라간 브랜드</small></h3><div class="wow-list">${ups.length ? ups.map(wowRowHtml).join('') : '<div class="wow-none">조건에 맞는 급등 브랜드가 없습니다.</div>'}</div></div>
+      <div class="wow-panel"><h3>▼ 급락 ${downs.length}건 <small>전주보다 순위가 내려간 브랜드</small></h3><div class="wow-list">${downs.length ? downs.map(wowRowHtml).join('') : '<div class="wow-none">조건에 맞는 급락 브랜드가 없습니다.</div>'}</div></div>`;
+  }
+
+  function renderWow() {
+    const body = $('#wowBody'); if (!body) return;
+    const all = globalAnomalies();
+    const catsWith = new Set(all.map((x) => x.cat.key));
+    const topUp = [...all].sort((a, b) => b.r.rankDelta - a.r.rankDelta)[0];
+    const topDown = [...all].sort((a, b) => a.r.rankDelta - b.r.rankDelta)[0];
+    body.innerHTML = `
+      <div class="audit-stats">
+        <div class="as-box"><div class="as-k">이번 주 ±${ANOM}위 이상 급변</div><div class="as-v">${all.length}<small style="font-size:.72rem">건</small></div><div class="as-s">60개 카테고리 상위 15개 브랜드 기준</div></div>
+        <div class="as-box"><div class="as-k">급변이 나온 카테고리</div><div class="as-v">${catsWith.size}<small style="font-size:.72rem">/ 60곳</small></div><div class="as-s">나머지 ${Math.max(CATS.length - catsWith.size, 0)}개 카테고리는 급변 없음</div></div>
+        <div class="as-box"><div class="as-k">최대 급등</div><div class="as-v is-text">${topUp ? esc(topUp.r.name) : '-'}</div><div class="as-s">${topUp ? esc(topUp.cat.short) + ' · ' + topUp.r.prevRank + '위 → ' + topUp.r.officialRank + '위 (▲' + topUp.r.rankDelta + ')' : ''}</div></div>
+        <div class="as-box"><div class="as-k">최대 급락</div><div class="as-v is-text">${topDown ? esc(topDown.r.name) : '-'}</div><div class="as-s">${topDown ? esc(topDown.cat.short) + ' · ' + topDown.r.prevRank + '위 → ' + topDown.r.officialRank + '위 (▼' + (-topDown.r.rankDelta) + ')' : ''}</div></div>
+      </div>
+      <div class="wow-radar" id="wowRadarGlobal">
+        <div class="wow-head">
+          <h3>📡 전역 주간 급변 목록 <small>ALL CATEGORIES</small></h3>
+          <span>지난 주 ${esc(DATA.previous_week || '-')} → 이번 주 ${esc(DATA.week_start)} · 공식 순위 기준 · ±${ANOM}위 이상</span>
+        </div>
+        <div class="brand-filter-bar">
+          <label class="sr-only" for="wowQuery">브랜드·카테고리 필터</label>
+          <input id="wowQuery" type="search" placeholder="브랜드·카테고리 필터 — 예: 신한, 청소기 (0건이면 초기화 버튼)" value="${esc(state.wowQuery)}" autocomplete="off">
+          <span class="bf-count" id="wowCount" aria-live="polite"></span>
+        </div>
+      </div>
+      <div id="wowList" class="wow-groups"></div>`;
+    renderWowList();
+  }
+
   /* ------------------------------ 렌더 오케스트레이션 ------------------------------ */
   function render() {
     $$('.view').forEach((v) => v.classList.add('is-hidden'));
@@ -979,11 +1055,12 @@
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    $('#hero').classList.toggle('is-hidden', state.tab !== 'verdict');
+    $('#hero').classList.toggle('is-hidden', state.tab === 'hall');
 
     syncUrl();
     if (state.tab === 'hall') { renderHall(); return; }
     if (state.tab === 'audit') { renderAudit(); return; }
+    if (state.tab === 'wow') { renderWow(); return; }
     if (state.tab === 'blind') { renderBlind(); return; }
 
     const cat = CATMAP[state.cat];
@@ -1382,7 +1459,7 @@
   /* ------------------------------ URL · 토스트 ------------------------------ */
   function syncUrl() {
     const p = new URLSearchParams();
-    if (state.tab !== 'verdict') p.set('tab', state.tab);
+    if (state.tab !== 'audit') p.set('tab', state.tab);
     p.set('cat', state.cat);
     if (state.tab === 'verdict') {
       if (state.mode === 'vs') {
@@ -1401,7 +1478,9 @@
   function parseUrl() {
     const p = new URLSearchParams(location.search);
     const tab = p.get('tab');
-    if (tab === 'hall' || tab === 'audit' || tab === 'blind') state.tab = tab;
+    if (tab === 'hall' || tab === 'audit' || tab === 'blind' || tab === 'wow' || tab === 'verdict') state.tab = tab;
+    // 예전 딥링크(?cat=…&mode=vs&a=…&b=…)는 평결·대결 화면으로 연다
+    else if (p.get('mode') || p.get('a') || p.get('b')) state.tab = 'verdict';
     const cat = p.get('cat');
     if (cat && CATMAP[cat]) state.cat = cat;
     if (p.get('mode') === 'vs') state.mode = 'vs';
@@ -1588,6 +1667,19 @@
       if (e.target.closest('#btnAuditReset')) { const f = auditedCats()[0]; if (f) state.cat = f.key; render(); return; }
       const chip = e.target.closest('button[data-cat]');
       if (chip) { selectCategory(chip.dataset.cat); return; }
+    });
+
+    // 주간 급변 탭 (전역 레이더)
+    $('#view-wow').addEventListener('click', (e) => {
+      const catBtn = e.target.closest('[data-wow-cat]');
+      if (catBtn) {
+        state.cat = catBtn.dataset.wowCat; state.mode = 'all'; state.wowOnly = true; state.brandQuery = ''; state.tab = 'verdict';
+        render(); window.scrollTo({ top: 0, behavior: 'auto' }); return;
+      }
+      if (e.target.closest('#btnWowReset')) { state.wowQuery = ''; render(); return; }
+    });
+    $('#view-wow').addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'wowQuery') { state.wowQuery = e.target.value; renderWowList(); }
     });
 
     // 블라인드 근거 판결 탭

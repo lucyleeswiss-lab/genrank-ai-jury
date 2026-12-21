@@ -104,24 +104,52 @@ def main():
         page.on("requestfailed", lambda r: failed_local.append(r.url) if "127.0.0.1" in r.url else None)
 
         page.goto(BASE + "/index.html", wait_until="networkidle")
-        page.wait_for_selector(".verdict-card", timeout=8000)
+        page.wait_for_selector("#auditVerdict", timeout=8000)
 
-        # 1. 초기 화면 + 새 정체성
-        check("초기 렌더: 전체 평결 카드", page.locator(".verdict-card").count() == 1, page.inner_text(".vc-title"))
+        # 1. 초기 화면(기본 탭 = 출처 감사) + 새 정체성
+        check("초기 렌더(기본 탭): 출처 감사 화면", page.locator("#auditVerdict").count() == 1 and page.locator("#view-audit").is_visible() and "79" in page.inner_text("#echoIndependence"), page.inner_text("#echoLevel"))
         check("페이지 제목 = 교차검증·출처 감사 법정", "출처 감사 법정" in page.title(), page.title())
         hero_text = page.inner_text(".hero")
         check("히어로: 쓰는 사람·여는 순간·기존 대비·개선점 문구",
-              all(k in hero_text for k in ["에디터", "구매자", "발행", "결제 직전", "지금까지는", "이 앱은"]), hero_text[:120].replace("\n", " "))
+              all(k in hero_text for k in ["에디터", "구매자", "발행", "결제 직전", "지금까지는", "이 앱은"]) and "출처부터 감사" in hero_text, hero_text[:140].replace("\n", " "))
         check("히어로 '누가·언제' 카드 3개", page.locator(".hero-band .hb").count() == 3)
+        check("상단 출처 링크", page.locator(".topbar .src-link").count() == 1, page.inner_text(".topbar .src-link"))
+        check("하단 출처 문구", "출처: GenRank.com" in page.inner_text(".footer"))
+        check("히어로 통계", "60" in page.inner_text("#heroStats") and "2026-12-20" in page.inner_text("#heroStats"), page.inner_text("#heroStats").replace("\n", " "))
+        check("초기 URL 동기화(기본 탭 audit, cat 쿼리)", "cat=services-restaurant-brands" in page.url and "tab=" not in page.url, page.url)
+        check("상단 탭 5개 (출처 감사·주간 급변·블라인드·평결·명예의 전당)", page.locator(".tabs .tab").count() == 5 and "출처 감사" in page.inner_text(".tabs .tab.is-active"), page.inner_text(".tabs").replace("\n", " | "))
+        page.screenshot(path=str(SHOTS / "01_desktop_home_audit.png"), full_page=True)
+
+        # 1-1. 주간 급변 탭 (전역 WoW 레이더) — 목록·필터·0건 빈 상태·카테고리로 이동
+        page.click("#tab-wow")
+        page.wait_for_selector("#wowList .wow-row")
+        n_wow = page.locator("#wowList .wow-row").count()
+        check("주간 급변 탭: 전역 목록(±5위 이상 76건)", n_wow == 76 and "76" in page.inner_text("#wowCount"), f"{n_wow}건 / {page.inner_text('#wowCount')}")
+        check("주간 급변 탭: 급등·급락 패널 + 최대 급등/급락 요약", page.locator(".wow-panel").count() == 2 and "최대 급등" in page.inner_text("#wowBody") and "최대 급락" in page.inner_text("#wowBody"))
+        check("주간 급변 탭 URL tab=wow", "tab=wow" in page.url, page.url)
+        page.screenshot(path=str(SHOTS / "25_desktop_wow_tab.png"), full_page=True)
+        page.fill("#wowQuery", "청소기")
+        page.wait_for_timeout(200)
+        n_cleaner = page.locator("#wowList .wow-row").count()
+        check("주간 급변 필터 '청소기' → 좁힘", 1 <= n_cleaner < n_wow and page.input_value("#wowQuery") == "청소기", f"{n_cleaner}건")
+        page.fill("#wowQuery", "zzzz없는브랜드")
+        page.wait_for_timeout(200)
+        check("주간 급변 필터 0건 → 빈 상태 + 필터 초기화 버튼", page.locator("#wowEmpty").count() == 1 and "0건" in page.inner_text("#wowEmpty") and page.locator("#btnWowReset").count() == 1, page.inner_text("#wowEmpty").replace("\n", " ")[:90])
+        page.click("#btnWowReset")
+        page.wait_for_selector("#wowList .wow-row")
+        check("주간 급변 필터 초기화 → 76건 복원", page.locator("#wowList .wow-row").count() == 76)
+        page.locator("[data-wow-cat]").first.click()
+        page.wait_for_selector(".brand-row")
+        check("급변 항목 '평결에서 보기' → 해당 카테고리 평결 + 급변만 보기", page.locator("#view-verdict").is_visible() and page.locator("#brandEmpty").count() == 0 and page.locator("#wowOnly").is_checked() and page.locator(".brand-row").count() >= 1, f"rows={page.locator('.brand-row').count()}")
+
+        # 1-2. 평결·대결 탭 — 초기 렌더
+        page.goto(BASE + "/index.html?tab=verdict&cat=services-restaurant-brands&mode=all", wait_until="networkidle")
+        page.wait_for_selector(".verdict-card", timeout=8000)
+        check("평결·대결 탭: 전체 평결 카드", page.locator(".verdict-card").count() == 1 and page.locator("#view-verdict").is_visible(), page.inner_text(".vc-title"))
         check("프리셋 칩 10개", page.locator("#presetChips .pchip").count() == 10)
         check("카테고리 셀렉트 60개", page.locator("#catSelect option").count() == 60, page.locator("#catSelect option").count())
         check("브랜드 행 15개", page.locator(".brand-row").count() == 15)
-        check("상단 출처 링크", page.locator(".topbar .src-link").count() == 1, page.inner_text(".topbar .src-link"))
-        check("하단 출처 문구", "출처: GenRank.com" in page.inner_text(".footer"))
         check("판결 카드 내 GenRank 카테고리 링크", "genrank.com/ko-kr/c/" in page.get_attribute(".case-head a", "href"), page.get_attribute(".case-head a", "href"))
-        check("히어로 통계", "60" in page.inner_text("#heroStats") and "2026-12-20" in page.inner_text("#heroStats"), page.inner_text("#heroStats").replace("\n", " "))
-        check("초기 URL 쿼리 동기화", "cat=services-restaurant-brands" in page.url, page.url)
-        check("상단 탭 4개 (평결·출처 감사·블라인드·명예의 전당)", page.locator(".tabs .tab").count() == 4, page.inner_text(".tabs").replace("\n", " | "))
         page.screenshot(path=str(SHOTS / "01_desktop_all.png"), full_page=True)
 
         # 2. 배심원 발언록 + 에코 감사 요약
@@ -171,7 +199,7 @@ def main():
         check("브랜드 필터 초기화 → 15개·입력 비움", page.locator(".brand-row").count() == 15 and page.input_value("#brandFilter") == "", page.input_value("#brandFilter"))
 
         # 3. A vs B — 만장일치 예시 (외식: 맘스터치 vs 샐러디)
-        page.goto(BASE + "/index.html", wait_until="networkidle")
+        page.goto(BASE + "/index.html?tab=verdict", wait_until="networkidle")
         page.wait_for_selector(".brand-row")
         page.click("#modeVs")
         page.wait_for_selector(".juror")
@@ -311,7 +339,7 @@ def main():
         check("출처 감사 탭: 출처 독립성 지수·등급 표시", page.locator("#echoIndependence").count() == 1 and "79" in page.inner_text("#echoIndependence") and "우수" in page.inner_text("#echoLevel"), page.inner_text("#echoLevel"))
         check("출처 감사: 도메인 분포·AI별 감사 카드", page.locator(".dd-row").count() >= 5 and page.locator(".ai-card").count() == 6, f"domains={page.locator('.dd-row').count()}, ai={page.locator('.ai-card').count()}")
         check("출처 감사: 주제 칩 10개", page.locator("#auditPicker .pchip").count() == 10)
-        check("출처 감사: URL tab=audit", "tab=audit" in page.url, page.url)
+        check("출처 감사: 기본 탭이라 URL에 cat만 동기화", "cat=services-restaurant-brands" in page.url and "tab=" not in page.url and page.locator("#view-audit").is_visible(), page.url)
         page.screenshot(path=str(SHOTS / "13_desktop_audit_good.png"), full_page=True)
 
         # 12-2. 신용카드(에코 주의 67점) — 영수증·단일 도메인 집중 플래그
@@ -359,7 +387,7 @@ def main():
         check("블라인드 필터 초기화 → 감사 가능한 주제로 이동", page.locator("#blindGrid .blind-card").count() == 6)
 
         # 13. 명예의 전당
-        page.goto(f"{BASE}/index.html", wait_until="networkidle")
+        page.goto(f"{BASE}/index.html?tab=verdict", wait_until="networkidle")
         page.wait_for_selector(".brand-row")
         page.click("#tab-hall")
         page.wait_for_selector("#hallUnanimous .hall-card")
@@ -395,9 +423,9 @@ def main():
         loading_text = lp.inner_text("#loadBanner") if loading_visible else ""
         check("느린 응답(>1.2초): 로딩 배너 '데이터를 불러오는 중입니다...'", loading_visible and "데이터를 불러오는 중입니다" in loading_text, loading_text.replace("\n", " ")[:80])
         lp.screenshot(path=str(SHOTS / "20_loading_banner.png"), full_page=False)
-        lp.wait_for_selector(".verdict-card", timeout=8000)
+        lp.wait_for_selector("#auditVerdict", timeout=8000)
         lp.wait_for_timeout(200)
-        check("로딩 완료 후 배너 숨김", lp.locator("#loadBanner").is_hidden() and lp.locator(".brand-row").count() == 15)
+        check("로딩 완료 후 배너 숨김", lp.locator("#loadBanner").is_hidden() and lp.locator("#auditVerdict").count() == 1)
         lctx.close()
 
         # ---------------- 완성도: 요청 실패 → 오류 배너 + 다시 불러오기 ----------------
@@ -413,8 +441,8 @@ def main():
         ep.screenshot(path=str(SHOTS / "21_error_network.png"), full_page=False)
         ep.unroute("**/data/jury_data.json")
         ep.click("#btnRetry")
-        ep.wait_for_selector(".verdict-card", timeout=8000)
-        check("다시 불러오기 → 정상 복구", ep.locator("#errorBanner").is_hidden() and ep.locator(".brand-row").count() == 15 and ep.locator("#hero").is_visible())
+        ep.wait_for_selector("#auditVerdict", timeout=8000)
+        check("다시 불러오기 → 정상 복구", ep.locator("#errorBanner").is_hidden() and ep.locator("#auditVerdict").count() == 1 and ep.locator("#hero").is_visible())
 
         # HTTP 오류
         ep.route("**/data/jury_data.json", lambda route: route.fulfill(status=500, content_type="text/plain", body="server error"))
@@ -430,8 +458,8 @@ def main():
         check("JSON 파싱 오류: 오류 배너 표시", "데이터 형식이 올바르지 않습니다" in ep.inner_text("#errorBanner"), ep.inner_text("#errorTitle"))
         ep.unroute("**/data/jury_data.json")
         ep.click("#btnRetry")
-        ep.wait_for_selector(".verdict-card", timeout=8000)
-        check("JSON 오류 후 다시 불러오기 → 복구", ep.locator(".brand-row").count() == 15)
+        ep.wait_for_selector("#auditVerdict", timeout=8000)
+        check("JSON 오류 후 다시 불러오기 → 복구", ep.locator("#auditVerdict").count() == 1 and ep.locator("#errorBanner").is_hidden())
         ectx.close()
 
         # ---------------- 완성도: AbortController 타임아웃 (8초) ----------------
@@ -448,8 +476,8 @@ def main():
         tp.screenshot(path=str(SHOTS / "22_error_timeout.png"), full_page=False)
         tp.route("**/data/jury_data.json", lambda route: route.fulfill(path=str(ROOT / "data" / "jury_data.json"), content_type="application/json"))
         tp.click("#btnRetry")
-        tp.wait_for_selector(".verdict-card", timeout=8000)
-        check("타임아웃 후 다시 불러오기 → 복구", tp.locator("#errorBanner").is_hidden() and tp.locator(".brand-row").count() == 15)
+        tp.wait_for_selector("#auditVerdict", timeout=8000)
+        check("타임아웃 후 다시 불러오기 → 복구", tp.locator("#errorBanner").is_hidden() and tp.locator("#auditVerdict").count() == 1)
         tctx.close()
 
         # ---------------- 모바일 390px ----------------
@@ -458,10 +486,31 @@ def main():
         mp.on("console", lambda m: console_errors.append("mobile: " + m.text) if m.type == "error" else None)
         mp.on("pageerror", lambda e: page_errors.append("mobile: " + str(e)))
         mp.goto(BASE + "/index.html", wait_until="networkidle")
+        mp.wait_for_selector("#auditVerdict")
+        mp.wait_for_timeout(300)
+        ov_home = mp.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+        check("모바일(390) 가로 넘침 없음 — 첫 화면(출처 감사, 탭 5개)", ov_home["sw"] <= ov_home["iw"] + 1, ov_home)
+        mp.screenshot(path=str(SHOTS / "23_mobile_audit.png"), full_page=True)
+
+        mp.click("#tab-wow")
+        mp.wait_for_selector("#wowList .wow-row")
+        mp.wait_for_timeout(300)
+        ov_wow = mp.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+        check("모바일(390) 가로 넘침 없음 — 주간 급변 탭", ov_wow["sw"] <= ov_wow["iw"] + 1, ov_wow)
+        mp.screenshot(path=str(SHOTS / "26_mobile_wow.png"), full_page=True)
+
+        mp.click("#tab-blind")
+        mp.wait_for_selector("#blindGrid .blind-card")
+        mp.wait_for_timeout(300)
+        ov_blind = mp.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+        check("모바일(390) 가로 넘침 없음 — 블라인드 판결", ov_blind["sw"] <= ov_blind["iw"] + 1, ov_blind)
+        mp.screenshot(path=str(SHOTS / "24_mobile_blind.png"), full_page=True)
+
+        mp.click("#tab-verdict")
         mp.wait_for_selector(".verdict-card")
         mp.wait_for_timeout(300)
         ov_all = mp.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
-        check("모바일(390) 가로 넘침 없음 — 전체 평결(급변 감지기 포함)", ov_all["sw"] <= ov_all["iw"] + 1, ov_all)
+        check("모바일(390) 가로 넘침 없음 — 평결·대결(급변 감지기 포함)", ov_all["sw"] <= ov_all["iw"] + 1, ov_all)
         mp.screenshot(path=str(SHOTS / "10_mobile_all.png"), full_page=True)
 
         mp.click("#modeVs")
@@ -470,20 +519,6 @@ def main():
         ov_vs = mp.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         check("모바일(390) 가로 넘침 없음 — A vs B", ov_vs["sw"] <= ov_vs["iw"] + 1, ov_vs)
         mp.screenshot(path=str(SHOTS / "11_mobile_vs.png"), full_page=True)
-
-        mp.click("#tab-audit")
-        mp.wait_for_selector("#auditVerdict")
-        mp.wait_for_timeout(300)
-        ov_audit = mp.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
-        check("모바일(390) 가로 넘침 없음 — 출처 감사", ov_audit["sw"] <= ov_audit["iw"] + 1, ov_audit)
-        mp.screenshot(path=str(SHOTS / "23_mobile_audit.png"), full_page=True)
-
-        mp.click("#tab-blind")
-        mp.wait_for_selector("#blindGrid .blind-card")
-        mp.wait_for_timeout(300)
-        ov_blind = mp.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
-        check("모바일(390) 가로 넘침 없음 — 블라인드 판결", ov_blind["sw"] <= ov_blind["iw"] + 1, ov_blind)
-        mp.screenshot(path=str(SHOTS / "24_mobile_blind.png"), full_page=True)
 
         mp.click("#tab-hall")
         mp.wait_for_selector("#hallUnanimous .hall-card")

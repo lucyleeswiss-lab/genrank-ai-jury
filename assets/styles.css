@@ -704,3 +704,25 @@ button.blind-card:hover .bc-cta{background:var(--gold);color:#1a1405}
 }
 .sg-empty{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .sg-empty .btn{flex:none}
+
+/* ---------- v3: 주간 급변 탭 전역 목록 ---------- */
+.wow-groups{display:flex;flex-direction:column;gap:14px}
+.wow-panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px 14px;box-shadow:var(--shadow)}
+.wow-panel > h3{font-family:var(--serif);font-size:1.05rem;margin:0 0 8px}
+.wow-panel > h3 small{font-family:var(--sans);font-size:.68rem;font-weight:700;color:var(--ink-3);margin-left:6px}
+.wow-list{display:flex;flex-direction:column;gap:6px}
+.wow-row{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px}
+.wr-delta{text-align:center;font-family:var(--serif);font-weight:900;font-size:1.2rem;line-height:1.05}
+.wr-delta small{display:block;font-family:var(--sans);font-size:.62rem;color:var(--ink-3);font-weight:700;margin-top:2px}
+.wr-delta.up{color:var(--ok)}
+.wr-delta.down{color:var(--red)}
+.wr-name-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wr-name{font-family:var(--serif);font-weight:900;font-size:.98rem;line-height:1.25}
+.wr-meta{font-size:.74rem;color:var(--ink-3);margin-top:2px}
+.wr-meta b{color:var(--ink-2)}
+@media (max-width:720px){
+  .wow-row{grid-template-columns:54px minmax(0,1fr);gap:6px 8px}
+  .wow-row > .btn{grid-column:1 / -1;justify-self:end}
+  .wr-delta{font-size:1rem}
+  .wow-panel{padding:10px 10px}
+}
