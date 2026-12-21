@@ -70,6 +70,10 @@ python3 -m http.server 8000
 - 파일 구성: `index.html` · `assets/styles.css` · `assets/app.js` · `data/jury_data.json`
 - 인터넷이 없어도 동작합니다(폰트는 로컬 Noto Serif/Sans CJK KR 폴백). Google Fonts는 선택적 향상용입니다.
 
+### 시연 영상
+
+`GenRank_AI_Jury_Demo.mp4` — 1분 51초 · 1920×1080 · 30fps · H.264/AAC. 실제 배포 앱(GitHub Pages) 화면으로 ① 사건 주제 선택 → ② A vs B 맞대결·6인 배심원석 → ③ 호텔·숙박 정면 충돌·가중치 슬라이더 역전 → ④ 명예의 전당·배심원 발언록·판결서 PNG 저장 흐름을 한국어 내레이션(문장과 동일한 자막)으로 시연합니다. 영상에는 `출처: GenRank.com` 이 항상 표시됩니다. (영상 파일은 저장소에 커밋하지 않았습니다.)
+
 ### UI 자동 검증 (선택)
 
 ```bash
@@ -143,7 +147,7 @@ categories[60]        : key, short, group, name, name_en, level, parent_key, bra
 
 - **코딩·설계·문서 작성 보조: Anthropic Claude를 기반으로 한 Pickle AI 비서(에이전트)** — 데이터 수집 스크립트(`scripts/fetch_genrank.py`), 프론트엔드(`index.html`, `assets/app.js`, `assets/styles.css`), UI 테스트 스크립트(`scripts/test_ui.py`), 이 README 초안 작성 및 수정. 사람 개발자가 요구사항(컨셉·기능·디자인 톤·금지 사항)을 정하고 결과를 검토·승인했습니다.
 - **데이터 자체의 출처: GenRank.com API v2** — 앱에 표시되는 AI 답변과 언급 수치는 GenRank.com이 6개 AI 표면(GPT-6 Luna, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Briefing, Naver AI Tab)에서 측정·공개한 것입니다. 발언록의 원문 발췌도 GenRank.com 응답 그대로(180자로 자름)입니다.
-- **AI 생성 이미지·음성·영상: 사용하지 않음.** 판결서 PNG는 전부 Canvas 2D 코드로 그린 도형과 텍스트이며, 스크린샷은 실제 앱 화면입니다.
+- **AI 생성 이미지·음성·영상: 앱 자체에는 사용하지 않음.** 판결서 PNG는 전부 Canvas 2D 코드로 그린 도형과 텍스트이며, 스크린샷은 실제 앱 화면입니다. 시연 영상의 한국어 내레이션만 TTS(음성 합성, `ko-kr-assistant-3`)로 생성했고, 화면은 실제 배포 앱의 브라우저 화면에 자막·커서·`출처: GenRank.com` 표기를 합성한 것입니다.
 - **외부 라이브러리: 없음.** 런타임 의존성 0(순수 HTML/CSS/JS). 테스트 도구로만 Python · Playwright(Chromium)를 사용했습니다.
 - **API 키·비밀 정보**: 저장소에 포함되지 않으며, 환경변수로만 읽습니다.
 
