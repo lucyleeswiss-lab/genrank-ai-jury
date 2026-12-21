@@ -466,7 +466,7 @@
         <div class="jury-bench">
           <div class="jury-bench-head">
             <h3>🏛️ 브랜드 평결표 — 가중 순위 1~15위</h3>
-            <span>막대 = 가중 지지율 · 6칸 = 배심원별 언급률(%) [${esc(legend)}]</span>
+            <span>막대 = 가중 지지율 · 6칸 = 배심원별 언급률(%) [${legend}]</span>
           </div>
           <div class="brand-list">${rowsHtml}</div>
         </div>
