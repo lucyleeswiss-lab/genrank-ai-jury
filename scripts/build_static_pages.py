@@ -62,12 +62,14 @@ def build_echo(cat: dict, surfaces: list[dict]) -> dict:
     by_model = {r.get("model_id"): r for r in (w.get("responses") or []) if r}
     inst = []
     per_model = {}
+    per_model_ents = {}
     for s in surfaces:
         r = by_model.get(s["model_id"])
         if not r or r.get("status") != "ok":
             continue
         seen = set()
         per_model[s["model_id"]] = []
+        per_model_ents[s["model_id"]] = [e.get("name") for e in (r.get("entities") or []) if e and e.get("name")]
         for c in r.get("citations") or []:
             dom = (c.get("domain") or "").strip()
             url = c.get("url") or dom
@@ -80,10 +82,14 @@ def build_echo(cat: dict, surfaces: list[dict]) -> dict:
     total = len(inst)
     dm = {}
     for x in inst:
-        d = dm.setdefault(x["domain"], {"domain": x["domain"], "count": 0, "ais": set(), "urls": []})
+        d = dm.setdefault(x["domain"], {"domain": x["domain"], "count": 0, "ais": set(), "urls": [], "titles": [], "per_ai": {}, "entities": set()})
         d["count"] += 1
         d["ais"].add(x["model"])
         d["urls"].append(x["url"])
+        d["titles"].append(x["title"])
+        d["per_ai"][x["model"]] = d["per_ai"].get(x["model"], 0) + 1
+        for n in per_model_ents.get(x["model"], []):
+            d["entities"].add(n)
     domains = sorted(dm.values(), key=lambda a: (-a["count"], -len(a["ais"]), a["domain"]))
     if not total or not domains:
         return {"empty": True, "total": 0, "domains": [], "distinct": 0}
@@ -323,7 +329,7 @@ def category_page(cat: dict, surfaces: list[dict], echo: dict | None, anomalies:
     return page(title, desc, canonical, "".join(body), og_desc=desc)
 
 
-def question_page(cat: dict, surfaces: list[dict], echo: dict) -> str:
+def question_page(cat: dict, surfaces: list[dict], echo: dict, dom_pages: set | None = None) -> str:
     key = cat["key"]
     w = cat.get("witness") or {}
     q = w.get("question") or {}
@@ -352,7 +358,8 @@ def question_page(cat: dict, surfaces: list[dict], echo: dict) -> str:
     body.append('<h2>도메인 분포 — 인용 도메인별 건수</h2><ul class="list">')
     for i, d in enumerate(echo["domains"], 1):
         ais = ", ".join(s["short"] for s in surfaces if s["model_id"] in d["ais"])
-        body.append(f'<li>{i}. <b>{esc(d["domain"])}</b> — {d["count"]}건 ({round(d["count"] / echo["total"] * 100, 1)}%) · {esc(ais)}</li>')
+        dname = f'<a href="../../d/{esc(d["domain"])}/">{esc(d["domain"])}</a>' if (dom_pages and d["domain"] in dom_pages) else f'<b>{esc(d["domain"])}</b>'
+        body.append(f'<li>{i}. {dname} — {d["count"]}건 ({round(d["count"] / echo["total"] * 100, 1)}%) · {esc(ais)}</li>')
     body.append('</ul>')
     body.append('<h2>AI별 인용 감사</h2><table><thead><tr><th>AI</th><th class="num">인용</th><th class="num">도메인</th><th>최다 도메인</th><th>판정</th></tr></thead><tbody>')
     for a in echo["per_ai"]:
@@ -382,7 +389,114 @@ def question_page(cat: dict, surfaces: list[dict], echo: dict) -> str:
     return page(title, desc, canonical, "".join(body), og_desc=desc)
 
 
-def static_index_html(data: dict, echoes: dict) -> str:
+def domain_stats(data: dict, surfaces: list[dict], echoes: dict) -> dict:
+    """10개 감사 질문의 인용에서 도메인 레버리지·제외 효과를 계산한다(앱의 domainLeverage와 같은 식)."""
+    aud = [c for c in data["categories"] if c["key"] in echoes]
+    dmap = {}
+    total_citations = 0
+    for c in aud:
+        e = echoes[c["key"]]
+        total_citations += e["total"]
+        for d in e["domains"]:
+            x = dmap.setdefault(d["domain"], {"domain": d["domain"], "count": 0, "cats": [], "ais": set(), "entities": set(), "per_cat": {}})
+            x["count"] += d["count"]
+            x["cats"].append(c["key"])
+            x["ais"] |= d["ais"]
+            x["entities"] |= d["entities"]
+            x["per_cat"][c["key"]] = {"count": d["count"]}
+    doms = list(dmap.values())
+    if not doms:
+        return {"list": [], "aud": len(aud), "total_citations": total_citations}
+    max_count = max(x["count"] for x in doms)
+    max_brands = max(len(x["entities"]) for x in doms)
+    for x in doms:
+        x["leverage"] = round(35 * x["count"] / max_count + 25 * len(x["cats"]) / max(len(aud), 1)
+                              + 20 * len(x["ais"]) / max(len(surfaces), 1) + 20 * len(x["entities"]) / max_brands)
+    doms.sort(key=lambda x: (-x["leverage"], -x["count"], x["domain"]))
+    # 질문별 제외 효과
+    for x in doms:
+        rows = []
+        for c in aud:
+            e = echoes[c["key"]]
+            if not any(d["domain"] == x["domain"] for d in e["domains"]):
+                continue
+            cur = [d for d in e["domains"] if d["domain"] == x["domain"]][0]
+            rem = [d for d in e["domains"] if d["domain"] != x["domain"]]
+            total2 = sum(d["count"] for d in rem)
+            top2 = rem[0] if rem else None
+            without = round(100 * (1 - top2["count"] / total2)) if (total2 and top2) else 0
+            rows.append({"cat": c, "echo": e, "removed": cur["count"], "share": cur["count"] / e["total"],
+                         "base": e["ind"], "without": without, "delta": without - e["ind"],
+                         "new_top": top2["domain"] if top2 else None,
+                         "new_top_count": top2["count"] if top2 else 0,
+                         "new_top_share": (top2["count"] / total2) if (total2 and top2) else 0})
+        rows.sort(key=lambda r: (-r["delta"], -r["removed"], r["cat"]["short"]))
+        x["effect"] = rows
+        x["mean_delta"] = (sum(r["delta"] for r in rows) / len(rows)) if rows else 0
+    return {"list": doms, "aud": len(aud), "total_citations": total_citations}
+
+
+def level_of(ind: int) -> str:
+    if ind >= 78:
+        return "독립 출처 교차검증 우수"
+    if ind >= 68:
+        return "일부 쏠림 — 원문 확인 권장"
+    return "특정 도메인 쏠림 — 에코 주의"
+
+
+def domain_page(d: dict, surfaces: list[dict], dstats: dict, week: str) -> str:
+    dom = d["domain"]
+    title = f"{dom} — AI 6곳 인용 {d['count']}건·{len(d['cats'])}개 질문 | 도메인 X-Ray | AI 출처 에코 감사관"
+    desc = (f"{dom}이 GenRank.com 주간 데이터(측정 주 {week})의 10개 인기 질문에서 6개 AI에게 인용된 {d['count']}건을 분석했습니다. "
+            f"인용한 질문 {len(d['cats'])}/{dstats['aud']}곳 · AI {len(d['ais'])}/6곳 · 영향 브랜드 {len(d['entities'])}개 · 레버리지 {d['leverage']}/100. "
+            f"이 도메인을 인용에서 빼면 질문별 출처 독립성 지수가 어떻게 바뀌는지 보여 줍니다.")
+    body = []
+    body.append(f'<p class="kicker">DOMAIN X-RAY · 도메인 레버리지 · 측정 주 {week} · 출처: GenRank.com</p>')
+    body.append(f"<h1>{esc(dom)} — 6개 AI가 인용한 도메인 X-Ray</h1>")
+    body.append(f'<p class="lede">이 도메인은 10개 인기 질문 중 <b>{len(d["cats"])}곳</b>에서 <b>{len(d["ais"])}개 AI</b>에게 인용되어 총 <b>{d["count"]}건</b>의 인용을 만들었고, 그 응답들이 추천한 서로 다른 브랜드는 <b>{len(d["entities"])}개</b>입니다. '
+                f'레버리지 점수 <b>{d["leverage"]}/100</b>.</p>')
+    body.append(f'<div class="scoreline"><span class="score">{d["leverage"]}<small>/100</small></span><span class="pill mid">도메인 레버리지</span></div>')
+    body.append(f'<div class="metrics"><span>인용 <b>{d["count"]}건</b></span><span>질문 <b>{len(d["cats"])}/{dstats["aud"]}곳</b></span><span>AI <b>{len(d["ais"])}/6곳</b></span><span>영향 브랜드 <b>{len(d["entities"])}개</b></span></div>')
+    body.append(f'<p class="links"><a href="{esc(GR)}/sources">GenRank.com 출처 순위 원본 보기 ↗</a>'
+                f'<a href="../../index.html?tab=domain&amp;d={esc(dom)}">인터랙티브 앱 도메인 X-Ray에서 보기 →</a>'
+                f'<a href="../../index.html?tab=audit&amp;cat={esc(d["cats"][0])}">에코 진단으로 보기 →</a></p>')
+
+    body.append('<h2>이 도메인을 인용한 AI</h2><ul class="list">')
+    for s in surfaces:
+        n = d.get("per_ai", {}).get(s["model_id"], 0)
+        if n:
+            body.append(f'<li><b>{esc(s["short"])}</b> <span class="muted">({esc(s.get("provider") or s.get("name") or "")})</span> — {n}건</li>')
+    body.append('</ul>')
+
+    body.append(f'<h2>도메인 제외 시뮬레이터 — {esc(dom)}을 인용에서 빼면</h2>')
+    body.append(f'<p class="muted">질문별 출처 독립성 지수 = 100 × (1 − 최다 인용 도메인 점유율). 이 도메인의 인용 건수를 뺀 뒤 남은 인용으로 다시 계산했습니다. 영향받는 질문 {len(d["effect"])}곳 · 평균 변화 {"+" if d["mean_delta"] >= 0 else ""}{d["mean_delta"]:.1f}점.</p>')
+    body.append('<table><thead><tr><th>질문</th><th class="num">인용</th><th class="num">현재 → 제외</th><th class="num">변화</th><th>판정</th></tr></thead><tbody>')
+    for r in d["effect"]:
+        c = r["cat"]
+        e = r["echo"]
+        q = (c.get("witness") or {}).get("question") or {}
+        cls = "up" if r["delta"] > 0 else ("down" if r["delta"] < 0 else "muted")
+        after_level = level_of(r["without"])
+        verdict = f"{esc(level_of(r['base']))} → {esc(after_level)}" if level_of(r["base"]) != after_level else f"{esc(level_of(r['base']))} 유지"
+        body.append(f'<tr><td><a href="../../q/{esc(q.get("slug"))}/">{esc(c["short"])}</a> <span class="muted">“{esc(q.get("text"))}”</span></td>'
+                    f'<td class="num">{r["removed"]}건 <span class="muted">({r["share"]*100:.1f}%)</span></td>'
+                    f'<td class="num">{r["base"]} → <b>{r["without"]}</b></td>'
+                    f'<td class="num {cls}">{"+" if r["delta"] > 0 else ""}{r["delta"]}</td><td class="muted">{verdict}</td></tr>')
+    body.append('</tbody></table>')
+
+    body.append('<h2>이 도메인이 인용된 질문</h2><ul class="list">')
+    for r in d["effect"]:
+        c = r["cat"]
+        q = (c.get("witness") or {}).get("question") or {}
+        body.append(f'<li><a href="../../q/{esc(q.get("slug"))}/">“{esc(q.get("text"))}”</a> — {esc(c["short"])} · 인용 {r["removed"]}건 · 출처 독립성 {r["base"]}점</li>')
+    body.append('</ul>')
+    body.append(f'<p class="muted">출처: GenRank.com 주간 인덱스(측정 주 {week})의 인용 출처(citations)를 도메인 단위로 재집계한 이 앱의 분석이며 GenRank.com의 공식 판정이 아닙니다. · '
+                f'<a href="{esc(GR)}/sources">GenRank.com 출처 순위 ↗</a></p>')
+    canonical = f"{SITE}/d/{dom}/"
+    return page(title, desc, canonical, "".join(body), og_desc=desc)
+
+
+def static_index_html(data: dict, echoes: dict, doms: list[dict] | None = None) -> str:
     cats = data["categories"]
     audited = [c for c in cats if c["key"] in echoes]
     audited_sorted = sorted(audited, key=lambda c: -echoes[c["key"]]["ind"])
@@ -396,9 +510,10 @@ def static_index_html(data: dict, echoes: dict) -> str:
     parts = [
         '<nav class="static-index" id="staticIndex" aria-label="주제·질문별 정적 감사 페이지">',
         '<h2>주제·질문별 정적 감사 페이지</h2>',
-        '<p>스크립트 없이 열리는 정적 페이지입니다. 카테고리 60곳 · 질문 10곳 — 모든 페이지에 측정 주 2026-12-20과 출처 GenRank.com을 표기합니다. (scripts/build_static_pages.py 생성)</p>',
+        '<p>스크립트 없이 열리는 정적 페이지입니다. 카테고리 60곳 · 질문 10곳' + (f' · 도메인 {len(doms)}곳' if doms else '') + ' — 모든 페이지에 측정 주 2026-12-20과 출처 GenRank.com을 표기합니다. (scripts/build_static_pages.py 생성)</p>',
         '<div class="si-group"><h3>인기 주제 10곳 — 출처 독립성 지수순 (원문 인용 출처 감사)</h3><ul class="si-list">' + "".join(top) + '</ul></div>',
         '<div class="si-group"><h3>질문 10곳 — AI 6곳 원문 응답·인용 출처</h3><ul class="si-list si-q">' + "".join(qlinks) + '</ul></div>',
+        '<div class="si-group"><h3>도메인 X-Ray ' + (str(len(doms)) if doms else '') + '곳 — 도메인 레버리지순 (인용 2건 이상)</h3><ul class="si-list">' + "".join(f'<li><a href="d/{esc(d["domain"])}/">{esc(d["domain"])}</a><span class="si-score">{d["leverage"]}</span></li>' for d in (doms or [])) + '</ul></div>',
         '<div class="si-group"><h3>전체 카테고리 60곳 — 공식 순위·주간 급변</h3><ul class="si-list">' + "".join(rest_l) + '</ul></div>',
         '</nav>',
     ]
@@ -424,6 +539,15 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(category_page(c, surfaces, echo, anomalies), encoding="utf-8")
 
+    # 도메인 X-Ray — 인용 2건 이상 도메인만 정적 페이지로
+    dstats = domain_stats(data, surfaces, echoes)
+    doms = [d for d in dstats["list"] if d["count"] >= 2]
+    dom_pages = {d["domain"] for d in doms}
+    for d in doms:
+        out = ROOT / "d" / d["domain"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(domain_page(d, surfaces, dstats, week), encoding="utf-8")
+
     # 질문 10곳
     for c in data["categories"]:
         if c["key"] not in echoes:
@@ -434,12 +558,13 @@ def main() -> None:
             continue
         out = ROOT / "q" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(question_page(c, surfaces, echoes[c["key"]]), encoding="utf-8")
+        out.write_text(question_page(c, surfaces, echoes[c["key"]], dom_pages), encoding="utf-8")
 
     # sitemap · robots · .nojekyll
     urls = [f"{SITE}/"]
     urls += [f"{SITE}/c/{c['key']}/" for c in data["categories"]]
     urls += [f"{SITE}/q/{(c.get('witness') or {}).get('question', {}).get('slug')}/" for c in data["categories"] if c["key"] in echoes]
+    urls += [f"{SITE}/d/{d['domain']}/" for d in doms]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
@@ -456,11 +581,11 @@ def main() -> None:
     b = t.find("<!-- STATIC_INDEX_END -->")
     if a == -1 or b == -1:
         raise SystemExit("index.html에 STATIC_INDEX_START/END 주석이 없습니다.")
-    block = "<!-- STATIC_INDEX_START -->\n" + static_index_html(data, echoes) + "\n  <!-- STATIC_INDEX_END -->"
+    block = "<!-- STATIC_INDEX_START -->\n" + static_index_html(data, echoes, doms) + "\n  <!-- STATIC_INDEX_END -->"
     t = t[:a] + block + t[b + len("<!-- STATIC_INDEX_END -->"):]
     idx.write_text(t, encoding="utf-8")
 
-    print(f"built: categories={len(data['categories'])}, questions={len(echoes)}, sitemap={len(urls)} urls")
+    print(f"built: categories={len(data['categories'])}, questions={len(echoes)}, domains={len(doms)}, sitemap={len(urls)} urls")
 
 
 if __name__ == "__main__":

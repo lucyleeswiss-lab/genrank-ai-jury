@@ -1,0 +1,61 @@
+name: 주간 GenRank 데이터 자동 갱신
+
+# 매주 일요일 00:30 KST(토요일 15:30 UTC)에 GenRank API v2에서 새 측정 주 데이터를 받아
+# data/jury_data.json · 정적 페이지(c/ q/ d/) · index.html 색인을 다시 만들고 main·gh-pages에 푸시합니다.
+# 필요 설정: 저장소 Settings → Secrets and variables → Actions 에 GENRANK_API_KEY 시크릿.
+# 시크릿이 없으면 수집을 건너뛰고 아무 것도 바꾸지 않습니다(앱은 '만료 — 새 측정 주 갱신 대기' 안내를 표시).
+
+on:
+  schedule:
+    - cron: '30 15 * * 6'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-genrank-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: GenRank API v2 수집 → jury_data.json → 정적 페이지
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          if [ -z "$GENRANK_API_KEY" ]; then
+            echo "GENRANK_API_KEY 시크릿이 없어 이번 주 수집을 건너뜁니다."
+            exit 0
+          fi
+          python3 scripts/fetch_genrank.py discover
+          python3 scripts/fetch_genrank.py fetch-cats --start 0 --count 30
+          python3 scripts/fetch_genrank.py fetch-cats --start 30 --count 30
+          python3 scripts/fetch_genrank.py fetch-witness
+          python3 scripts/fetch_genrank.py build
+          python3 scripts/build_static_pages.py
+
+      - name: 변경분 커밋 · main/gh-pages 푸시
+        run: |
+          git config user.name "genrank-weekly-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/jury_data.json index.html c q d sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "갱신할 변경이 없습니다."
+            exit 0
+          fi
+          git commit -m "chore(data): 주간 GenRank 스냅샷 자동 갱신 $(date -u +%F)"
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages --force
