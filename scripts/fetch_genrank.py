@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""GenRank API v2 데이터 수집 스크립트 — 「AI 출처 에코 감사관 (Source Echo Auditor)」
+"""GenRank API v2 데이터 수집 스크립트 — 「AI 취향 블라인드 월드컵 (AI Taste Blind World Cup)」
 
 사용법:
     export GENRANK_API_KEY=...      # 또는 볼트 named secret (셸에서 이름으로 참조)
     python3 scripts/fetch_genrank.py discover
     python3 scripts/fetch_genrank.py fetch-cats --start 0 --count 30
     python3 scripts/fetch_genrank.py fetch-cats --start 30 --count 30
-    python3 scripts/fetch_genrank.py fetch-witness
-    python3 scripts/fetch_genrank.py build
+    python3 scripts/fetch_genrank.py fetch-witness      # 상위 10개 카테고리 원문 응답(180자 발췌, v6 정적 페이지용)
+    python3 scripts/fetch_genrank.py fetch-duels --start 0 --count 30   # 60개 카테고리 대표 질문 1개씩 — 결투 풀(230자 발췌)
+    python3 scripts/fetch_genrank.py fetch-duels --start 30 --count 30
+    python3 scripts/fetch_genrank.py build-duels        # data/jury_data.json 에 duels[] 추가 (기존 데이터 보존)
+    python3 scripts/fetch_genrank.py build              # 전체 재구성(캐시가 없으면 fetch-* 를 먼저 실행)
 
 - API 키는 환경변수 GENRANK_API_KEY 에서만 읽으며, 어떤 파일에도 쓰지 않는다.
 - 원본 응답은 data/_cache/ 에 캐시되어 재실행 시 네트워크 호출을 아낀다.
@@ -147,6 +150,7 @@ def api_get(path: str, params: dict, use_cache: bool = True) -> dict:
             with urllib.request.urlopen(req, timeout=45) as resp:
                 body = resp.read().decode("utf-8")
                 data = json.loads(body)
+                cp.parent.mkdir(parents=True, exist_ok=True)
                 cp.write_text(body, encoding="utf-8")
                 day_left = resp.headers.get("X-Quota-Remaining")
                 print(f"  200 {path} {params} (day left: {day_left})", file=sys.stderr)
@@ -258,6 +262,210 @@ def cmd_fetch_witness(args):
         if q:
             api_get(f"/questions/{q['slug']}/results", {})
     print(f"done witness; stats={_stats}", file=sys.stderr)
+
+
+# ---------------------------------------------------------------------------
+# v7 결투(duel) 풀 — 60개 카테고리 대표 질문 1개씩 × 6개 AI 응답
+# ---------------------------------------------------------------------------
+DUEL_EXCERPT = 230
+DUELS_INDEX = CACHE / "_duels_index.json"
+
+
+def _load_duels_index() -> dict:
+    if DUELS_INDEX.exists():
+        try:
+            return json.loads(DUELS_INDEX.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def _save_duels_index(idx: dict) -> None:
+    DUELS_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    DUELS_INDEX.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _question_score(q: dict) -> int:
+    s = 0
+    slug = q.get("slug", "")
+    text = q.get("text", "")
+    if "general" in slug:
+        s += 80
+    if slug.endswith("-ko") or "brands" in slug:
+        s += 25
+    if any(k in text for k in ("순위", "브랜드", "가장 좋은", "가장 믿을", "추천", "가장")):
+        s += 20
+    if q.get("status") == "active":
+        s += 100
+    if q.get("intent") in ("choose", "compare", "best"):
+        s += 10
+    return s
+
+
+def _duel_candidates(qs: list[dict], key: str | None = None) -> list[dict]:
+    """대표 질문 우선: pick_question 결과 → 나머지는 점수순(active 우선)."""
+    if not qs:
+        return []
+    first = pick_question(qs, key)
+    rest = [q for q in qs if q is not first]
+    out = ([first] if first else []) + sorted(rest, key=_question_score, reverse=True)
+    return out
+
+
+def cmd_fetch_duels(args):
+    """60개 카테고리: questions(limit=50) 를 받아 대표 질문 1개를 골라 results 를 수집한다."""
+    sel = SELECTED[args.start: args.start + args.count]
+    idx = _load_duels_index()
+    done = 0
+    for key, _short, _group in sel:
+        qdata = api_get(f"/categories/{key}/questions", {"limit": 50})
+        qs = qdata.get("questions", [])
+        picked = None
+        for q in _duel_candidates(qs, key):
+            slug = q.get("slug")
+            if not slug:
+                continue
+            try:
+                res = api_get(f"/questions/{slug}/results", {})
+            except urllib.error.HTTPError as e:
+                print(f"  skip {slug}: HTTP {e.code}", file=sys.stderr)
+                continue
+            ok = [r for r in res.get("responses", []) if r.get("status") == "ok" and (r.get("response_text") or "").strip()]
+            if len(ok) >= 2:
+                picked = {
+                    "slug": slug, "text": q.get("text"), "intent": q.get("intent"),
+                    "weeks_measured": q.get("weeks_measured"),
+                    "week_start": res.get("week_start"),
+                    "model_ids": [r.get("model_id") for r in ok],
+                }
+                idx[key] = picked
+                print(f"  duel {key} -> {slug} ({len(ok)} ok)", file=sys.stderr)
+                break
+        if picked:
+            done += 1
+        else:
+            print(f"  no duel for {key}", file=sys.stderr)
+    _save_duels_index(idx)
+    print(f"done duels: {done}/{len(sel)}; stats={_stats}", file=sys.stderr)
+
+
+def _clean_for_duel(text: str) -> str:
+    """결투 카드용 발췌 정리 — 원문의 말은 그대로 두고 마크다운 표·링크·이모지만 걷어 낸다."""
+    t = text or ""
+    t = re.sub(r"\[강조 표시 (?:시작|끝)\]", " ", t)
+
+    def link_sub(m):
+        label = (m.group(1) or "").strip()
+        url = m.group(2) or ""
+        if re.fullmatch(r"[a-z0-9.\-]+\.[a-z]{2,}", label.lower()) or label == url:
+            return ""
+        return label
+
+    t = re.sub(r"\[([^\]]{1,80})\]\((https?://[^)]+)\)", link_sub, t)
+    t = re.sub(r"https?://\S+", "", t)
+    t = re.sub(r"(?m)^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$", " ", t)
+
+    def row_sub(m):
+        cells = [c.strip() for c in m.group(0).strip().strip("|").split("|")]
+        cells = [c for c in cells if c and not re.fullmatch(r":?-{2,}:?", c)]
+        return " · ".join(cells)
+
+    t = re.sub(r"(?m)^\s*\|.*\|\s*$", row_sub, t)
+    t = re.sub(r"\*\*|__|`", "", t)
+    t = re.sub(r"(?m)^\s*#{1,6}\s*", "", t)
+    t = re.sub(r"(?m)^\s*-{3,}\s*$", " ", t)
+    t = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", "", t)
+    t = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]", "", t)
+    t = re.sub(r"\(\s*\)", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def _duel_excerpt(text: str, limit: int = DUEL_EXCERPT) -> str:
+    t = _clean_for_duel(text)
+    if len(t) <= limit:
+        return t
+    return t[: limit - 1].rstrip() + "…"
+
+
+def _duel_from_cat(cat: dict, picked: dict) -> dict | None:
+    key = cat["key"]
+    slug = picked["slug"]
+    rp = _cache_path(f"/questions/{slug}/results", {"language": LANG})
+    if not rp.exists():
+        return None
+    res = json.loads(rp.read_text(encoding="utf-8"))
+    responses = []
+    for r in res.get("responses", []):
+        status = r.get("status") or "ok"
+        text = r.get("response_text") or ""
+        cits = r.get("citations") or []
+        ents = r.get("entities") or []
+        doms = [c.get("domain") for c in cits if c.get("domain")]
+        ok = status == "ok" and bool(text.strip())
+        responses.append({
+            "model_id": r.get("model_id"),
+            "status": "ok" if ok else (status or "error"),
+            "excerpt": _duel_excerpt(text, DUEL_EXCERPT) if ok else "",
+            "entities": [{"name": e.get("name"), "rank": e.get("rank")} for e in ents if e.get("name")],
+            "entities_total": len(ents),
+            "citations_total": len(cits),
+            "citation_domains": doms,
+            "citations": [{"domain": c.get("domain"), "url": c.get("url"), "title": c.get("title")} for c in cits[:3]],
+        })
+    if sum(1 for r in responses if r["status"] == "ok" and r["excerpt"]) < 2:
+        return None
+    rankings = cat.get("rankings") or []
+    top = rankings[0] if rankings else None
+    return {
+        "slug": slug,
+        "text": picked.get("text") or (res.get("question") or {}).get("text"),
+        "intent": picked.get("intent"),
+        "weeks_measured": picked.get("weeks_measured"),
+        "week_start": res.get("week_start"),
+        "methodology_version": res.get("methodology_version"),
+        "category_key": key,
+        "category_short": cat.get("short"),
+        "category_group": cat.get("group"),
+        "official_top": ({"name": top.get("name"), "slug": top.get("slug")} if top else None),
+        "responses": responses,
+    }
+
+
+def build_duels(payload: dict) -> list[dict]:
+    """캐시된 questions/results 로 duels[] 를 만들어 payload 에 넣는다(기존 키는 보존)."""
+    idx = _load_duels_index()
+    duels = []
+    seen: set[str] = set()
+    by_key = {c["key"]: c for c in payload.get("categories", [])}
+    for key, _short, _group in SELECTED:
+        cat = by_key.get(key)
+        if not cat:
+            continue
+        p = idx.get(key)
+        if not p:
+            qp = _cache_path(f"/categories/{key}/questions", {"language": LANG, "limit": 50})
+            if qp.exists():
+                qd = json.loads(qp.read_text(encoding="utf-8"))
+                q = pick_question(qd.get("questions", []), key)
+                if q:
+                    p = {"slug": q.get("slug"), "text": q.get("text"), "intent": q.get("intent"), "weeks_measured": q.get("weeks_measured")}
+        if not p:
+            continue
+        d = _duel_from_cat(cat, p)
+        if d and d["slug"] not in seen:
+            duels.append(d)
+            seen.add(d["slug"])
+    payload["duels"] = duels
+    return duels
+
+
+def cmd_build_duels(_args):
+    payload = json.loads(OUT.read_text(encoding="utf-8"))
+    duels = build_duels(payload)
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    n_resp = sum(sum(1 for r in d["responses"] if r["status"] == "ok") for d in duels)
+    print(f"built duels into {OUT}: duels={len(duels)} ok_responses={n_resp} week={duels[0]['week_start'] if duels else None}")
 
 
 def _excerpt(text: str, limit: int = 180) -> str:
@@ -407,6 +615,8 @@ def cmd_build(_args):
         "latest_run": {k: latest_run.get(k) for k in ("week_start", "status", "questions_total", "questions_completed", "completed_at")} if latest_run else None,
         "categories": out_cats,
     }
+    build_duels(payload)
+
     # previous_week / methodology_version from the first rankings cache
     if SELECTED:
         rp = _cache_path(f"/categories/{SELECTED[0][0]}/rankings", {"language": LANG, "limit": 15})
@@ -454,9 +664,14 @@ def main():
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--count", type=int, default=30)
     sub.add_parser("fetch-witness")
+    pd = sub.add_parser("fetch-duels")
+    pd.add_argument("--start", type=int, default=0)
+    pd.add_argument("--count", type=int, default=30)
+    sub.add_parser("build-duels")
     sub.add_parser("build")
     args = ap.parse_args()
-    {"discover": cmd_discover, "fetch-cats": cmd_fetch_cats, "fetch-witness": cmd_fetch_witness, "build": cmd_build}[args.cmd](args)
+    {"discover": cmd_discover, "fetch-cats": cmd_fetch_cats, "fetch-witness": cmd_fetch_witness,
+     "fetch-duels": cmd_fetch_duels, "build-duels": cmd_build_duels, "build": cmd_build}[args.cmd](args)
 
 
 if __name__ == "__main__":

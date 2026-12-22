@@ -1,9 +1,13 @@
-name: 주간 GenRank 데이터 자동 갱신
+name: 주간 GenRank 데이터 자동 갱신 (AI 취향 블라인드 월드컵 v7)
 
 # 매주 일요일 00:30 KST(토요일 15:30 UTC)에 GenRank API v2에서 새 측정 주 데이터를 받아
-# data/jury_data.json · 정적 페이지(c/ q/ d/) · index.html 색인을 다시 만들고 main·gh-pages에 푸시합니다.
+# data/jury_data.json(duels[] 포함) · 정적 페이지(g/ m/ c/ q/ d/) · index.html 색인을 다시 만들고 main·gh-pages에 푸시합니다.
 # 필요 설정: 저장소 Settings → Secrets and variables → Actions 에 GENRANK_API_KEY 시크릿.
-# 시크릿이 없으면 수집을 건너뛰고 아무 것도 바꾸지 않습니다(앱은 '만료 — 새 측정 주 갱신 대기' 안내를 표시).
+# 시크릿이 없으면 수집을 건너뛰고 아무 것도 바꾸지 않습니다.
+#
+# 이 파일은 scripts/ 안에 템플릿으로 둡니다 — 이 저장소의 GitHub App에는 workflows 권한이 없어
+# .github/workflows/ 로 직접 푸시할 수 없습니다. GitHub 웹에서 `.github/workflows/weekly-refresh.yml`로
+# 복사한 뒤 GENRANK_API_KEY 시크릿을 등록하면 매주 자동으로 돌기 시작합니다.
 
 on:
   schedule:
@@ -32,7 +36,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: GenRank API v2 수집 → jury_data.json → 정적 페이지
+      - name: GenRank API v2 수집 → jury_data.json(duels) → 정적 페이지
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
         run: |
@@ -44,14 +48,17 @@ jobs:
           python3 scripts/fetch_genrank.py fetch-cats --start 0 --count 30
           python3 scripts/fetch_genrank.py fetch-cats --start 30 --count 30
           python3 scripts/fetch_genrank.py fetch-witness
+          python3 scripts/fetch_genrank.py fetch-duels --start 0 --count 30
+          python3 scripts/fetch_genrank.py fetch-duels --start 30 --count 30
           python3 scripts/fetch_genrank.py build
+          python3 scripts/fetch_genrank.py build-duels
           python3 scripts/build_static_pages.py
 
       - name: 변경분 커밋 · main/gh-pages 푸시
         run: |
           git config user.name "genrank-weekly-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/jury_data.json index.html c q d sitemap.xml robots.txt
+          git add data/jury_data.json index.html g m c q d sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "갱신할 변경이 없습니다."
             exit 0
