@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="AI 출처 에코 감사관 — 비교 리뷰를 쓰는 에디터와 결제 직전 꼼꼼한 구매자를 위해, AI 답변에 붙은 인용 출처(citations)를 도메인 단위로 감사해 출처 독립성 지수·주간 급변 이상치·블라인드 근거를 검증합니다. GenRank.com 주간 데이터 기반.">
-<title>🔎 AI 출처 에코 감사관 — 인용 편향·주간 급변·블라인드 근거 검증기</title>
+<title>AI 출처 에코 감사관 — 인용 편향·주간 급변·블라인드 근거 검증기</title>
+<meta name="description" content="AI 출처 에코 감사관 — 비교 리뷰를 쓰는 에디터와 결제 직전 꼼꼼한 구매자를 위해, AI 답변에 붙은 인용 출처(citations)를 도메인 단위로 감사해 출처 독립성 지수·주간 급변 이상치·블라인드 근거를 검증합니다. GenRank.com 주간 데이터(측정 주 2026-12-20) 기반.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lucyleeswiss-lab.github.io/genrank-ai-jury/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 출처 에코 감사관">
+<meta property="og:title" content="AI 출처 에코 감사관 — 인용 출처 에코 감사·주간 급변·블라인드 근거 검증">
+<meta property="og:description" content="6개 AI가 실제로 인용한 도메인을 집계해 출처 독립성 지수로 감사하고, 주간 ±5위 이상 급변 76건과 블라인드 근거 검증을 보여 줍니다. 측정 주 2026-12-20 · 출처: GenRank.com">
+<meta property="og:url" content="https://lucyleeswiss-lab.github.io/genrank-ai-jury/">
+<meta property="og:image" content="https://lucyleeswiss-lab.github.io/genrank-ai-jury/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 출처 에코 감사관 — 인용 출처 에코 감사·주간 급변·블라인드 근거 검증">
+<meta name="twitter:description" content="6개 AI 인용 출처 감사·주간 급변 76건·블라인드 근거 검증. 측정 주 2026-12-20 · 출처: GenRank.com">
+<meta name="twitter:image" content="https://lucyleeswiss-lab.github.io/genrank-ai-jury/assets/og-image.png">
+<meta name="theme-color" content="#14213d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
@@ -23,10 +37,10 @@
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="주요 화면">
-      <button type="button" class="tab is-active" role="tab" id="tab-audit" aria-selected="true" aria-controls="view-audit" data-tab="audit">🔎 출처 감사</button>
-      <button type="button" class="tab" role="tab" id="tab-wow" aria-selected="false" aria-controls="view-wow" data-tab="wow">📡 주간 급변</button>
-      <button type="button" class="tab" role="tab" id="tab-blind" aria-selected="false" aria-controls="view-blind" data-tab="blind">🎭 블라인드 검증</button>
-      <button type="button" class="tab" role="tab" id="tab-rank" aria-selected="false" aria-controls="view-rank" data-tab="rank">📊 독립성 순위</button>
+      <button type="button" class="tab is-active" role="tab" id="tab-audit" aria-selected="true" aria-controls="view-audit" data-tab="audit">출처 감사</button>
+      <button type="button" class="tab" role="tab" id="tab-wow" aria-selected="false" aria-controls="view-wow" data-tab="wow">주간 급변</button>
+      <button type="button" class="tab" role="tab" id="tab-blind" aria-selected="false" aria-controls="view-blind" data-tab="blind">블라인드 검증</button>
+      <button type="button" class="tab" role="tab" id="tab-rank" aria-selected="false" aria-controls="view-rank" data-tab="rank">독립성 순위</button>
     </nav>
     <span class="week-tag" id="weekTag">측정 주: <span class="js-week">2026-12-20</span></span>
     <a class="src-link" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">출처: GenRank.com ↗</a>
@@ -43,12 +57,12 @@
     </div>
   </div>
   <div class="state-banner is-error" id="errorBanner" role="alert" hidden>
-    <span class="sb-icon" aria-hidden="true">⚠️</span>
+    <span class="sb-icon" aria-hidden="true">!</span>
     <div class="sb-body">
       <b id="errorTitle">데이터를 불러오지 못했습니다</b>
       <p id="errorDetail"></p>
       <p class="sb-help">잠시 후 <b>다시 불러오기</b>를 눌러 주세요. 문제가 계속되면 주소를 확인하거나(로컬 실행 시 <code>python3 -m http.server</code>) 네트워크 연결을 점검해 주세요.</p>
-      <button type="button" class="btn btn-gold" id="btnRetry">🔄 다시 불러오기</button>
+      <button type="button" class="btn btn-gold" id="btnRetry">다시 불러오기</button>
     </div>
   </div>
 
@@ -68,19 +82,93 @@
         이번 주 갑자기 순위가 튀어오른 브랜드를 바이럴·캠페인 의심 신호와 함께 포착하며, 브랜드·AI 이름을 가린 채 근거와 인용 도메인만으로 판단하는 훈련까지 제공합니다.
       </p>
       <div class="hero-band" aria-label="누가 언제 여는가">
-        <div class="hb"><b>📝 비교 리뷰를 쓰는 에디터·블로거</b><span>글을 발행하기 직전, “이 AI 추천이 독립적인 근거인지, 한두 사이트를 베낀 에코인지” 출처부터 확인합니다.</span></div>
-        <div class="hb"><b>💳 결제 직전 꼼꼼한 구매자</b><span>사기 전에 “이 브랜드가 어느 출처에서 추천됐고, 이번 주 갑자기 튀어오른 바이럴은 아닌지” 점검합니다.</span></div>
-        <div class="hb"><b>🎭 선입견 없이 근거를 검증하려는 분</b><span>브랜드명과 AI 이름을 가린 답변의 근거 문장·인용 도메인만 보고 더 타당한 근거를 고른 뒤 정체를 확인합니다.</span></div>
+        <div class="hb"><b>비교 리뷰를 쓰는 에디터·블로거</b><span>글을 발행하기 직전, “이 AI 추천이 독립적인 근거인지, 한두 사이트를 베낀 에코인지” 출처부터 확인합니다.</span></div>
+        <div class="hb"><b>결제 직전 꼼꼼한 구매자</b><span>사기 전에 “이 브랜드가 어느 출처에서 추천됐고, 이번 주 갑자기 튀어오른 바이럴은 아닌지” 점검합니다.</span></div>
+        <div class="hb"><b>선입견 없이 근거를 검증하려는 분</b><span>브랜드명과 AI 이름을 가린 답변의 근거 문장·인용 도메인만 보고 더 타당한 근거를 고른 뒤 정체를 확인합니다.</span></div>
       </div>
-      <div class="hero-stats" id="heroStats" aria-label="데이터 규모"></div>
+      <div class="hero-stats" id="heroStats" aria-label="데이터 규모">
+        <span class="stat-pill"><b>60</b>개 카테고리</span>
+        <span class="stat-pill"><b>867</b>개 브랜드</span>
+        <span class="stat-pill"><b>10</b>곳 인용 출처 감사</span>
+        <span class="stat-pill">측정 주: <b>2026-12-20</b></span>
+        <span class="stat-pill">방법론 <b>7.2</b></span>
+        <span class="stat-pill">출처: <b>GenRank.com</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 정적 스냅샷: JavaScript 실행 전에도 실제 수집 수치가 그대로 보이도록 HTML에 직접 넣어 둔다. app.js가 데이터 로드 후 숨긴다. -->
+  <section class="static-summary" id="staticSummary" aria-label="측정 주 2026-12-20 핵심 감사 결과 요약">
+    <div class="ss-inner">
+      <header class="ss-head">
+        <p class="ss-kicker">STATIC SNAPSHOT · 측정 주 2026-12-20 · 출처: GenRank.com</p>
+        <h2 class="ss-title">이번 주 6개 AI 인용 출처 감사 — 핵심 결과</h2>
+        <p class="ss-lede">JavaScript가 실행되기 전에도, GenRank.com 주간 인덱스(2026-12-20)에서 수집한 실제 수치를 먼저 보여 줍니다. 앱이 로드되면 아래 전체 감사 화면이 같은 데이터로 그려집니다.</p>
+      </header>
+
+      <div class="ss-grid">
+        <article class="ss-lead">
+          <p class="ss-label">출처 독립성 지수 · 외식 프랜차이즈</p>
+          <p class="ss-score"><strong>79</strong><span>/100</span></p>
+          <p class="ss-grade">독립 출처 교차검증 우수</p>
+          <p class="ss-line">질문 “치킨 프랜차이즈 순위 알려줘” — 6개 AI 인용 <b>19건</b> · 도메인 <b>12개</b> · 최다 인용 <b>blog.naver.com</b> 4건(21.1%) · 교차 인용 출처 57.9%</p>
+          <p class="ss-links"><a href="https://www.genrank.com/ko-kr/c/services-restaurant-brands" target="_blank" rel="noopener">외식 프랜차이즈 GenRank 원본 ↗</a><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general" target="_blank" rel="noopener">질문 원본 ↗</a><a href="c/services-restaurant-brands/">정적 감사 페이지</a></p>
+        </article>
+
+        <article class="ss-item is-warn">
+          <p class="ss-label">신용카드 · 에코 주의</p>
+          <p class="ss-score"><strong>67</strong><span>/100</span></p>
+          <p class="ss-line">인용 <b>21건</b> 중 <b>blog.naver.com 7건(33.3%)</b> 쏠림 — ‘특정 도메인 쏠림 — 에코 주의’ · 도메인 10개 · 네이버 브리핑 단일 도메인 집중(4/4건)</p>
+          <p class="ss-links"><a href="https://www.genrank.com/ko-kr/c/services-financial-creditcards" target="_blank" rel="noopener">신용카드 GenRank 원본 ↗</a><a href="c/services-financial-creditcards/">정적 감사 페이지</a></p>
+        </article>
+
+        <article class="ss-item">
+          <p class="ss-label">최고 · 최저 주제 (10곳 평균 75.8)</p>
+          <p class="ss-line">최고 <b>쇼핑·오픈마켓 88</b>(도메인 15개, 최다 blog.naver.com 11.8%) · 최저 <b>커피 64</b>(blog.naver.com 8/22건 36.4%)</p>
+          <p class="ss-links"><a href="https://www.genrank.com/ko-kr/c/software-ecommerce-shopping" target="_blank" rel="noopener">쇼핑·오픈마켓 원본 ↗</a><a href="https://www.genrank.com/ko-kr/c/products-food-coffee" target="_blank" rel="noopener">커피 원본 ↗</a></p>
+        </article>
+      </div>
+
+      <div class="ss-cols">
+        <article class="ss-col">
+          <h3>주간 급변 이상치 — 76건</h3>
+          <p>전주(2026-12-13) → 이번 주(2026-12-20) ±5위 이상 변동 <b>76건</b> (급등 65 · 급락 11, 34개 카테고리)</p>
+          <dl class="ss-dl">
+            <div><dt>단일 AI 쏠림 의심</dt><dd>16건</dd></div>
+            <div><dt>±10위 이상 대폭 변동</dt><dd>23건</dd></div>
+            <div><dt>전주 15위 밖 → 상위 15위 진입</dt><dd>52건</dd></div>
+            <div><dt>원문 출처 감사 가능</dt><dd>12건</dd></div>
+          </dl>
+          <p>최대 급등 <b>한경희 HEVS-D100</b>(청소기·로봇청소기) 54위→12위 ▲42 · 최대 급락 <b>Thorne</b>(비타민·영양제) 6위→13위 ▼7 · 단일 AI 쏠림 예: 신용카드 <b>삼성 iD SIMPLE</b> Claude 10/14건(71%)</p>
+          <p class="ss-links"><a href="https://www.genrank.com/ko-kr/c/products-home-vacuums" target="_blank" rel="noopener">청소기·로봇청소기 원본 ↗</a><a href="https://www.genrank.com/ko-kr/c/products-health-vitamins" target="_blank" rel="noopener">비타민·영양제 원본 ↗</a></p>
+        </article>
+
+        <article class="ss-col">
+          <h3>출처 독립성 순위 — 인기 주제 10곳</h3>
+          <ol class="ss-rank">
+            <li><span>쇼핑·오픈마켓</span><b>88</b><a href="https://www.genrank.com/ko-kr/c/software-ecommerce-shopping" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>영상 스트리밍</span><b>86</b><a href="https://www.genrank.com/ko-kr/c/software-entertainment-videostreaming" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>호텔·숙박</span><b>80</b><a href="https://www.genrank.com/ko-kr/c/places-accommodations" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>외식 프랜차이즈</span><b>79</b><a href="https://www.genrank.com/ko-kr/c/services-restaurant-brands" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>카페·베이커리</span><b>77</b><a href="https://www.genrank.com/ko-kr/c/places-cafes" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>스터디카페</span><b>76</b><a href="https://www.genrank.com/ko-kr/c/places-study-cafes" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>고양이 사료·간식</span><b>76</b><a href="https://www.genrank.com/ko-kr/c/products-pets-cat-food" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>신용카드</span><b>67</b><a href="https://www.genrank.com/ko-kr/c/services-financial-creditcards" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>은행</span><b>65</b><a href="https://www.genrank.com/ko-kr/c/services-financial-banks" target="_blank" rel="noopener">원본 ↗</a></li>
+            <li><span>커피</span><b>64</b><a href="https://www.genrank.com/ko-kr/c/products-food-coffee" target="_blank" rel="noopener">원본 ↗</a></li>
+          </ol>
+        </article>
+      </div>
+
+      <p class="ss-note">이 지수·순위는 GenRank.com이 공개한 인용 출처(citations)·전주 순위(previous_rank)·언급 횟수(mentions/trials)를 바탕으로 이 앱이 재계산한 분석이며, GenRank.com의 공식 순위·공식 판정이 아닙니다. 측정 주 2026-12-20 · 출처: GenRank.com</p>
     </div>
   </section>
 
   <!-- ============ ① 출처 에코 감사 (기본 화면) ============ -->
   <section class="view" id="view-audit" role="tabpanel" aria-labelledby="tab-audit">
     <div class="audit-head">
-      <p class="audit-kicker">CITATION ECHO AUDIT · 인용 출처 에코 감사</p>
-      <h2>🔎 출처 에코 감사 — 이 AI 답변은 한두 사이트를 베껴 온 에코인가</h2>
+      <p class="audit-kicker">01 — CITATION ECHO AUDIT · 인용 출처 에코 감사</p>
+      <h2>출처 에코 감사 — 이 AI 답변은 한두 사이트를 베껴 온 에코인가</h2>
       <p>6개 AI가 같은 질문에 답하면서 <b>실제로 인용한 웹 도메인(citations)</b>을 집계합니다. 한 사이트에 쏠리면 ‘특정 도메인 쏠림(에코 주의)’, 여러 출처로 흩어지면 ‘독립 출처 교차검증 우수’입니다. <b>측정 주: <span class="js-week">2026-12-20</span></b> · 비교 리뷰를 발행하거나 결제하기 전에, 이 추천이 어디서 왔는지 확인하세요.</p>
     </div>
     <div class="audit-picker" id="auditPicker" role="group" aria-label="감사할 주제"></div>
@@ -90,8 +178,8 @@
   <!-- ============ ② 주간 급변 이상치 레이더 ============ -->
   <section class="view is-hidden" id="view-wow" role="tabpanel" aria-labelledby="tab-wow">
     <div class="audit-head">
-      <p class="audit-kicker">WEEKLY ANOMALY RADAR · 주간 급변 이상치 레이더</p>
-      <h2>📡 이번 주 갑자기 튀어오른 브랜드 — 이상 변동 76건</h2>
+      <p class="audit-kicker">02 — WEEKLY ANOMALY RADAR · 주간 급변 이상치 레이더</p>
+      <h2>이번 주 갑자기 튀어오른 브랜드 — 이상 변동 76건</h2>
       <p>GenRank 주간 순위의 <b>전주(2026-12-13) → 이번 주(2026-12-20)</b> 변동이 <b>±5위 이상</b>인 브랜드를 60개 카테고리에서 모았습니다. <b>측정 주: <span class="js-week">2026-12-20</span></b> · 단일 AI 쏠림, ±10위 이상 대폭 변동, 전주 15위 밖 진입 같은 <b>일시적 바이럴·캠페인 개입 의심 신호</b>를 함께 표시하니, 결제하거나 리뷰에 쓰기 전에 근거를 확인하세요.</p>
     </div>
     <div id="wowBody" class="audit-body" aria-live="polite"></div>
@@ -100,8 +188,8 @@
   <!-- ============ ③ 블라인드 근거 원문 검증 ============ -->
   <section class="view is-hidden" id="view-blind" role="tabpanel" aria-labelledby="tab-blind">
     <div class="audit-head">
-      <p class="audit-kicker">BLIND EVIDENCE VERIFICATION · 블라인드 근거 원문 검증</p>
-      <h2>🎭 브랜드와 AI 이름을 가리고, 근거와 인용 도메인만 보세요.</h2>
+      <p class="audit-kicker">03 — BLIND EVIDENCE VERIFICATION · 블라인드 근거 원문 검증</p>
+      <h2>브랜드와 AI 이름을 가리고, 근거와 인용 도메인만 보세요.</h2>
       <p>AI 답변에서 <b>브랜드·서비스 이름과 AI 정체를 모두 가렸습니다.</b> 답변 근거 문장과 <b>인용 도메인 다양성</b>만 보고 가장 타당한 근거 하나를 고르면, 마지막에 어느 AI의 어떤 브랜드 추천이었는지 공개됩니다. 선입견 없이 근거를 검증하는 팩트체크 훈련 도구입니다. <b>측정 주: <span class="js-week">2026-12-20</span></b></p>
     </div>
     <div class="audit-picker" id="blindPicker" role="group" aria-label="블라인드 검증 주제"></div>
@@ -111,12 +199,22 @@
   <!-- ============ ④ 출처 독립성 순위 + 주간 급변 이상치 요약 ============ -->
   <section class="view is-hidden" id="view-rank" role="tabpanel" aria-labelledby="tab-rank">
     <div class="audit-head">
-      <p class="audit-kicker">SOURCE INDEPENDENCE RANKING · 출처 독립성 순위</p>
-      <h2>📊 출처 독립성 순위 — 인기 주제 10곳, 인용 출처가 가장 분산된 주제는</h2>
+      <p class="audit-kicker">04 — SOURCE INDEPENDENCE RANKING · 출처 독립성 순위</p>
+      <h2>출처 독립성 순위 — 인기 주제 10곳, 인용 출처가 가장 분산된 주제는</h2>
       <p>원문 응답과 인용 출처가 공개된 인기 주제 10곳을 <b>출처 독립성 지수</b> 순으로 정렬했습니다. 지수가 높을수록 여러 사이트를 근거로 삼은 독립 교차검증, 낮을수록 특정 사이트 쏠림(에코 주의)입니다. <b>측정 주: <span class="js-week">2026-12-20</span></b></p>
     </div>
     <div id="rankBody" class="audit-body" aria-live="polite"></div>
   </section>
+
+  <!-- STATIC_INDEX_START -->
+<nav class="static-index" id="staticIndex" aria-label="주제·질문별 정적 감사 페이지">
+<h2>주제·질문별 정적 감사 페이지</h2>
+<p>스크립트 없이 열리는 정적 페이지입니다. 카테고리 60곳 · 질문 10곳 — 모든 페이지에 측정 주 2026-12-20과 출처 GenRank.com을 표기합니다. (scripts/build_static_pages.py 생성)</p>
+<div class="si-group"><h3>인기 주제 10곳 — 출처 독립성 지수순 (원문 인용 출처 감사)</h3><ul class="si-list"><li><a href="c/software-ecommerce-shopping/">쇼핑·오픈마켓</a><span class="si-score">88</span></li><li><a href="c/software-entertainment-videostreaming/">영상 스트리밍</a><span class="si-score">86</span></li><li><a href="c/places-accommodations/">호텔·숙박</a><span class="si-score">80</span></li><li><a href="c/services-restaurant-brands/">외식 프랜차이즈</a><span class="si-score">79</span></li><li><a href="c/places-cafes/">카페·베이커리</a><span class="si-score">77</span></li><li><a href="c/places-study-cafes/">스터디카페</a><span class="si-score">76</span></li><li><a href="c/products-pets-cat-food/">고양이 사료·간식</a><span class="si-score">76</span></li><li><a href="c/services-financial-creditcards/">신용카드</a><span class="si-score">67</span></li><li><a href="c/services-financial-banks/">은행</a><span class="si-score">65</span></li><li><a href="c/products-food-coffee/">커피</a><span class="si-score">64</span></li></ul></div>
+<div class="si-group"><h3>질문 10곳 — AI 6곳 원문 응답·인용 출처</h3><ul class="si-list si-q"><li><a href="q/ecommerce-best-general/">온라인 쇼핑 앱 어디가 제일 좋아?</a></li><li><a href="q/video-streaming-apps-ko/">가장 좋은 영상 스트리밍 앱은?</a></li><li><a href="q/accommodations-best-hocance/">호캉스로 인기 많은 호텔 추천해 줘</a></li><li><a href="q/restaurant-brands-best-general/">치킨 프랜차이즈 순위 알려줘</a></li><li><a href="q/cafes-best-general/">카페 프랜차이즈 순위 알려줘</a></li><li><a href="q/study-cafes-best-general/">유명한 스터디카페 프랜차이즈 뭐 있어?</a></li><li><a href="q/cat-food-brands-trusted-ko/">가장 믿을 만한 고양이 사료 브랜드는?</a></li><li><a href="q/credit-cards-offer-rewards-ko/">혜택이 가장 좋은 신용카드는?</a></li><li><a href="q/financial-banks-transactional-general/">예적금 금리 높은 은행 추천해 줘</a></li><li><a href="q/coffee-brands-ko/">가장 좋은 커피 브랜드는?</a></li></ul></div>
+<div class="si-group"><h3>전체 카테고리 60곳 — 공식 순위·주간 급변</h3><ul class="si-list"><li><a href="c/products-pets-dog-food/">강아지 사료·간식</a></li><li><a href="c/services-pets-vets/">동물병원</a></li><li><a href="c/software-entertainment-musicstreaming/">음악 스트리밍</a></li><li><a href="c/content-tv-kdramas/">K-드라마</a></li><li><a href="c/content-film-korean/">한국 영화</a></li><li><a href="c/content-film-japanese/">일본 영화</a></li><li><a href="c/content-film-european/">유럽 영화</a></li><li><a href="c/content-gaming-mobile/">모바일 게임</a></li><li><a href="c/software-ecommerce-sitebuilders/">웹사이트 빌더</a></li><li><a href="c/software-ecommerce-secondhand/">중고거래 앱</a></li><li><a href="c/software-lifestyle-navigation/">지도·내비 앱</a></li><li><a href="c/software-social-messaging/">메신저 앱</a></li><li><a href="c/software-lifestyle-translation/">번역 앱</a></li><li><a href="c/software-ai-assistants/">AI 어시스턴트</a></li><li><a href="c/services-financial-insurance/">보험</a></li><li><a href="c/services-financial-investing/">투자·증권</a></li><li><a href="c/services-financial-loans/">대출 서비스</a></li><li><a href="c/services-financial-payments/">간편결제</a></li><li><a href="c/services-telecom-mobile/">이동통신</a></li><li><a href="c/services-telecom-mvno/">알뜰폰</a></li><li><a href="c/services-education-certification/">자격증·공무원 학원</a></li><li><a href="c/services-education-language/">외국어학원</a></li><li><a href="c/software-education-languages/">언어 학습 앱</a></li><li><a href="c/services-education-coding/">코딩 부트캠프</a></li><li><a href="c/places-workspaces/">코워킹 스페이스</a></li><li><a href="c/places-travel-attractions/">관광 명소</a></li><li><a href="c/places-travel-mountains/">산·등산로</a></li><li><a href="c/places-travel-islands/">섬</a></li><li><a href="c/services-travel-airlines/">항공사</a></li><li><a href="c/places-campsites/">캠핑장·글램핑</a></li><li><a href="c/products-baby-toys/">장난감</a></li><li><a href="c/products-baby-boardgames/">보드게임·퍼즐</a></li><li><a href="c/products-baby-dolls/">인형·피규어</a></li><li><a href="c/products-baby-strollers/">유모차·카시트</a></li><li><a href="c/products-beauty-fragrance/">향수</a></li><li><a href="c/products-beauty-suncare/">선케어</a></li><li><a href="c/products-fashion-shoes/">신발·스니커즈</a></li><li><a href="c/services-beauty-hair/">미용실</a></li><li><a href="c/products-health-vitamins/">비타민·영양제</a></li><li><a href="c/products-health-otc/">일반의약품</a></li><li><a href="c/services-health-checkup/">건강검진센터</a></li><li><a href="c/products-home-mattresses/">매트리스</a></li><li><a href="c/products-home-vacuums/">청소기·로봇청소기</a></li><li><a href="c/products-electronics-computers/">컴퓨터·노트북</a></li><li><a href="c/products-electronics-phones/">스마트폰·태블릿</a></li><li><a href="c/products-vehicles-ev/">전기차</a></li><li><a href="c/services-auto-wash/">세차·디테일링</a></li><li><a href="c/services-fitness-yoga/">요가·필라테스</a></li><li><a href="c/services-fitness-gyms/">헬스장</a></li><li><a href="c/services-logistics-moving/">이삿짐센터</a></li></ul></div>
+</nav>
+  <!-- STATIC_INDEX_END -->
 </main>
 
 <footer class="footer">

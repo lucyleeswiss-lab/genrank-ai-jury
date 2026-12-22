@@ -19,6 +19,21 @@
   const SERIF = '"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Georgia,serif';
   const SANS = '"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",system-ui,sans-serif';
 
+  /* ------------------------------ GenRank.com 원본 링크 ------------------------------ */
+  // 실제 동작하는 주소만 사용: /ko-kr/c/{category key}, /ko-kr/q/{question slug}, /ko-kr/e/{brand slug}
+  const GR = 'https://www.genrank.com/ko-kr';
+  const catUrl = (key) => `${GR}/c/${encodeURIComponent(key)}`;
+  const qUrl = (slug) => `${GR}/q/${encodeURIComponent(slug)}`;
+  const eUrl = (slug) => `${GR}/e/${encodeURIComponent(slug)}`;
+  const ext = '<span class="gr-ext" aria-hidden="true">↗</span>';
+  const grA = (href, label, cls) => `<a class="${cls || 'gr-link'}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}${ext}</a>`;
+  const catLink = (cat, label) => grA(catUrl(cat.key), label || `GenRank ‘${cat.short}’ 원본 보기`, 'gr-link');
+  const qLink = (slug, label) => grA(qUrl(slug), label || 'GenRank 질문 원본 보기', 'gr-link');
+  const brandAnchor = (cat, name) => {
+    const r = ((cat && cat.rankings) || []).find((x) => x.name === name || x.slug === name);
+    return (r && r.slug) ? grA(eUrl(r.slug), name, 'gr-brand') : esc(name);
+  };
+
   /* ------------------------------ 상태 ------------------------------ */
   let DATA = null;
   let SURF = [];          // 6개 AI 표면
@@ -87,13 +102,13 @@
       const signals = [];
       if (rankDelta != null && Math.abs(rankDelta) >= ANOM) {
         if (Math.abs(rankDelta) >= BIG) {
-          signals.push({ key: 'big', cls: 'sig-big', icon: '🔥', text: `대폭 급변 ${rankDelta > 0 ? '▲' : '▼'}${Math.abs(rankDelta)}위` });
+          signals.push({ key: 'big', cls: 'sig-big', text: `대폭 급변 ${rankDelta > 0 ? '▲' : '▼'}${Math.abs(rankDelta)}위` });
         }
         if (rankDelta > 0 && prevRank != null && prevRank > 15 && officialRank != null && officialRank <= 15) {
-          signals.push({ key: 'new', cls: 'sig-new', icon: '🆕', text: `전주 ${prevRank}위(15위 밖) → 이번 주 ${officialRank}위 진입` });
+          signals.push({ key: 'new', cls: 'sig-new', text: `전주 ${prevRank}위(15위 밖) → 이번 주 ${officialRank}위 진입` });
         }
         if (mentions >= 2 && topShare >= SINGLE_AI_SHARE) {
-          signals.push({ key: 'single', cls: 'sig-single', icon: '⚠️', text: `단일 AI 쏠림 — ${topSurf.short} ${topMentions}/${mentions}건 (${pct0(topShare)}%)` });
+          signals.push({ key: 'single', cls: 'sig-single', text: `단일 AI 쏠림 — ${topSurf.short} ${topMentions}/${mentions}건 (${pct0(topShare)}%)` });
         }
       }
       return {
@@ -386,13 +401,14 @@
     const echo = getEcho(cat);
     if (!echo || echo.empty) {
       body.innerHTML = `<div class="empty-state" id="auditEmpty" role="status">
-        <span class="es-icon" aria-hidden="true">🔎</span>
+        <span class="es-mark" aria-hidden="true">0</span>
         <b>‘${esc(cat.short)}’ 주제는 인용 출처 감사 자료가 없습니다. (0건)</b>
         <p>출처 에코 감사는 6개 AI의 실제 원문 응답과 인용 출처가 함께 공개된 <b>인기 주제 10곳</b>(외식 프랜차이즈, 영상 스트리밍, 신용카드, 쇼핑·오픈마켓, 은행, 스터디카페, 카페·베이커리, 고양이 사료·간식, 커피, 호텔·숙박)에서만 계산할 수 있습니다. 위의 주제 칩에서 하나를 고르거나, 아래 버튼을 눌러 감사 가능한 첫 주제로 돌아가세요.</p>
         <div class="es-actions">
-          <button type="button" class="btn btn-gold btn-sm" id="btnAuditReset">↺ 필터 초기화 — 감사 가능한 주제로</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnAuditToRank">📊 독립성 순위 보기</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnAuditReset">필터 초기화 — 감사 가능한 주제로</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnAuditToRank">독립성 순위 보기</button>
         </div>
+        <p class="es-src">${catLink(cat, `GenRank ‘${cat.short}’ 카테고리 원본 보기`)}</p>
       </div>`;
       return;
     }
@@ -405,19 +421,24 @@
 
     const aiCards = echo.perAI.map((x) => {
       const s = x.surface;
-      const icon = x.flag.cls === 'warn' ? '⚠️ ' : (x.flag.cls === 'ok' ? '✅ ' : '· ');
-      return `<div class="ai-card">
+      const stateCls = x.flag.cls === 'warn' ? ' is-warn' : (x.flag.cls === 'ok' ? ' is-ok' : '');
+      return `<div class="ai-card${stateCls}">
         <div class="ai-card-head"><span class="ai-card-name">${esc(s.short)}</span><span class="ai-prov">${esc(s.name)}${s.provider ? ' · ' + esc(s.provider) : ''}</span></div>
         ${x.ok ? `<div class="ai-card-body">인용 <b>${x.count}건</b> · 도메인 <b>${x.uniqueDomains}개</b> · 다른 AI도 인용한 도메인 <b>${x.overlapCount}/${x.uniqueDomains}</b>${x.topDomain ? ` · 최다 <b>${esc(x.topDomain)}</b> ${x.topCount}건` : ''}</div>
           <div class="ai-cits">${x.domains.length ? x.domains.slice(0, 8).map((d) => `<span class="w-cit">${esc(d)}</span>`).join('') : '<span class="w-cit">인용 출처 없음</span>'}</div>
-          <div class="ai-flag ${x.flag.cls}">${icon}${esc(x.flag.text)}</div>`
+          <div class="ai-flag ${x.flag.cls}">${esc(x.flag.text)}</div>`
         : `<div class="ai-card-body">이 질문에 응답이 없습니다.</div>`}
       </div>`;
     }).join('');
 
     const singleShare = echo.total ? echo.singleCount / echo.total : 0;
+    const qSlug = cat.witness.question.slug;
     body.innerHTML = `
       <div class="audit-verdict ${echo.levelCls}" id="auditVerdict">
+        <div class="av-meta">
+          <span class="av-cat">${esc(cat.group)} · ${esc(cat.name)}</span>
+          ${catLink(cat, `GenRank ‘${cat.short}’ 카테고리 원본 보기`)}
+        </div>
         <div class="av-top">
           <div class="av-score">
             <span class="av-k">출처 독립성 지수</span>
@@ -425,7 +446,7 @@
             <span class="echo-pill" id="echoLevel">${esc(echo.level)}</span>
           </div>
           <div class="av-body">
-            <h3>Q. ${esc(cat.witness.question.text)}</h3>
+            <h3>Q. ${esc(cat.witness.question.text)} ${grA(qUrl(qSlug), 'GenRank 질문 원본', 'gr-inline')}</h3>
             <p id="echoVerdictText">${esc(echo.verdictText)}</p>
             <div class="av-counts"><span>총 인용 <b>${echo.total}건</b></span><span>도메인 <b>${echo.distinctDomains}개</b></span><span>최다 인용 <b>${esc(echo.top.domain)}</b> ${echo.top.count}건 (${pct1(echo.topShare)}%)</span><span>교차 인용 출처 <b>${pct1(echo.sharedShare)}%</b></span></div>
           </div>
@@ -433,62 +454,56 @@
       </div>
 
       <div class="vc-actions">
-        <button type="button" class="btn btn-gold" id="btnPng">🖼️ 감사 리포트 카드 PNG 저장</button>
-        <button type="button" class="btn btn-ghost" id="btnCopy">🔗 링크 복사</button>
+        <button type="button" class="btn btn-gold" id="btnPng">감사 리포트 카드 PNG 저장</button>
+        <button type="button" class="btn btn-ghost" id="btnCopy">링크 복사</button>
+        <span class="vc-hint">측정 주 ${esc(DATA.week_start)} · 출처 GenRank.com · 재계산 분석(공식 순위 아님)</span>
       </div>
 
       <div class="audit-stats">
-        <div class="as-box"><div class="as-k">출처 독립성 지수</div><div class="as-v">${echo.independence}<small style="font-size:.72rem">/100</small></div><div class="as-s">100 × (1 − 최다 인용 도메인 점유율). 높을수록 여러 출처로 분산</div></div>
+        <div class="as-box is-lead"><div class="as-k">출처 독립성 지수</div><div class="as-v">${echo.independence}<small style="font-size:.72rem">/100</small></div><div class="as-s">100 × (1 − 최다 인용 도메인 점유율). 높을수록 여러 출처로 분산</div></div>
         <div class="as-box"><div class="as-k">최다 인용 도메인</div><div class="as-v is-text" title="${esc(echo.top.domain)}">${esc(echo.top.domain)}</div><div class="as-s">${echo.top.count}건 · 전체의 ${pct1(echo.topShare)}% · AI ${echo.top.ais.size}명이 인용</div></div>
         <div class="as-box"><div class="as-k">교차 인용 출처 비중</div><div class="as-v">${pct1(echo.sharedShare)}<small style="font-size:.72rem">%</small></div><div class="as-s">2명 이상 AI가 함께 인용한 도메인 ${echo.sharedDomains}/${echo.distinctDomains}개 · ${echo.sharedCount}건</div></div>
         <div class="as-box"><div class="as-k">단독 AI 전용 출처</div><div class="as-v">${pct1(singleShare)}<small style="font-size:.72rem">%</small></div><div class="as-s">한 명의 AI만 인용한 출처 ${echo.singleCount}건 — AI마다 다른 고유 근거</div></div>
       </div>
 
       <div class="audit-panel">
-        <h3>📊 도메인 분포 — 어떤 사이트가 몇 번 인용됐나</h3>
-        <p class="ap-sub">전체 ${echo.distinctDomains}개 도메인 · 막대는 인용 건수 기준 · 배지 = 그 도메인을 인용한 AI</p>
+        <h3>도메인 분포 — 어떤 사이트가 몇 번 인용됐나</h3>
+        <p class="ap-sub">전체 ${echo.distinctDomains}개 도메인 · 막대는 인용 건수 기준 · 배지 = 그 도메인을 인용한 AI · 원문 인용 링크는 아래 ‘원문 인용 스니펫’에서 확인 · ${grA(GR + '/sources', 'GenRank 전체 출처 순위 보기', 'gr-link')}</p>
         <div class="dom-dist">${domRows}</div>
       </div>
 
       <div class="audit-panel">
-        <h3>🤖 AI별 인용 감사</h3>
+        <h3>AI별 인용 감사</h3>
         <p class="ap-sub">각 AI가 어느 도메인을 몇 건 인용했고, 다른 AI와 겹치는 출처가 몇 개인지 보여 줍니다. ‘단일 도메인 집중’은 한 AI의 답이 한 사이트만 반복 인용한 경우입니다.</p>
         <div class="ai-audit-grid">${aiCards}</div>
       </div>
 
       <div class="audit-panel" id="snippetPanel">
-        <h3>📎 원문 인용 스니펫 — 각 AI가 실제로 인용한 링크와 발췌</h3>
-        <p class="ap-sub">GenRank.com이 공개한 6개 AI 원문 응답 발췌(최대 180자)와 그 응답에 붙은 인용 링크입니다. 링크를 눌러 원문을 직접 확인하세요.</p>
+        <h3>원문 인용 스니펫 — 각 AI가 실제로 인용한 링크와 발췌</h3>
+        <p class="ap-sub">GenRank.com이 공개한 6개 AI 원문 응답 발췌(최대 180자)와 그 응답에 붙은 인용 링크입니다. 링크를 눌러 원문을 직접 확인하세요. · ${catLink(cat, '카테고리 원본')} · ${grA(qUrl(qSlug), '질문 원본', 'gr-link')}</p>
         <div class="snip-grid">${snippetsHtml(cat)}</div>
       </div>
 
-      <p class="audit-note">계산 기준 — 화면에 실린 6개 AI 원문 응답(witness.responses)의 인용 링크 ${echo.total}건(응답별 같은 URL 중복 제거)을 도메인 단위로 집계했습니다. 출처 독립성 지수 78 이상 ‘독립 출처 교차검증 우수’, 68~77 ‘일부 쏠림 — 원문 확인 권장’, 67 이하 ‘특정 도메인 쏠림 — 에코 주의’로 분류합니다. 측정 주 ${esc(DATA.week_start)} · 이 분석은 GenRank.com이 공개한 citations를 바탕으로 이 앱이 재계산한 결과이며 GenRank.com의 공식 순위·공식 판정이 아닙니다. · <a href="https://www.genrank.com/ko-kr/q/${encodeURIComponent(cat.witness.question.slug)}" target="_blank" rel="noopener">GenRank에서 질문 원본 보기 ↗</a></p>`;
+      <p class="audit-note">계산 기준 — 화면에 실린 6개 AI 원문 응답(witness.responses)의 인용 링크 ${echo.total}건(응답별 같은 URL 중복 제거)을 도메인 단위로 집계했습니다. 출처 독립성 지수 78 이상 ‘독립 출처 교차검증 우수’, 68~77 ‘일부 쏠림 — 원문 확인 권장’, 67 이하 ‘특정 도메인 쏠림 — 에코 주의’로 분류합니다. 측정 주 ${esc(DATA.week_start)} · 이 분석은 GenRank.com이 공개한 citations를 바탕으로 이 앱이 재계산한 결과이며 GenRank.com의 공식 순위·공식 판정이 아닙니다. · ${grA(qUrl(qSlug), 'GenRank에서 질문 원본 보기', 'gr-link')}</p>`;
   }
 
   /* ------------------------------ ② 주간 급변 탭 ------------------------------ */
-  function wowSigLabel(key) {
-    if (key === 'single') return '⚠️ 단일 AI 쏠림';
-    if (key === 'big') return '🔥 ±10위 이상 대폭 변동';
-    if (key === 'new') return '🆕 전주 15위 밖 → 진입';
-    if (key === 'audited') return '🎯 인용 출처 감사 가능';
-    return '전체 신호';
-  }
-
   function wowRowHtml(item) {
     const cat = item.cat, r = item.r;
     const up = r.rankDelta > 0;
-    const sigBadges = r.signals.map((s) => `<span class="badge sig-badge ${s.cls}" title="${esc(s.text)}">${esc(s.icon)} ${esc(s.text)}</span>`).join('');
+    const sigBadges = r.signals.map((s) => `<span class="badge sig-badge ${s.cls}">${esc(s.text)}</span>`).join('');
     const auditBadge = (item.audited && item.echo && !item.echo.empty)
-      ? `<span class="badge sig-badge sig-audit">🎯 출처 감사 가능 — 독립성 ${item.echo.independence}점 · ${esc(item.echo.level)}</span>`
+      ? `<span class="badge sig-badge sig-audit">출처 감사 가능 — 독립성 ${item.echo.independence}점 · ${esc(item.echo.level)}</span>`
       : '';
     const aiTxt = r.topSurf && r.mentions > 0 ? `최다 언급 AI ${esc(r.topSurf.short)} ${r.topMentions}/${r.mentions}건(${pct0(r.topShare)}%)` : '';
     const action = item.audited
       ? `<button type="button" class="btn btn-ghost btn-sm" data-audit-cat="${esc(cat.key)}" title="${esc(cat.short)} 출처 감사 보기">출처 감사 보기 →</button>`
       : `<span class="wr-noaudit">원문 응답·인용 출처 비공개 카테고리</span>`;
+    const brandName = r.slug ? grA(eUrl(r.slug), r.name, 'wr-name gr-brand') : `<span class="wr-name">${esc(r.name)}</span>`;
     return `<div class="wow-row" data-wow-row>
       <div class="wr-delta ${up ? 'up' : 'down'}">${up ? '▲' + r.rankDelta : '▼' + (-r.rankDelta)}<small>${r.prevRank}→${r.officialRank}위</small></div>
       <div class="wr-main">
-        <div class="wr-name-line"><span class="wr-name">${esc(r.name)}</span><span class="badge ${up ? 'badge-spike' : 'badge-drop'}">📡 ${up ? '급등' : '급락'}</span><span class="wr-cat">${esc(cat.short)}</span>${auditBadge}</div>
+        <div class="wr-name-line">${brandName}<span class="badge ${up ? 'badge-spike' : 'badge-drop'}">${up ? '급등' : '급락'}</span>${grA(catUrl(cat.key), cat.short, 'wr-cat gr-cat')}${auditBadge}</div>
         <div class="wr-sig-line">${sigBadges || '<span class="sig-none">의심 신호 없음 — 순위 변동만 관찰</span>'}</div>
         <div class="wr-meta">공식 ${r.officialRank}위 · 4주 언급 <b>${r.totMentions}/${r.totTrials}</b> (${pct1(r.rate)}%) · ${aiTxt}</div>
       </div>
@@ -513,16 +528,18 @@
     $$('#view-wow [data-wowdir]').forEach((b) => b.classList.toggle('is-active', b.dataset.wowdir === state.wowDir));
     if (!filtered.length) {
       listEl.innerHTML = `<div class="empty-state" id="wowEmpty" role="status">
-        <span class="es-icon" aria-hidden="true">🔍</span>
+        <span class="es-mark" aria-hidden="true">0</span>
         <b>조건에 맞는 급변 브랜드가 없습니다. (0건)</b>
         <p>${q ? `검색어 “${esc(state.wowQuery.trim())}”` : '선택한 필터'}와 일치하는 브랜드·카테고리가 이번 주 ±${ANOM}위 이상 급변 목록(${all.length}건)에 없습니다. 필터를 초기화하면 전체 ${all.length}건이 다시 표시됩니다.</p>
-        <div class="es-actions"><button type="button" class="btn btn-gold btn-sm" id="btnWowReset">↺ 필터 초기화</button></div>
+        <div class="es-actions"><button type="button" class="btn btn-gold btn-sm" id="btnWowReset">필터 초기화</button></div>
       </div>`;
       return;
     }
     const ups = filtered.filter((it) => it.r.rankDelta > 0).sort((a, b) => b.r.rankDelta - a.r.rankDelta);
     const downs = filtered.filter((it) => it.r.rankDelta < 0).sort((a, b) => a.r.rankDelta - b.r.rankDelta);
-    let html = '';
+    const catSrc = (state.wowCat !== 'all' && CATMAP[state.wowCat])
+      ? `<p class="wow-cat-src">선택한 카테고리 — ${catLink(CATMAP[state.wowCat], `GenRank ‘${CATMAP[state.wowCat].short}’ 카테고리 원본 보기`)}</p>` : '';
+    let html = catSrc;
     if (ups.length) html += `<div class="wow-panel"><h3>▲ 급등 ${ups.length}건 <small>전주보다 순위가 올라간 브랜드</small></h3><div class="wow-list">${ups.map(wowRowHtml).join('')}</div></div>`;
     if (downs.length) html += `<div class="wow-panel"><h3>▼ 급락 ${downs.length}건 <small>전주보다 순위가 내려간 브랜드</small></h3><div class="wow-list">${downs.map(wowRowHtml).join('')}</div></div>`;
     listEl.innerHTML = html;
@@ -536,15 +553,15 @@
       catKeys.map((k) => `<option value="${esc(k)}">${esc(CATMAP[k].short)} (${s.catCounts[k]}건)</option>`).join('');
     const sigOpts = [
       ['all', `전체 신호 (${s.all.length}건)`],
-      ['single', `⚠️ 단일 AI 쏠림 (${s.single}건)`],
-      ['big', `🔥 ±10위 이상 대폭 변동 (${s.big}건)`],
-      ['new', `🆕 전주 15위 밖 → 진입 (${s.fresh}건)`],
-      ['audited', `🎯 인용 출처 감사 가능 (${s.audited}건)`],
+      ['single', `단일 AI 쏠림 (${s.single}건)`],
+      ['big', `±10위 이상 대폭 변동 (${s.big}건)`],
+      ['new', `전주 15위 밖 → 진입 (${s.fresh}건)`],
+      ['audited', `인용 출처 감사 가능 (${s.audited}건)`],
     ].map(([v, l]) => `<option value="${v}"${state.wowSig === v ? ' selected' : ''}>${l}</option>`).join('');
 
     body.innerHTML = `
       <div class="audit-stats">
-        <div class="as-box"><div class="as-k">이번 주 ±${ANOM}위 이상 급변</div><div class="as-v">${s.all.length}<small style="font-size:.72rem">건</small></div><div class="as-s">급등 ${s.ups.length}건 · 급락 ${s.downs.length}건 (60개 카테고리 상위 15개 브랜드)</div></div>
+        <div class="as-box is-lead"><div class="as-k">이번 주 ±${ANOM}위 이상 급변</div><div class="as-v">${s.all.length}<small style="font-size:.72rem">건</small></div><div class="as-s">급등 ${s.ups.length}건 · 급락 ${s.downs.length}건 (60개 카테고리 상위 15개 브랜드)</div></div>
         <div class="as-box"><div class="as-k">급변이 나온 카테고리</div><div class="as-v">${s.cats}<small style="font-size:.72rem">/ 60곳</small></div><div class="as-s">나머지 ${Math.max(CATS.length - s.cats, 0)}개 카테고리는 ±${ANOM}위 이상 급변 없음</div></div>
         <div class="as-box"><div class="as-k">최대 급등</div><div class="as-v is-text">${s.topUp ? esc(s.topUp.r.name) : '-'}</div><div class="as-s">${s.topUp ? esc(s.topUp.cat.short) + ' · ' + s.topUp.r.prevRank + '위 → ' + s.topUp.r.officialRank + '위 (▲' + s.topUp.r.rankDelta + ')' : ''}</div></div>
         <div class="as-box"><div class="as-k">최대 급락</div><div class="as-v is-text">${s.topDown ? esc(s.topDown.r.name) : '-'}</div><div class="as-s">${s.topDown ? esc(s.topDown.cat.short) + ' · ' + s.topDown.r.prevRank + '위 → ' + s.topDown.r.officialRank + '위 (▼' + (-s.topDown.r.rankDelta) + ')' : ''}</div></div>
@@ -552,16 +569,16 @@
 
       <div class="sig-summary" role="group" aria-label="의심 신호별 보기">
         <button type="button" class="sig-chip${state.wowSig === 'all' ? ' is-active' : ''}" data-wowsig="all">전체 <b>${s.all.length}</b>건</button>
-        <button type="button" class="sig-chip sig-single${state.wowSig === 'single' ? ' is-active' : ''}" data-wowsig="single">⚠️ 단일 AI 쏠림 <b>${s.single}</b>건</button>
-        <button type="button" class="sig-chip sig-big${state.wowSig === 'big' ? ' is-active' : ''}" data-wowsig="big">🔥 ±${BIG}위 이상 대폭 변동 <b>${s.big}</b>건</button>
-        <button type="button" class="sig-chip sig-new${state.wowSig === 'new' ? ' is-active' : ''}" data-wowsig="new">🆕 전주 15위 밖 → 진입 <b>${s.fresh}</b>건</button>
-        <button type="button" class="sig-chip sig-audit${state.wowSig === 'audited' ? ' is-active' : ''}" data-wowsig="audited">🎯 인용 출처 감사 가능 <b>${s.audited}</b>건</button>
+        <button type="button" class="sig-chip sig-single${state.wowSig === 'single' ? ' is-active' : ''}" data-wowsig="single">단일 AI 쏠림 <b>${s.single}</b>건</button>
+        <button type="button" class="sig-chip sig-big${state.wowSig === 'big' ? ' is-active' : ''}" data-wowsig="big">±${BIG}위 이상 대폭 변동 <b>${s.big}</b>건</button>
+        <button type="button" class="sig-chip sig-new${state.wowSig === 'new' ? ' is-active' : ''}" data-wowsig="new">전주 15위 밖 → 진입 <b>${s.fresh}</b>건</button>
+        <button type="button" class="sig-chip sig-audit${state.wowSig === 'audited' ? ' is-active' : ''}" data-wowsig="audited">인용 출처 감사 가능 <b>${s.audited}</b>건</button>
       </div>
 
       <div class="wow-radar" id="wowRadarGlobal">
         <div class="wow-head">
-          <h3>📡 전역 주간 급변 목록 <small>ALL CATEGORIES</small></h3>
-          <span>측정 주 ${esc(DATA.week_start)} · 전주 ${esc(DATA.previous_week || '-')} → 이번 주 ${esc(DATA.week_start)} · 공식 순위 기준 · ±${ANOM}위 이상</span>
+          <h3>전역 주간 급변 목록 <small>ALL CATEGORIES</small></h3>
+          <span>측정 주 ${esc(DATA.week_start)} · 전주 ${esc(DATA.previous_week || '-')} → 이번 주 ${esc(DATA.week_start)} · 공식 순위 기준 · ±${ANOM}위 이상 · ${grA(GR + '/sources', 'GenRank 출처 순위', 'gr-inline')}</span>
         </div>
         <div class="brand-filter-bar wow-filter-bar">
           <label class="sr-only" for="wowQuery">브랜드·카테고리 검색</label>
@@ -577,7 +594,7 @@
           </div>
           <span class="bf-count" id="wowCount" aria-live="polite"></span>
         </div>
-        <p class="wow-notes">의심 신호 기준(휴리스틱) — <b>⚠️ 단일 AI 쏠림</b>: 이 브랜드의 언급 ${'2'}건 이상 중 한 AI가 ${Math.round(SINGLE_AI_SHARE * 100)}% 이상을 차지(<b>일시적 바이럴·캠페인 개입 의심</b>) · <b>🔥 대폭 변동</b>: ±${BIG}위 이상 · <b>🆕 표본 밖 진입</b>: 전주 순위 15위 밖에서 이번 주 상위 15위 진입. 공식 순위(previous_rank → rank)와 4주 언급 횟수(mentions/trials)를 바탕으로 한 재계산이며 GenRank.com의 공식 판정이 아닙니다. · 측정 주 ${esc(DATA.week_start)}</p>
+        <p class="wow-notes">의심 신호 기준(휴리스틱) — <b>단일 AI 쏠림</b>: 이 브랜드의 언급 2건 이상 중 한 AI가 ${Math.round(SINGLE_AI_SHARE * 100)}% 이상을 차지(<b>일시적 바이럴·캠페인 개입 의심</b>) · <b>대폭 변동</b>: ±${BIG}위 이상 · <b>표본 밖 진입</b>: 전주 순위 15위 밖에서 이번 주 상위 15위 진입. 공식 순위(previous_rank → rank)와 4주 언급 횟수(mentions/trials)를 바탕으로 한 재계산이며 GenRank.com의 공식 판정이 아닙니다. · 측정 주 ${esc(DATA.week_start)}</p>
       </div>
       <div id="wowList" class="wow-groups"></div>`;
 
@@ -596,12 +613,12 @@
     const items = blindItems(cat);
     if (!w || !items.length) {
       body.innerHTML = `<div class="empty-state" id="blindEmpty" role="status">
-        <span class="es-icon" aria-hidden="true">🎭</span>
+        <span class="es-mark" aria-hidden="true">0</span>
         <b>‘${esc(cat.short)}’ 주제는 블라인드 근거 검증 자료가 없습니다. (0건)</b>
         <p>블라인드 근거 검증은 6개 AI의 실제 원문 응답 발췌가 공개된 <b>인기 주제 10곳</b>에서만 할 수 있습니다. 위의 주제 칩에서 하나를 고르세요.</p>
         <div class="es-actions">
-          <button type="button" class="btn btn-gold btn-sm" id="btnBlindReset">↺ 필터 초기화 — 감사 가능한 주제로</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnBlindToRank">📊 독립성 순위 보기</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnBlindReset">필터 초기화 — 감사 가능한 주제로</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnBlindToRank">독립성 순위 보기</button>
         </div>
       </div>`;
       return;
@@ -614,7 +631,8 @@
     const intro = `<div class="blind-intro">
       <div class="bi-q">${esc(w.question.text)}</div>
       <p>답변 순서는 섞었고, 브랜드·서비스 이름은 <mark>브랜드A·B…</mark>로 가렸습니다. AI 이름도 숨겼습니다. 근거 문장과 <b>인용 도메인</b>만 읽고 <b>가장 타당한 근거 하나</b>를 고르세요. ${pick ? '고르셨습니다 — 아래에서 정체와 추천 브랜드가 공개됩니다.' : '고르면 정체와 추천 브랜드가 공개됩니다.'}</p>
-      <div class="bi-status" id="blindStatus">${pick && picked ? '✅ 공개 완료 — 내가 고른 답변: ' + esc(picked.surface.name) + (picked.surface.provider ? ' (' + esc(picked.surface.provider) + ')' : '') : '아직 고르지 않았습니다 — 6개 중 1개를 선택하세요.'}</div>
+      <div class="bi-status" id="blindStatus">${pick && picked ? '공개 완료 — 내가 고른 답변: ' + esc(picked.surface.name) + (picked.surface.provider ? ' (' + esc(picked.surface.provider) + ')' : '') : '아직 고르지 않았습니다 — 6개 중 1개를 선택하세요.'}</div>
+      <p class="bi-src">${catLink(cat, `GenRank ‘${cat.short}’ 카테고리 원본 보기`)} · ${grA(qUrl(w.question.slug), '질문 원본', 'gr-link')}</p>
     </div>`;
 
     let resultHtml = '';
@@ -627,13 +645,14 @@
         : (picked.domains.length < avg - 1e-9
           ? '적습니다 — 출처 다양성이 평균보다 낮은 답변을 골랐습니다. 이름을 가린 상태에서도 가장 여러 출처를 갖춘 답을 골랐는지 돌아보세요.'
           : '같습니다 — 출처 다양성은 6개 답변의 평균 수준입니다.');
+      const entHtml = picked.entities.length ? picked.entities.map((n) => brandAnchor(cat, n)).join(' · ') : '-';
       resultHtml = `<div class="blind-result" id="blindResult" role="status">
-        <h3>고른 답변: ${esc(s.name)}${s.provider ? ' (' + esc(s.provider) + ')' : ''} — 추천 브랜드 ${esc(picked.entities.join(' · ') || '-')}</h3>
+        <h3>고른 답변: ${esc(s.name)}${s.provider ? ' (' + esc(s.provider) + ')' : ''} — 추천 브랜드 ${entHtml}</h3>
         <p>이 답변의 <b>인용 도메인 ${picked.domains.length}개</b>는 6개 답변 평균 ${avg.toFixed(1)}개보다 ${esc(diffTxt)}</p>
-        <p>정체 공개 — 6개 답변 중 <b>${esc(s.name)}</b>의 답이었습니다. 이 답변이 추천한 브랜드: <b>${esc(picked.entities.join(' · ') || '-')}</b></p>
+        <p>정체 공개 — 6개 답변 중 <b>${esc(s.name)}</b>의 답이었습니다. 이 답변이 추천한 브랜드: <b>${entHtml}</b></p>
         <div class="br-actions">
-          <button type="button" class="btn btn-gold btn-sm" id="btnBlindAgain">🎭 다시 하기 (순서 새로 섞기)</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-goto-audit>🔎 이 주제 출처 감사 보기</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnBlindAgain">다시 하기 (순서 새로 섞기)</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-goto-audit>이 주제 출처 감사 보기</button>
         </div>
       </div>`;
     }
@@ -647,21 +666,22 @@
           <div class="bc-top"><span class="bc-label">답변 ${i + 1}</span><span class="bc-cits">인용 도메인 ${it.domains.length}개</span></div>
           <p class="bc-excerpt">${maskExcerpt(it.excerpt, maskList)}</p>
           <div class="bc-doms">${domChips}</div>
-          <div class="bc-cta">👍 이 답변 고르기</div>
+          <div class="bc-cta">이 답변 고르기</div>
         </button>`;
       }
       const isPick = id === pick;
+      const entHtml2 = it.entities.length ? it.entities.map((n) => brandAnchor(cat, n)).join(' · ') : '-';
       return `<article class="blind-card is-revealed${isPick ? ' is-picked' : ''}">
-        <div class="bc-top"><span class="bc-label">답변 ${i + 1}${isPick ? ' · 내 선택 ⭐' : ''}</span><span class="bc-ai">${esc(s.name)}${s.provider ? ' · ' + esc(s.provider) : ''}</span></div>
+        <div class="bc-top"><span class="bc-label">답변 ${i + 1}${isPick ? ' · 내 선택' : ''}</span><span class="bc-ai">${esc(s.name)}${s.provider ? ' · ' + esc(s.provider) : ''}</span></div>
         <p class="bc-excerpt">${esc(it.excerpt)}</p>
         <div class="bc-doms">${domChips}</div>
-        <div class="bc-reco"><b>추천 브랜드</b> ${esc(it.entities.join(' · ') || '-')} <span class="bc-reco-dom">· 인용 도메인 ${it.domains.length}개</span></div>
-        ${isPick ? '<div class="bc-self">👍 내가 고른 답변</div>' : ''}
+        <div class="bc-reco"><b>추천 브랜드</b> ${entHtml2} <span class="bc-reco-dom">· 인용 도메인 ${it.domains.length}개</span></div>
+        ${isPick ? '<div class="bc-self">내가 고른 답변</div>' : ''}
       </article>`;
     }).join('');
 
     body.innerHTML = `${intro}${resultHtml}<div class="blind-grid" id="blindGrid">${cards}</div>
-      <p class="audit-note">발췌는 GenRank.com이 공개한 6개 AI 원문 응답(최대 180자)이며, 브랜드명은 이 카테고리 상위 15개 브랜드와 응답별 추천 엔티티 이름을 기준으로 가렸습니다. 순서는 주제별로 고정된 난수 시드로 섞었습니다. 측정 주 ${esc(DATA.week_start)} · <a href="https://www.genrank.com/ko-kr/q/${encodeURIComponent(w.question.slug)}" target="_blank" rel="noopener">GenRank에서 질문 원본 보기 ↗</a></p>`;
+      <p class="audit-note">발췌는 GenRank.com이 공개한 6개 AI 원문 응답(최대 180자)이며, 브랜드명은 이 카테고리 상위 15개 브랜드와 응답별 추천 엔티티 이름을 기준으로 가렸습니다. 순서는 주제별로 고정된 난수 시드로 섞었습니다. 측정 주 ${esc(DATA.week_start)} · ${catLink(cat, '카테고리 원본')} · ${grA(qUrl(w.question.slug), 'GenRank에서 질문 원본 보기', 'gr-link')}</p>`;
   }
 
   /* ------------------------------ ④ 출처 독립성 순위 탭 ------------------------------ */
@@ -670,8 +690,8 @@
     return `<div class="rank-row">
       <span class="rk-no">${i + 1}</span>
       <span class="rk-main">
-        <span class="rk-name">${esc(cat.short)}</span>
-        <span class="rk-sub">${esc(cat.name)} · 인용 ${echo.total}건 · 도메인 ${echo.distinctDomains}개 · 최다 <b>${esc(echo.top.domain)}</b> ${pct1(echo.topShare)}% · 교차 인용 ${pct1(echo.sharedShare)}%</span>
+        ${grA(catUrl(cat.key), cat.short, 'rk-name gr-cat')}
+        <span class="rk-sub">${esc(cat.name)} · 인용 ${echo.total}건 · 도메인 ${echo.distinctDomains}개 · 최다 <b>${esc(echo.top.domain)}</b> ${pct1(echo.topShare)}% · 교차 인용 ${pct1(echo.sharedShare)}% · <a class="gr-local" href="c/${esc(cat.key)}/">정적 감사 페이지</a></span>
       </span>
       <span class="rk-score">${echo.independence}<small>/100</small></span>
       <span class="rk-pill ${echo.levelCls}"><span class="echo-pill">${esc(echo.level)}</span></span>
@@ -691,32 +711,32 @@
 
     body.innerHTML = `
       <div class="audit-stats">
-        <div class="as-box"><div class="as-k">감사 가능 주제</div><div class="as-v">${items.length}<small style="font-size:.72rem"> / 10곳</small></div><div class="as-s">원문 응답·인용 출처가 공개된 인기 주제</div></div>
+        <div class="as-box is-lead"><div class="as-k">감사 가능 주제</div><div class="as-v">${items.length}<small style="font-size:.72rem"> / 10곳</small></div><div class="as-s">원문 응답·인용 출처가 공개된 인기 주제</div></div>
         <div class="as-box"><div class="as-k">평균 출처 독립성 지수</div><div class="as-v">${avg.toFixed(1)}<small style="font-size:.72rem">/100</small></div><div class="as-s">${items.length}곳 단순 평균</div></div>
         <div class="as-box"><div class="as-k">가장 독립적인 주제</div><div class="as-v is-text">${best ? esc(best.cat.short) + ' · ' + best.echo.independence + '점' : '-'}</div><div class="as-s">${best ? esc(best.echo.level) : ''}</div></div>
         <div class="as-box"><div class="as-k">가장 쏠린 주제</div><div class="as-v is-text">${worst ? esc(worst.cat.short) + ' · ' + worst.echo.independence + '점' : '-'}</div><div class="as-s">${worst ? esc(worst.echo.level) + ' · 최다 ' + esc(worst.echo.top.domain) : ''}</div></div>
       </div>
 
       <div class="audit-panel">
-        <h3>📊 출처 독립성 지수 순위 — 인기 주제 ${items.length}곳</h3>
-        <p class="ap-sub">출처 독립성 지수 = 100 × (1 − 최다 인용 도메인 점유율) · 높을수록 여러 출처로 분산된 독립 교차검증 · 측정 주 ${esc(DATA.week_start)} · 출처 GenRank.com</p>
+        <h3>출처 독립성 지수 순위 — 인기 주제 ${items.length}곳</h3>
+        <p class="ap-sub">출처 독립성 지수 = 100 × (1 − 최다 인용 도메인 점유율) · 높을수록 여러 출처로 분산된 독립 교차검증 · 측정 주 ${esc(DATA.week_start)} · 출처 GenRank.com · ${grA(GR + '/sources', 'GenRank 전체 출처 순위', 'gr-link')}</p>
         <div class="rank-list">${items.map(rankRowHtml).join('')}</div>
       </div>
 
       <div class="audit-panel" id="anomalySummary">
-        <h3>📡 주간 급변 이상치 요약 — ${s.all.length}건</h3>
+        <h3>주간 급변 이상치 요약 — ${s.all.length}건</h3>
         <p class="ap-sub">${esc(DATA.previous_week)} → ${esc(DATA.week_start)} · ±${ANOM}위 이상 · 60개 카테고리 상위 15개 브랜드 · 일시적 바이럴·캠페인 개입 의심 신호 · 측정 주 ${esc(DATA.week_start)}</p>
         <div class="anom-sum-grid">
           <div class="as-box"><div class="as-k">▲ 급등</div><div class="as-v">${s.ups.length}<small style="font-size:.72rem">건</small></div><div class="as-s">전주보다 순위가 올라간 브랜드</div></div>
           <div class="as-box"><div class="as-k">▼ 급락</div><div class="as-v">${s.downs.length}<small style="font-size:.72rem">건</small></div><div class="as-s">전주보다 순위가 내려간 브랜드</div></div>
-          <div class="as-box"><div class="as-k">⚠️ 단일 AI 쏠림</div><div class="as-v">${s.single}<small style="font-size:.72rem">건</small></div><div class="as-s">한 AI가 언급의 ${Math.round(SINGLE_AI_SHARE * 100)}% 이상(2건 이상)</div></div>
-          <div class="as-box"><div class="as-k">🔥 ±${BIG}위 이상 대폭 변동</div><div class="as-v">${s.big}<small style="font-size:.72rem">건</small></div><div class="as-s">한 주 만에 10계단 이상 급등·급락</div></div>
-          <div class="as-box"><div class="as-k">🆕 전주 15위 밖 → 진입</div><div class="as-v">${s.fresh}<small style="font-size:.72rem">건</small></div><div class="as-s">비교 표본(15위) 밖에서 이번 주 상위 15위로</div></div>
-          <div class="as-box"><div class="as-k">🎯 인용 출처 감사 가능</div><div class="as-v">${s.audited}<small style="font-size:.72rem">건</small></div><div class="as-s">원문 응답·인용 출처가 공개된 카테고리</div></div>
+          <div class="as-box"><div class="as-k">단일 AI 쏠림</div><div class="as-v">${s.single}<small style="font-size:.72rem">건</small></div><div class="as-s">한 AI가 언급의 ${Math.round(SINGLE_AI_SHARE * 100)}% 이상(2건 이상)</div></div>
+          <div class="as-box"><div class="as-k">±${BIG}위 이상 대폭 변동</div><div class="as-v">${s.big}<small style="font-size:.72rem">건</small></div><div class="as-s">한 주 만에 10계단 이상 급등·급락</div></div>
+          <div class="as-box"><div class="as-k">전주 15위 밖 → 진입</div><div class="as-v">${s.fresh}<small style="font-size:.72rem">건</small></div><div class="as-s">비교 표본(15위) 밖에서 이번 주 상위 15위로</div></div>
+          <div class="as-box"><div class="as-k">인용 출처 감사 가능</div><div class="as-v">${s.audited}<small style="font-size:.72rem">건</small></div><div class="as-s">원문 응답·인용 출처가 공개된 카테고리</div></div>
         </div>
-        <div class="anom-cat-top"><b>🚩 급변이 가장 많은 카테고리</b> ${catChips}</div>
+        <div class="anom-cat-top"><b>급변이 가장 많은 카테고리</b> ${catChips}</div>
         <div class="vc-actions">
-          <button type="button" class="btn btn-gold" id="btnRankToWow">📡 주간 급변 전체 보기 →</button>
+          <button type="button" class="btn btn-gold" id="btnRankToWow">주간 급변 전체 보기 →</button>
         </div>
       </div>`;
   }
@@ -915,7 +935,7 @@
     // 도메인 분포 Top 5
     let y = 742;
     ctx.fillStyle = C.ink; ctx.font = `900 24px ${SERIF}`;
-    ctx.fillText('📎 인용 도메인 분포 Top 5', 86, y);
+    ctx.fillText('인용 도메인 분포 Top 5', 86, y);
     y += 18;
     const maxDom = Math.max(...echo.domains.map((d) => d.count), 1);
     echo.domains.slice(0, 5).forEach((d) => {
@@ -935,7 +955,7 @@
     // AI별 인용 감사 (2열 × 3행)
     let ay = 1022;
     ctx.fillStyle = C.ink; ctx.font = `900 24px ${SERIF}`;
-    ctx.fillText('🤖 AI별 인용 감사', 86, ay);
+    ctx.fillText('AI별 인용 감사', 86, ay);
     ay += 10;
     echo.perAI.forEach((x, i) => {
       const col = i % 2, row = Math.floor(i / 2);
@@ -974,7 +994,7 @@
       a.href = url; a.download = name; a.style.display = 'none';
       document.body.appendChild(a); a.click(); a.remove();
       showCardModal(url, name);
-      toast('🖼️ 감사 리포트 PNG를 만들었습니다 — ' + name);
+      toast('감사 리포트 PNG를 만들었습니다 — ' + name);
     }, 'image/png');
   }
 
@@ -983,10 +1003,10 @@
     const modal = document.createElement('div');
     modal.className = 'modal'; modal.id = 'cardModal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', '출처 에코 감사 리포트 PNG 미리보기');
     modal.innerHTML = `<div class="modal-inner">
-      <h3>🖼️ 출처 에코 감사 리포트 PNG</h3>
+      <h3>출처 에코 감사 리포트 PNG</h3>
       <img src="${url}" alt="출처 에코 감사 리포트 카드 미리보기 (${esc(name)})">
       <div class="modal-actions">
-        <a class="btn btn-gold" id="modalDownload" href="${url}" download="${esc(name)}">⬇️ PNG 다시 저장</a>
+        <a class="btn btn-gold" id="modalDownload" href="${url}" download="${esc(name)}">PNG 다시 저장</a>
         <button type="button" class="btn btn-ghost" id="modalClose">닫기</button>
       </div>
     </div>`;
@@ -1041,7 +1061,7 @@
       try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
       ta.remove();
     }
-    toast(ok ? '🔗 링크가 복사되었습니다 — ' + url : '링크를 복사하지 못했습니다. 주소창의 주소를 복사해 주세요.');
+    toast(ok ? '링크가 복사되었습니다 — ' + url : '링크를 복사하지 못했습니다. 주소창의 주소를 복사해 주세요.');
   }
 
   /* ------------------------------ 이벤트 ------------------------------ */
@@ -1180,6 +1200,7 @@
 
   let bound = false;
   function bootAfterData() {
+    const ss = document.getElementById('staticSummary'); if (ss) ss.hidden = true; // JS 렌더 후 정적 스냅샷 숨김
     SURF = DATA.surfaces;
     CATS = DATA.categories;
     CATS.forEach((c) => { CATMAP[c.key] = c; STATS[c.key] = buildStats(c); });

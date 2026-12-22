@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""정적 감사 페이지 생성기 — 「AI 출처 에코 감사관 (Source Echo Auditor)」
+
+data/jury_data.json(GenRank.com API v2 주간 스냅샷, 측정 주 2026-12-20)만으로
+JavaScript 없이 열리는 정적 HTML 페이지를 만든다.
+
+  - c/{category key}/index.html : 카테고리 60곳 — 공식 순위 Top 15, 주간 급변, (감사 가능 주제는) 출처 감사 요약
+  - q/{question slug}/index.html : 원문 응답이 공개된 질문 10곳 — 6개 AI 발췌·인용 출처·출처 독립성 지수
+  - sitemap.xml, robots.txt, .nojekyll
+  - index.html 의 <!-- STATIC_INDEX_START --> ~ <!-- STATIC_INDEX_END --> 사이에 주제·질문 색인을 갱신
+
+실행:
+    python3 scripts/build_static_pages.py
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = ROOT / "data" / "jury_data.json"
+SITE = "https://lucyleeswiss-lab.github.io/genrank-ai-jury"
+GR = "https://www.genrank.com/ko-kr"
+
+ANOM = 5
+BIG = 10
+SINGLE_AI_SHARE = 0.6
+
+
+def esc(s) -> str:
+    return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def cat_url(key: str) -> str:
+    return f"{GR}/c/{key}"
+
+
+def q_url(slug: str) -> str:
+    return f"{GR}/q/{slug}"
+
+
+def e_url(slug: str) -> str:
+    from urllib.parse import quote
+
+    return f"{GR}/e/{quote(str(slug), safe='')}"
+
+
+def load() -> dict:
+    return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+
+
+def is_audited(cat: dict) -> bool:
+    w = cat.get("witness") or {}
+    rs = w.get("responses") or []
+    return any(r and r.get("status") == "ok" and r.get("excerpt") for r in rs)
+
+
+def build_echo(cat: dict, surfaces: list[dict]) -> dict:
+    w = cat.get("witness") or {}
+    by_model = {r.get("model_id"): r for r in (w.get("responses") or []) if r}
+    inst = []
+    per_model = {}
+    for s in surfaces:
+        r = by_model.get(s["model_id"])
+        if not r or r.get("status") != "ok":
+            continue
+        seen = set()
+        per_model[s["model_id"]] = []
+        for c in r.get("citations") or []:
+            dom = (c.get("domain") or "").strip()
+            url = c.get("url") or dom
+            if not dom or url in seen:
+                continue
+            seen.add(url)
+            x = {"model": s["model_id"], "domain": dom, "url": url, "title": c.get("title") or dom}
+            inst.append(x)
+            per_model[s["model_id"]].append(x)
+    total = len(inst)
+    dm = {}
+    for x in inst:
+        d = dm.setdefault(x["domain"], {"domain": x["domain"], "count": 0, "ais": set(), "urls": []})
+        d["count"] += 1
+        d["ais"].add(x["model"])
+        d["urls"].append(x["url"])
+    domains = sorted(dm.values(), key=lambda a: (-a["count"], -len(a["ais"]), a["domain"]))
+    if not total or not domains:
+        return {"empty": True, "total": 0, "domains": [], "distinct": 0}
+    top = domains[0]
+    top_share = top["count"] / total
+    ind = round(100 * (1 - top_share))
+    shared_cnt = sum(d["count"] for d in domains if len(d["ais"]) >= 2)
+    shared_dom = sum(1 for d in domains if len(d["ais"]) >= 2)
+    if ind >= 78:
+        level, cls = "독립 출처 교차검증 우수", "good"
+    elif ind >= 68:
+        level, cls = "일부 쏠림 — 원문 확인 권장", "mid"
+    else:
+        level, cls = "특정 도메인 쏠림 — 에코 주의", "bad"
+    per_ai = []
+    for s in surfaces:
+        r = by_model.get(s["model_id"])
+        ok = bool(r and r.get("status") == "ok" and r.get("excerpt"))
+        mi = per_model.get(s["model_id"], [])
+        lc = {}
+        for x in mi:
+            lc[x["domain"]] = lc.get(x["domain"], 0) + 1
+        my_doms = sorted(lc, key=lambda d: -lc[d])
+        top_dom = my_doms[0] if my_doms else None
+        top_cnt = lc[top_dom] if top_dom else 0
+        conc = (top_cnt / len(mi)) if mi else 0
+        if not mi:
+            flag, fcls = "인용 출처 없음", "muted"
+        elif conc >= 0.999 and len(mi) >= 2:
+            flag, fcls = f"단일 도메인 집중 — {top_dom} {top_cnt}건", "warn"
+        elif conc >= 0.75 and len(mi) >= 2:
+            flag, fcls = f"한 도메인에 집중 ({round(conc * 100)}%)", "warn"
+        elif len(my_doms) == 1:
+            flag, fcls = f"단일 출처 — {top_dom}", "muted"
+        else:
+            flag, fcls = "여러 출처로 분산", "ok"
+        per_ai.append({
+            "surface": s, "ok": ok, "excerpt": (r or {}).get("excerpt") or "",
+            "count": len(mi), "unique": len(my_doms), "top": top_dom, "topcnt": top_cnt,
+            "flag": flag, "fcls": fcls, "citations": (r or {}).get("citations") or [],
+            "entities": (r or {}).get("entities") or [],
+        })
+    return {
+        "empty": False, "total": total, "distinct": len(domains), "domains": domains,
+        "top": top["domain"], "topcnt": top["count"], "topshare": top_share,
+        "ind": ind, "level": level, "cls": cls,
+        "shared_dom": shared_dom, "shared_cnt": shared_cnt, "shared_share": shared_cnt / total,
+        "single_share": (total - shared_cnt) / total, "per_ai": per_ai,
+    }
+
+
+def anomalies_for(cat: dict, surfaces: list[dict]) -> list[dict]:
+    rk = {r["id"]: r for r in (cat.get("rankings") or [])}
+    out = []
+    for row in (cat.get("matrix") or {}).get("rows") or []:
+        r = rk.get(row["id"])
+        official = row.get("rank") if row.get("rank") is not None else (r or {}).get("rank")
+        prev = (r or {}).get("previous_rank")
+        if prev is None or official is None:
+            continue
+        delta = prev - official
+        if abs(delta) < ANOM:
+            continue
+        mentions = 0
+        top_s = None
+        top_m = 0
+        for s in surfaces:
+            m = ((row.get("cells") or {}).get(s["model_id"]) or {}).get("mentions", 0)
+            mentions += m
+            if m > top_m:
+                top_m, top_s = m, s
+        share = (top_m / mentions) if mentions else 0
+        sigs = []
+        if abs(delta) >= BIG:
+            sigs.append(f"대폭 급변 {'▲' if delta > 0 else '▼'}{abs(delta)}위")
+        if delta > 0 and prev > 15 and official <= 15:
+            sigs.append(f"전주 {prev}위(15위 밖) → 이번 주 {official}위 진입")
+        if mentions >= 2 and share >= SINGLE_AI_SHARE:
+            sigs.append(f"단일 AI 쏠림 — {top_s['short']} {top_m}/{mentions}건 ({round(share * 100)}%)")
+        out.append({"name": row.get("name"), "slug": row.get("slug"), "prev": prev, "official": official,
+                    "delta": delta, "mentions": mentions, "sigs": sigs})
+    return out
+
+
+PAGE_CSS = """
+:root{--cream:#f4ecda;--paper:#fdf9ef;--ink:#14213d;--ink2:#2d3a5c;--ink3:#5a6684;--gold:#b98f2e;--gold2:#e2c26d;--line:#d7c9a8;--red:#9d3026;--ok:#1f6f43;--serif:"Noto Serif KR","Noto Serif CJK KR",Georgia,serif;--sans:"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header.bar{background:#14213d;color:#f6edd8;border-bottom:1px solid var(--gold)}
+header.bar .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 18px;flex-wrap:wrap}
+header.bar b{font-family:var(--serif)}header.bar a{color:var(--gold2);font-size:.82rem;font-weight:700}
+main{padding:26px 0 36px}
+.kicker{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:1.25rem;margin:28px 0 8px;border-top:2px solid var(--ink);padding-top:14px}
+h3{font-family:var(--serif);font-size:1.02rem;margin:18px 0 6px}
+p{margin:0 0 10px;color:var(--ink2);font-size:.92rem}
+.lede{max-width:52rem}
+.scoreline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:12px 0;padding:14px 0;border-top:3px double var(--ink);border-bottom:1px solid var(--line)}
+.score{font-family:var(--serif);font-weight:900;font-size:3.4rem;line-height:1}
+.score small{font-family:var(--sans);font-size:.8rem;color:var(--ink3);font-weight:700;margin-left:3px}
+.pill{font-size:.76rem;font-weight:900;border:1px solid var(--line);padding:2px 9px;border-radius:2px}
+.pill.good{color:var(--ok);border-color:#a9d9bd;background:#eef8f1}.pill.mid{color:#7a5c10;border-color:var(--gold2);background:#f8eed4}.pill.bad{color:var(--red);border-color:#e3b6ad;background:#fbeae5}
+.metrics{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.82rem;color:var(--ink2);margin:6px 0 12px}
+.metrics b{font-family:var(--serif);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin:8px 0 14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.7rem;letter-spacing:.05em;color:var(--ink3);font-weight:800;border-bottom:1px solid var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--ok);font-weight:800}.down{color:var(--red);font-weight:800}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.muted{color:var(--ink3);font-size:.8rem}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;margin:8px 0}
+.links a{font-weight:700}
+.box{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0;margin:14px 0}
+.resp{border-bottom:1px solid var(--line);padding:12px 0}
+.resp h4{margin:0 0 4px;font-family:var(--serif);font-size:.98rem}
+.resp h4 span{font-family:var(--sans);font-weight:700;font-size:.7rem;color:var(--ink3);margin-left:6px}
+.resp blockquote{margin:0 0 6px;font-size:.86rem;color:var(--ink2);line-height:1.65}
+.cits{list-style:none;margin:0;padding:0}
+.cits li{font-size:.74rem;padding:2px 0;color:var(--ink3)}
+.cits a{color:var(--ink2)}
+footer{border-top:1px solid var(--gold);background:#101b33;color:#d9d0b8;font-size:.78rem;padding:18px 0 26px}
+footer b{color:var(--gold2)}footer a{color:var(--gold2)}
+@media(max-width:640px){.score{font-size:2.6rem}th:nth-child(2),td:nth-child(2){display:none}}
+"""
+
+
+def page(title: str, desc: str, canonical: str, body: str, og_title: str | None = None,
+         og_desc: str | None = None, og_image: str | None = None) -> str:
+    og_title = og_title or title
+    og_desc = og_desc or desc
+    og_image = og_image or f"{SITE}/assets/og-image.png"
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 출처 에코 감사관">
+<meta property="og:title" content="{esc(og_title)}">
+<meta property="og:description" content="{esc(og_desc)}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:image" content="{esc(og_image)}">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(og_title)}">
+<meta name="twitter:description" content="{esc(og_desc)}">
+<meta name="twitter:image" content="{esc(og_image)}">
+<style>{PAGE_CSS}</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><b>AI 출처 에코 감사관 · Source Echo Auditor</b><span><a href="{SITE}/">인터랙티브 앱 열기</a> · 측정 주 2026-12-20 · 출처: GenRank.com</span></div></header>
+<main><div class="wrap">{body}</div></main>
+<footer><div class="wrap">
+<p><b>출처: GenRank.com</b> — <a href="{GR}">genrank.com</a> 주간 인덱스 API v2 · 측정 주 2026-12-20 · 방법론 7.2 · 전주 2026-12-13</p>
+<p>이 페이지의 출처 독립성 지수·주간 급변 표시는 GenRank.com이 공개한 인용 출처(citations)·전주 순위(previous_rank)·언급 횟수(mentions/trials)를 바탕으로 이 앱이 재계산한 분석이며, GenRank.com의 공식 순위·공식 판정이 아닙니다. GenRank.com 원본 카테고리·질문·브랜드 페이지로 가는 링크를 함께 제공합니다.</p>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def category_page(cat: dict, surfaces: list[dict], echo: dict | None, anomalies: list[dict]) -> str:
+    key = cat["key"]
+    title = f"{cat['short']} — AI 언급 순위·주간 급변·출처 감사 | AI 출처 에코 감사관"
+    if echo and not echo.get("empty"):
+        desc = (f"{cat['short']} GenRank.com 주간 순위(측정 주 2026-12-20) 상위 15개 브랜드와 주간 급변 {len(anomalies)}건. "
+                f"출처 독립성 지수 {echo['ind']}/100 — {echo['level']}. 6개 AI 인용 {echo['total']}건, 최다 {echo['top']} {round(echo['topshare'] * 100)}%.")
+    else:
+        desc = (f"{cat['short']} GenRank.com 주간 순위(측정 주 2026-12-20) 상위 15개 브랜드와 전주 대비 ±5위 이상 급변 {len(anomalies)}건. "
+                f"6개 AI 언급·순위 데이터, 측정 주·출처 표기.")
+    body = []
+    body.append(f'<p class="kicker">GENRANK.COM 주간 인덱스 · 카테고리 · 측정 주 2026-12-20 · 출처: GenRank.com</p>')
+    body.append(f"<h1>{esc(cat['short'])} — AI가 추천한 브랜드 순위와 주간 급변</h1>")
+    body.append(f'<p class="lede">{esc(cat["name"])} 카테고리(분류 {esc(cat["group"])})의 GenRank.com 주간 인덱스입니다. 질문 {cat["questions_count"]}개의 점수를 합산한 지수이며 브랜드 {cat["brands"]}개가 순위에 올랐습니다. 측정 주 2026-12-20 · 방법론 7.2 · 전주 2026-12-13.</p>')
+    body.append(f'<p class="links"><a href="{esc(cat_url(key))}">GenRank.com에서 “{esc(cat["short"])}” 순위 원본 보기 ↗</a>'
+                f'<a href="../../index.html?tab={"audit" if echo and not echo.get("empty") else "wow"}&amp;cat={esc(key)}">인터랙티브 앱에서 이 주제 보기 →</a>'
+                f'<a href="../../index.html?tab=wow&amp;cat={esc(key)}">주간 급변 필터로 보기 →</a></p>')
+
+    if echo and not echo.get("empty"):
+        w = cat.get("witness") or {}
+        q = w.get("question") or {}
+        body.append('<section class="box">')
+        body.append(f'<p class="kicker">출처 에코 감사 — 인용 출처 독립성</p>')
+        body.append(f'<div class="scoreline"><span class="score">{echo["ind"]}<small>/100</small></span><span class="pill {echo["cls"]}">{esc(echo["level"])}</span></div>')
+        body.append(f'<p>질문 “{esc(q.get("text"))}”에 대한 6개 AI 원문 응답의 인용 출처를 도메인 단위로 집계했습니다. '
+                    f'총 인용 <b>{echo["total"]}건</b> · 도메인 <b>{echo["distinct"]}개</b> · 최다 인용 <b>{esc(echo["top"])}</b> {echo["topcnt"]}건({round(echo["topshare"] * 100, 1)}%) · '
+                    f'교차 인용 출처 {round(echo["shared_share"] * 100, 1)}% · 단독 AI 전용 출처 {round(echo["single_share"] * 100, 1)}%.</p>')
+        body.append('<h3>도메인 분포 상위 5곳</h3><ul class="list">')
+        for d in echo["domains"][:5]:
+            body.append(f'<li><b>{esc(d["domain"])}</b> — {d["count"]}건 ({round(d["count"] / echo["total"] * 100, 1)}%) · AI {len(d["ais"])}명 인용</li>')
+        body.append('</ul>')
+        body.append(f'<p class="links"><a href="../../q/{esc(q.get("slug"))}/">이 질문의 정적 감사 페이지 (6개 AI 원문 응답·인용 링크) →</a>'
+                    f'<a href="{esc(q_url(q.get("slug")))}">GenRank.com 질문 원본 보기 ↗</a></p>')
+        body.append('</section>')
+    else:
+        body.append('<section class="box"><p class="kicker">출처 에코 감사 안내</p>'
+                    '<p>이 카테고리는 6개 AI의 원문 응답·인용 출처가 공개되지 않아 출처 감사(출처 독립성 지수)는 <b>인기 주제 10곳</b>에서만 제공됩니다. '
+                    '이 페이지에서는 공식 순위 Top 15와 주간 급변 이상치를 보여 줍니다.</p></section>')
+
+    body.append(f"<h2>GenRank.com 공식 순위 Top 15 — {esc(cat['short'])}</h2>")
+    body.append('<p class="muted">공식 순위(previous_rank → rank)와 점수. 브랜드 이름은 GenRank.com의 해당 브랜드 페이지로 연결됩니다.</p>')
+    body.append('<table><thead><tr><th>순위</th><th>전주</th><th>브랜드</th><th class="num">점수</th></tr></thead><tbody>')
+    for r in (cat.get("rankings") or [])[:15]:
+        prev = r.get("previous_rank")
+        delta = (prev - r["rank"]) if prev is not None else None
+        dcls = "up" if (delta or 0) > 0 else ("down" if (delta or 0) < 0 else "")
+        dtxt = ""
+        if delta is not None and delta != 0:
+            dtxt = f' <span class="{dcls}">{"▲" if delta > 0 else "▼"}{abs(delta)}</span>'
+        body.append(f'<tr><td class="num"><b>{r["rank"]}</b></td><td class="num">{"" if prev is None else prev}{dtxt}</td>'
+                    f'<td><a href="{esc(e_url(r["slug"]))}">{esc(r["name"])} ↗</a></td><td class="num">{r["score"]:.1f}</td></tr>')
+    body.append('</tbody></table>')
+
+    body.append(f"<h2>주간 급변 — 전주(2026-12-13) → 이번 주(2026-12-20) ±{ANOM}위 이상 {len(anomalies)}건</h2>")
+    if anomalies:
+        body.append('<table><thead><tr><th>브랜드</th><th class="num">전주→이번 주</th><th>변동</th><th>의심 신호</th></tr></thead><tbody>')
+        for a in sorted(anomalies, key=lambda x: -x["delta"]):
+            cls = "up" if a["delta"] > 0 else "down"
+            name = f'<a href="{esc(e_url(a["slug"]))}">{esc(a["name"])} ↗</a>' if a.get("slug") else esc(a["name"])
+            sig = " · ".join(esc(s) for s in a["sigs"]) or "순위 변동만 관찰"
+            body.append(f'<tr><td>{name}</td><td class="num">{a["prev"]}→{a["official"]}</td>'
+                        f'<td class="{cls}">{"▲" if a["delta"] > 0 else "▼"}{abs(a["delta"])}</td><td class="muted">{sig}</td></tr>')
+        body.append('</tbody></table>')
+    else:
+        body.append(f'<p class="muted">이 카테고리에는 전주 대비 ±{ANOM}위 이상 변동이 없습니다.</p>')
+    body.append(f'<p class="links"><a href="{esc(cat_url(key))}">GenRank.com “{esc(cat["short"])}” 원본 보기 ↗</a>'
+                f'<a href="../../index.html?tab=wow&amp;cat={esc(key)}">전체 주간 급변 {len(anomalies)}건 앱에서 보기 →</a></p>')
+    canonical = f"{SITE}/c/{key}/"
+    return page(title, desc, canonical, "".join(body), og_desc=desc)
+
+
+def question_page(cat: dict, surfaces: list[dict], echo: dict) -> str:
+    key = cat["key"]
+    w = cat.get("witness") or {}
+    q = w.get("question") or {}
+    slug = q.get("slug")
+    title = f'질문 “{q.get("text")}” — AI 6곳 인용 출처 감사 | AI 출처 에코 감사관'
+    desc = (f'{cat["short"]} 질문 “{q.get("text")}”에 대한 6개 AI 원문 응답과 인용 출처(측정 주 2026-12-20). '
+            f'출처 독립성 지수 {echo["ind"]}/100 — {echo["level"]}. 인용 {echo["total"]}건 · 도메인 {echo["distinct"]}개 · 최다 {echo["top"]} {round(echo["topshare"] * 100, 1)}%.')
+    body = []
+    body.append('<p class="kicker">GENRANK.COM 질문 · AI 6곳 원문 응답·인용 출처 · 측정 주 2026-12-20 · 출처: GenRank.com</p>')
+    body.append(f'<h1>“{esc(q.get("text"))}”</h1>')
+    body.append(f'<p class="lede">{esc(cat["short"])} 카테고리 질문입니다. 6개 AI의 실제 원문 응답 발췌(최대 180자)와 인용 링크를 보여 주고, '
+                f'그 인용 출처를 도메인 단위로 집계해 <b>출처 독립성 지수</b>를 계산했습니다.</p>')
+    body.append(f'<p class="links"><a href="{esc(q_url(slug))}">GenRank.com 질문 원본 보기 ↗</a>'
+                f'<a href="{esc(cat_url(key))}">GenRank.com “{esc(cat["short"])}” 카테고리 원본 ↗</a>'
+                f'<a href="../c/{esc(key)}/index.html">카테고리 정적 페이지 →</a>'
+                f'<a href="../../index.html?tab=audit&amp;cat={esc(key)}">인터랙티브 앱에서 보기 →</a>'
+                f'<a href="../../index.html?tab=blind&amp;cat={esc(key)}">블라인드 검증으로 보기 →</a></p>')
+    body.append('<section class="box">')
+    body.append(f'<p class="kicker">출처 독립성 지수 · 출처 에코 감사</p>')
+    body.append(f'<div class="scoreline"><span class="score">{echo["ind"]}<small>/100</small></span><span class="pill {echo["cls"]}">{esc(echo["level"])}</span></div>')
+    body.append(f'<div class="metrics"><span>총 인용 <b>{echo["total"]}건</b></span><span>도메인 <b>{echo["distinct"]}개</b></span>'
+                f'<span>최다 인용 <b>{esc(echo["top"])}</b> {echo["topcnt"]}건 ({round(echo["topshare"] * 100, 1)}%)</span>'
+                f'<span>교차 인용 출처 <b>{round(echo["shared_share"] * 100, 1)}%</b></span><span>단독 AI 전용 <b>{round(echo["single_share"] * 100, 1)}%</b></span></div>')
+    body.append('<p>출처 독립성 지수 = 100 × (1 − 최다 인용 도메인 점유율). 78 이상 ‘독립 출처 교차검증 우수’, 68~77 ‘일부 쏠림 — 원문 확인 권장’, 67 이하 ‘특정 도메인 쏠림 — 에코 주의’.</p>')
+    body.append('</section>')
+    body.append('<h2>도메인 분포 — 인용 도메인별 건수</h2><ul class="list">')
+    for i, d in enumerate(echo["domains"], 1):
+        ais = ", ".join(s["short"] for s in surfaces if s["model_id"] in d["ais"])
+        body.append(f'<li>{i}. <b>{esc(d["domain"])}</b> — {d["count"]}건 ({round(d["count"] / echo["total"] * 100, 1)}%) · {esc(ais)}</li>')
+    body.append('</ul>')
+    body.append('<h2>AI별 인용 감사</h2><table><thead><tr><th>AI</th><th class="num">인용</th><th class="num">도메인</th><th>최다 도메인</th><th>판정</th></tr></thead><tbody>')
+    for a in echo["per_ai"]:
+        s = a["surface"]
+        body.append(f'<tr><td>{esc(s["name"])}</td><td class="num">{a["count"]}</td><td class="num">{a["unique"]}</td>'
+                    f'<td>{esc(a["top"] or "-")}</td><td class="muted">{esc(a["flag"])}</td></tr>')
+    body.append('</tbody></table>')
+    body.append('<h2>6개 AI 원문 응답 발췌와 인용 출처</h2>')
+    for a in echo["per_ai"]:
+        s = a["surface"]
+        if not a["ok"]:
+            body.append(f'<div class="resp"><h4>{esc(s["name"])} <span>{esc(s.get("provider") or "")}</span></h4><p class="muted">이 질문에 응답이 없습니다.</p></div>')
+            continue
+        cits = []
+        seen = set()
+        for c in a["citations"]:
+            url = c.get("url") or ""
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            cits.append(f'<li><a href="{esc(url)}">{esc(c.get("domain") or url)}</a> — {esc(c.get("title") or "")}</li>')
+        body.append(f'<div class="resp"><h4>{esc(s["name"])} <span>{esc(s.get("provider") or "")} · 인용 {a["count"]}건 · 도메인 {a["unique"]}개 · {esc(a["flag"])}</span></h4>'
+                    f'<blockquote>“{esc(a["excerpt"])}”</blockquote><ul class="cits">{"".join(cits) or "<li>인용 출처 없음</li>"}</ul></div>')
+    body.append(f'<p class="muted">원문 응답 발췌·인용 링크는 GenRank.com이 공개한 값 그대로이며, 측정 주 2026-12-20 · 방법론 7.2 기준입니다. '
+                f'이 페이지의 지수는 이 앱이 재계산한 분석으로 GenRank.com의 공식 판정이 아닙니다. · <a href="{esc(q_url(slug))}">GenRank.com 질문 원본 ↗</a></p>')
+    canonical = f"{SITE}/q/{slug}/"
+    return page(title, desc, canonical, "".join(body), og_desc=desc)
+
+
+def static_index_html(data: dict, echoes: dict) -> str:
+    cats = data["categories"]
+    audited = [c for c in cats if c["key"] in echoes]
+    audited_sorted = sorted(audited, key=lambda c: -echoes[c["key"]]["ind"])
+    qlinks = []
+    for c in audited_sorted:
+        q = (c.get("witness") or {}).get("question") or {}
+        qlinks.append(f'<li><a href="q/{esc(q.get("slug"))}/">{esc(q.get("text"))}</a></li>')
+    top = [f'<li><a href="c/{esc(c["key"])}/">{esc(c["short"])}</a><span class="si-score">{echoes[c["key"]]["ind"]}</span></li>' for c in audited_sorted]
+    rest = [c for c in cats if c["key"] not in echoes]
+    rest_l = [f'<li><a href="c/{esc(c["key"])}/">{esc(c["short"])}</a></li>' for c in rest]
+    parts = [
+        '<nav class="static-index" id="staticIndex" aria-label="주제·질문별 정적 감사 페이지">',
+        '<h2>주제·질문별 정적 감사 페이지</h2>',
+        '<p>스크립트 없이 열리는 정적 페이지입니다. 카테고리 60곳 · 질문 10곳 — 모든 페이지에 측정 주 2026-12-20과 출처 GenRank.com을 표기합니다. (scripts/build_static_pages.py 생성)</p>',
+        '<div class="si-group"><h3>인기 주제 10곳 — 출처 독립성 지수순 (원문 인용 출처 감사)</h3><ul class="si-list">' + "".join(top) + '</ul></div>',
+        '<div class="si-group"><h3>질문 10곳 — AI 6곳 원문 응답·인용 출처</h3><ul class="si-list si-q">' + "".join(qlinks) + '</ul></div>',
+        '<div class="si-group"><h3>전체 카테고리 60곳 — 공식 순위·주간 급변</h3><ul class="si-list">' + "".join(rest_l) + '</ul></div>',
+        '</nav>',
+    ]
+    return "\n".join(parts)
+
+
+def main() -> None:
+    data = load()
+    surfaces = data["surfaces"]
+    week = data["week_start"]
+    echoes = {}
+    for c in data["categories"]:
+        if is_audited(c):
+            e = build_echo(c, surfaces)
+            if not e.get("empty"):
+                echoes[c["key"]] = e
+
+    # 카테고리 60곳
+    for c in data["categories"]:
+        echo = echoes.get(c["key"])
+        anomalies = anomalies_for(c, surfaces)
+        out = ROOT / "c" / c["key"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(category_page(c, surfaces, echo, anomalies), encoding="utf-8")
+
+    # 질문 10곳
+    for c in data["categories"]:
+        if c["key"] not in echoes:
+            continue
+        q = (c.get("witness") or {}).get("question") or {}
+        slug = q.get("slug")
+        if not slug:
+            continue
+        out = ROOT / "q" / slug / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(question_page(c, surfaces, echoes[c["key"]]), encoding="utf-8")
+
+    # sitemap · robots · .nojekyll
+    urls = [f"{SITE}/"]
+    urls += [f"{SITE}/c/{c['key']}/" for c in data["categories"]]
+    urls += [f"{SITE}/q/{(c.get('witness') or {}).get('question', {}).get('slug')}/" for c in data["categories"] if c["key"] in echoes]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        sm.append(f"  <url><loc>{esc(u)}</loc><lastmod>{week}</lastmod></url>")
+    sm.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+
+    # index.html 색인 블록 갱신
+    idx = ROOT / "index.html"
+    t = idx.read_text(encoding="utf-8")
+    a = t.find("<!-- STATIC_INDEX_START -->")
+    b = t.find("<!-- STATIC_INDEX_END -->")
+    if a == -1 or b == -1:
+        raise SystemExit("index.html에 STATIC_INDEX_START/END 주석이 없습니다.")
+    block = "<!-- STATIC_INDEX_START -->\n" + static_index_html(data, echoes) + "\n  <!-- STATIC_INDEX_END -->"
+    t = t[:a] + block + t[b + len("<!-- STATIC_INDEX_END -->"):]
+    idx.write_text(t, encoding="utf-8")
+
+    print(f"built: categories={len(data['categories'])}, questions={len(echoes)}, sitemap={len(urls)} urls")
+
+
+if __name__ == "__main__":
+    main()

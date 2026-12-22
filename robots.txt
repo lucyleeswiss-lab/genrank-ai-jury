@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lucyleeswiss-lab.github.io/genrank-ai-jury/sitemap.xml

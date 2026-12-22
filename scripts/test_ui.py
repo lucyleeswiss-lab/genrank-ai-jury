@@ -19,6 +19,7 @@ import base64
 import functools
 import http.server
 import json
+import re
 import socketserver
 import threading
 import time
@@ -34,6 +35,7 @@ HANG_PORT = 8769     # jury_data.json 을 12초 늦게 응답 (8초 AbortControl
 BASE = f"http://127.0.0.1:{PORT}"
 
 BANNED = ["배심원", "평결", "법정", "맞대결", "진영"]
+EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u2700-\u27BF\u2605\u2B50]")
 
 results = []
 
@@ -109,6 +111,7 @@ def main():
 
         page.goto(BASE + "/index.html", wait_until="networkidle")
         page.wait_for_selector("#auditVerdict", timeout=8000)
+        check("JS 데이터 로드 후 정적 스냅샷(#staticSummary)은 숨김(중복 방지)", page.locator("#staticSummary").is_hidden())
 
         # 1. 초기 화면(기본 탭 = 출처 에코 감사) + 새 정체성
         check("초기 렌더(기본 탭): 출처 에코 감사 화면", page.locator("#auditVerdict").count() == 1 and page.locator("#view-audit").is_visible() and "79" in page.inner_text("#echoIndependence"), page.inner_text("#echoLevel"))
@@ -118,6 +121,8 @@ def main():
         check("히어로: 쓰는 사람·여는 순간·기존 대비·개선점 문구",
               all(k in hero_text for k in ["에디터", "구매자", "발행", "결제 직전", "지금까지는", "이 앱은"]) and "출처부터 감사" in hero_text, hero_text[:140].replace("\n", " "))
         check("히어로 '누가·언제' 카드 3개", page.locator(".hero-band .hb").count() == 3)
+        cols = page.evaluate("() => getComputedStyle(document.querySelector('.hero-band')).gridTemplateColumns.split(' ').map(v => parseFloat(v))")
+        check("v5 에디토리얼 비대칭 레이아웃 — 히어로 밴드 첫 항목이 넓은 2단 그리드", len(cols) == 2 and cols[0] > cols[1] * 1.15, cols)
         check("상단 출처 링크", page.locator(".topbar .src-link").count() == 1 and "출처: GenRank.com" in page.inner_text(".topbar .src-link"), page.inner_text(".topbar .src-link"))
         check("상단 측정 주 표시 (측정 주: 2026-12-20)", "측정 주: 2026-12-20" in page.inner_text("#weekTag").replace("\n", " "), page.inner_text("#weekTag").replace("\n", " "))
         footer = page.inner_text(".footer").replace("\n", " ")
@@ -129,7 +134,9 @@ def main():
         check("상단 탭 4개 (출처 감사·주간 급변·블라인드 검증·독립성 순위)",
               page.locator(".tabs .tab").count() == 4 and "출처 감사" in page.inner_text(".tabs .tab.is-active")
               and any("주간 급변" in x for x in tabs) and any("블라인드 검증" in x for x in tabs) and any("독립성 순위" in x for x in tabs), " | ".join(tabs))
+        check("v5 이모지 아이콘 제거 — 탭 라벨 4개에 이모지 없음", not any(EMOJI_RE.search(x) for x in tabs), " | ".join(tabs))
         body_text = page.inner_text("body")
+        check("v5 이모지 아이콘 제거 — 첫 화면 본문 전체에 이모지 없음", not EMOJI_RE.search(body_text), EMOJI_RE.findall(body_text)[:5])
         check("구 버전 표현 제거 (화면 본문에 금지 표현 없음)", not any(w in body_text for w in BANNED),
               [w for w in BANNED if w in body_text])
         check("본문에 '측정 주: 2026-12-20' 상시 표기", "측정 주: 2026-12-20" in body_text.replace("\n", " "))
@@ -145,6 +152,14 @@ def main():
         snip_links = page.locator("#snippetPanel .snip-cits li a").count()
         snip_href = page.locator("#snippetPanel .snip-cits li a").first.get_attribute("href") or ""
         check("출처 감사: 원문 인용 스니펫 패널 제목·원문 링크(href)", "원문 인용 스니펫" in page.inner_text("#snippetPanel h3") and snip_links >= 10 and snip_href.startswith("http"), f"links={snip_links} first={snip_href[:60]}")
+        c_links = page.eval_on_selector_all("#view-audit a[href]", "els => els.map(e => e.href).filter(h => h.startsWith('https://www.genrank.com/ko-kr/c/'))")
+        q_links = page.eval_on_selector_all("#view-audit a[href]", "els => els.map(e => e.href).filter(h => h.startsWith('https://www.genrank.com/ko-kr/q/'))")
+        check("v5 GenRank.com 연결 — 감사 화면 데이터 옆 카테고리 원본 링크(/ko-kr/c/{key}) 2개 이상", len(c_links) >= 2 and all("services-restaurant-brands" in u for u in c_links), c_links[:2])
+        check("v5 GenRank.com 연결 — 질문 원본 링크(/ko-kr/q/{slug}) 직접 배치", len(q_links) >= 2 and any("restaurant-brands-best-general" in u for u in q_links), q_links[:2])
+        ai_disp = page.evaluate("() => getComputedStyle(document.querySelector('.ai-audit-grid')).display")
+        ai_cols = page.evaluate("() => getComputedStyle(document.querySelector('.ai-card')).gridTemplateColumns")
+        snip_disp = page.evaluate("() => getComputedStyle(document.querySelector('.snip-grid')).display")
+        check("v5 에디토리얼 레이아웃 — AI 감사·스니펫이 3열 카드 그리드가 아닌 원장형 행 목록", ai_disp in ("flex", "block") and len(ai_cols.split()) == 2 and snip_disp in ("flex", "block"), f"{ai_disp} | {ai_cols} | {snip_disp}")
         check("출처 감사: 외식 79점 '독립 출처 교차검증 우수'·최다 도메인 blog.naver.com 21.1%", "79" in page.inner_text("#echoIndependence") and "우수" in page.inner_text("#echoLevel") and "blog.naver.com" in page.inner_text("#auditVerdict") and "21.1%" in page.inner_text("#auditVerdict"), page.inner_text("#echoLevel"))
 
         # 1-2. 감사 리포트 PNG 저장
@@ -174,6 +189,8 @@ def main():
         audit_text = page.inner_text("#auditBody")
         check("출처 감사: '단일 도메인 집중' 플래그·Top 도메인 blog.naver.com", "단일 도메인 집중" in audit_text and "blog.naver.com" in audit_text, audit_text.count("blog.naver.com"))
         check("출처 감사: 주제 전환 시 URL cat 동기화", "cat=services-financial-creditcards" in page.url, page.url)
+        c_links2 = page.eval_on_selector_all("#view-audit a[href]", "els => els.map(e => e.href).filter(h => h.startsWith('https://www.genrank.com/ko-kr/c/'))")
+        check("v5 주제 전환 시 GenRank 카테고리 원본 링크도 해당 주제로 교체", len(c_links2) >= 2 and all("services-financial-creditcards" in u for u in c_links2), c_links2[:2])
         page.screenshot(path=str(SHOTS / "02_desktop_audit_echo_warn.png"), full_page=True)
 
         # 1-5. 출처 감사 0건(발언록 없는 주제) → 빈 상태 + 필터 초기화
@@ -193,6 +210,13 @@ def main():
         check("주간 급변 탭: 급등·급락 패널 + 최대 급등/급락 요약", page.locator(".wow-panel").count() == 2 and "최대 급등" in page.inner_text("#wowBody") and "최대 급락" in page.inner_text("#wowBody"))
         check("주간 급변 탭: 신호 요약 칩 5개", page.locator(".sig-summary [data-wowsig]").count() == 5, page.inner_text(".sig-summary").replace("\n", " ")[:160])
         check("주간 급변 탭 URL tab=wow", "tab=wow" in page.url, page.url)
+        wc_links = page.locator("#wowList a.wr-cat").count()
+        wb_links = page.locator("#wowList a.wr-name").count()
+        wc_href = page.locator("#wowList a.wr-cat").first.get_attribute("href") or ""
+        wb_href = page.locator("#wowList a.wr-name").first.get_attribute("href") or ""
+        check("v5 주간 급변 — 76건 각 행에 카테고리(/ko-kr/c/)·브랜드(/ko-kr/e/) GenRank 원본 링크", wc_links == 76 and wb_links == 76 and wc_href.startswith("https://www.genrank.com/ko-kr/c/") and wb_href.startswith("https://www.genrank.com/ko-kr/e/"), f"{wc_links}/{wb_links} {wc_href[:50]} {wb_href[:50]}")
+        wbody = page.inner_text("#view-wow")
+        check("v5 주간 급변 화면 이모지 없음", not EMOJI_RE.search(wbody), EMOJI_RE.findall(wbody)[:5])
         page.screenshot(path=str(SHOTS / "04_desktop_wow_tab.png"), full_page=True)
 
         # 신호 필터
@@ -271,7 +295,9 @@ def main():
         check("블라인드: 선택 후 정체·추천 브랜드 공개", page.locator("#blindGrid .blind-card.is-revealed").count() == 6 and "Claude" in rev_text and "추천 브랜드" in rev_text and page.locator("#blindGrid .blind-card.is-picked").count() == 1, rev_text[:100].replace("\n", " "))
         check("블라인드: 결과 요약(인용 도메인 다양성 비교·정체 공개)", "고른 답변" in res_text and "인용 도메인" in res_text and "정체 공개" in res_text, res_text.replace("\n", " ")[:120])
         pick_short = page.locator("#blindGrid .blind-card.is-picked .bc-ai").inner_text()
-        check("블라인드: 내가 고른 답변 표시", bool(pick_short) and "⭐" in page.inner_text("#blindGrid"), pick_short)
+        check("블라인드: 내가 고른 답변 표시", bool(pick_short) and "내 선택" in page.inner_text("#blindGrid"), pick_short)
+        bbody = page.inner_text("#view-blind")
+        check("v5 블라인드 화면 이모지 없음·GenRank 원본 링크(카테고리·질문)", not EMOJI_RE.search(bbody) and page.locator("#view-blind a[href^='https://www.genrank.com/ko-kr/c/']").count() >= 1 and page.locator("#view-blind a[href^='https://www.genrank.com/ko-kr/q/']").count() >= 1)
         page.screenshot(path=str(SHOTS / "08_desktop_blind_revealed.png"), full_page=True)
         page.click("#btnBlindAgain")
         page.wait_for_selector("#blindGrid button.blind-card")
@@ -301,6 +327,10 @@ def main():
         sum_text = page.inner_text("#anomalySummary").replace("\n", " ")
         check("독립성 순위: 주간 급변 이상치 요약 (76건 · 단일 AI 쏠림 16 · 대폭 23 · 표본 밖 52 · 감사 가능 12)", all(k in sum_text for k in ["76건", "단일 AI 쏠림", "대폭 변동", "16", "23", "52", "12"]) and "급변" in sum_text, sum_text[:140])
         check("독립성 순위 URL tab=rank", "tab=rank" in page.url, page.url)
+        rc_links = page.locator(".rank-row a.rk-name[href^='https://www.genrank.com/ko-kr/c/']").count()
+        check("v5 독립성 순위 — 10개 주제 각 행에 카테고리 GenRank 원본 링크·정적 감사 페이지 링크", rc_links == 10 and page.locator(".rank-row a.gr-local").count() == 10, f"{rc_links} / {page.locator('.rank-row a.gr-local').count()}")
+        rbody = page.inner_text("#view-rank")
+        check("v5 독립성 순위 화면 이모지 없음", not EMOJI_RE.search(rbody), EMOJI_RE.findall(rbody)[:5])
         page.screenshot(path=str(SHOTS / "10_desktop_rank.png"), full_page=True)
         page.click("#btnRankToWow")
         page.wait_for_selector("#wowList .wow-row")
@@ -418,6 +448,31 @@ def main():
         check("모바일(390) 가로 넘침 없음 — 독립성 순위", ov["sw"] <= ov["iw"] + 1, ov)
         mp.screenshot(path=str(SHOTS / "19_mobile_rank.png"), full_page=True)
         mctx.close()
+
+        # ---------------- JS 비활성: 정적 index.html만으로 핵심 감사 결과가 보이는지 ----------------
+        nctx = browser.new_context(viewport={"width": 1280, "height": 900}, java_script_enabled=False)
+        np = nctx.new_page()
+        np.goto(BASE + "/index.html", wait_until="load")
+        st = np.inner_text("#staticSummary")
+        check("v5 JS 실행 전 정적 HTML에 핵심 감사 결과 노출 (외식 79·신용카드 67·주간 급변 76건)",
+              np.locator("#staticSummary").is_visible() and all(k in st for k in ["79", "67", "76건", "16건", "23건", "52건", "12건", "급등 65", "급락 11", "88", "64"]),
+              st[:100].replace("\n", " "))
+        np.locator("#staticSummary").scroll_into_view_if_needed()
+        np.wait_for_timeout(200)
+        np.screenshot(path=str(SHOTS / "20_static_nojs_summary.png"), full_page=False)
+        np.goto(BASE + "/c/services-financial-creditcards/index.html", wait_until="load")
+        cbody = np.inner_text("body")
+        check("v5 정적 카테고리 페이지(JS 없이) — 신용카드 67점·에코 주의·GenRank 원본 링크",
+              "67" in cbody and "에코 주의" in cbody and np.locator('a[href*="genrank.com/ko-kr/c/services-financial-creditcards"]').count() >= 1,
+              cbody[:80].replace("\n", " "))
+        np.screenshot(path=str(SHOTS / "21_static_category_creditcards.png"), full_page=False)
+        np.goto(BASE + "/q/restaurant-brands-best-general/index.html", wait_until="load")
+        qbody = np.inner_text("body")
+        check("v5 정적 질문 페이지(JS 없이) — 6개 AI 원문 응답·인용 출처·독립성 지수 79",
+              np.locator(".resp").count() == 6 and "출처 독립성 지수" in qbody and "79" in qbody and "출처: GenRank.com" in qbody,
+              f"resp={np.locator('.resp').count()}")
+        np.screenshot(path=str(SHOTS / "22_static_question.png"), full_page=False)
+        nctx.close()
         browser.close()
 
     httpd.shutdown()
@@ -438,6 +493,40 @@ def main():
     check("구 버전 표현 제거 (HTML/JS/README에 금지 표현 없음)", all(not v for v in banned_hits.values()), banned_hits)
     check("구 버전 탭 제거 (tab-verdict·view-verdict·modeVs 없음)", all(k not in idx for k in ["tab-verdict", "view-verdict"]) and "modeVs" not in idx and "modeVs" not in appj)
     check("README 첫 문단에 쓰는 사람·여는 순간·기존 방식·개선점 명시", all(k in readme.split("\n---")[0] for k in ["에디터", "구매자", "발행", "결제 직전", "지금까지는", "이 앱은"]))
+
+    # ---------------- v5 정적 검사: 이모지 제거·정적 스냅샷·GenRank 링크·API 경로 표·정적 페이지·OG 이미지 ----------------
+    check("v5 index.html·app.js·README에 이모지 아이콘 없음(정적)", not EMOJI_RE.search(idx) and not EMOJI_RE.search(appj) and not EMOJI_RE.search(readme),
+          {"idx": EMOJI_RE.findall(idx)[:3], "app": EMOJI_RE.findall(appj)[:3], "readme": EMOJI_RE.findall(readme)[:3]})
+    check("v5 정적 index.html에 JS 없이 보이는 실제 수치 (외식 79·신용카드 67·76건·16·23·52·12·65·11·순위 88→64)",
+          all(k in idx for k in ['id="staticSummary"', "출처 독립성 지수 · 외식 프랜차이즈", "<strong>79</strong>", "<strong>67</strong>", "76건", "급등 65", "급락 11", "16건", "23건", "52건", "12건", "쇼핑·오픈마켓", "88", "커피", "64"]),
+          [k for k in ["<strong>79</strong>", "<strong>67</strong>", "76건", "급등 65", "급락 11", "16건", "23건", "52건", "12건"] if k not in idx])
+    idx_c = idx.count("https://www.genrank.com/ko-kr/c/")
+    check("v5 정적 index.html에 GenRank.com 원본 링크 직접 배치 (카테고리 /ko-kr/c/ 12개 이상·질문 /ko-kr/q/)",
+          idx_c >= 12 and "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general" in idx, f"c={idx_c}")
+    check("v5 README에 사용한 GenRank API v2 경로 목록 표",
+          all(k in readme for k in ["API v2 경로", "GET /api/v2/categories", "GET /api/v2/models", "GET /api/v2/runs",
+                                    "/categories/{key}/matrix", "/categories/{key}/rankings", "/categories/{key}/questions", "/questions/{slug}/results"]),
+          "경로 표 확인")
+    check("v5 README에 정적 페이지·검색 노출(og:image·sitemap·robots) 안내", all(k in readme for k in ["build_static_pages.py", "og-image.png", "sitemap.xml", "robots.txt"]))
+    check("v5 index.html 메타: og:image·canonical·description·og:title", all(k in idx for k in ["og:image", "assets/og-image.png", 'rel="canonical"', 'name="description"', 'property="og:title"']))
+    cat_pages = list((ROOT / "c").glob("*/index.html"))
+    q_pages = list((ROOT / "q").glob("*/index.html"))
+    smap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+    check("v5 정적 카테고리 60곳·질문 10곳 페이지 + sitemap(71 URL)·robots.txt·.nojekyll",
+          len(cat_pages) == 60 and len(q_pages) == 10 and smap.count("<loc>") == 71 and (ROOT / "robots.txt").exists() and (ROOT / ".nojekyll").exists(),
+          f"c={len(cat_pages)} q={len(q_pages)} loc={smap.count('<loc>')}")
+    cpage = (ROOT / "c" / "services-restaurant-brands" / "index.html").read_text(encoding="utf-8") if (ROOT / "c" / "services-restaurant-brands" / "index.html").exists() else ""
+    qpage = (ROOT / "q" / "restaurant-brands-best-general" / "index.html").read_text(encoding="utf-8") if (ROOT / "q" / "restaurant-brands-best-general" / "index.html").exists() else ""
+    check("v5 정적 카테고리 페이지: 출처 독립성 79·GenRank 원본 링크(/c/·/e/)·출처 표기",
+          "79" in cpage and "출처 독립성 지수" in cpage and "https://www.genrank.com/ko-kr/c/services-restaurant-brands" in cpage
+          and "https://www.genrank.com/ko-kr/e/" in cpage and "출처: GenRank.com" in cpage and "공식 순위" in cpage,
+          cpage[:80])
+    check("v5 정적 질문 페이지: 6개 AI 응답·인용 출처·질문 원본 링크",
+          qpage.count('class="resp"') == 6 and "출처 독립성 지수" in qpage and "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general" in qpage and "출처: GenRank.com" in qpage,
+          f"resp={qpage.count('class="resp"')}")
+    og = ROOT / "assets" / "og-image.png"
+    check("v5 공유 그림 assets/og-image.png 존재(1200×630)", og.exists() and og.stat().st_size > 50000, og.stat().st_size if og.exists() else 0)
+    check("v5 정적 페이지에 금지 표현 없음", not any(w in cpage or w in qpage for w in BANNED))
 
     check("콘솔 에러 0건", len(console_errors) == 0, console_errors[:5])
     check("페이지 자바스크립트 에러 0건", len(page_errors) == 0, page_errors[:5])
