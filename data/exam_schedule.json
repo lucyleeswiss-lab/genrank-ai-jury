@@ -1,0 +1,916 @@
+{
+ "meta": {
+  "as_of": "2026-12-23",
+  "timezone": "Asia/Seoul",
+  "title": "접수 마감 전에 — 2027 시험 일정·권장 학습시간 기준 데이터",
+  "disclaimer": "2027년 시험 일정은 각 시행기관 공고를 2026-12-23에 확인한 값입니다. 일정은 변경될 수 있으므로 접수 전 시행기관 공고를 다시 확인하세요. 권장 학습시간은 공식 기관 기준이 아니라 시험 구성에서 이 도구가 정한 가정값입니다.",
+  "required_hours_note": "권장 학습시간 = 이 도구의 가정(공식 아님). 시험 구성(과목·영역·단계)을 기준으로 계산했으며 판별 규칙과 함께 화면에 표시합니다.",
+  "rule": {
+   "available": "확보 시간 = (시험일 − 오늘)일 × 하루 공부시간",
+   "recommend": "확보 시간 ≥ 권장 시간 × 1.2 이고 원서접수 마감까지 D-14 이상 → 추천",
+   "caution": "확보 시간 ≥ 권장 시간 이지만 1.2배 미만, 또는 원서접수 마감까지 D-14 미만 → 주의",
+   "next": "확보 시간 < 권장 시간 → 다음 회차 권장",
+   "undecided": "시행기관 일정이 아직 공고되지 않은 시험 → 공고 전"
+  }
+ },
+ "exams": [
+  {
+   "slug": "jeongbogisa",
+   "name": "정보처리기사",
+   "short": "정보처리기사",
+   "group": "국가기술자격",
+   "group_key": "tech",
+   "issuer": "한국산업인력공단 (Q-Net)",
+   "issuer_url": "https://www.q-net.or.kr/",
+   "source_name": "2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27)",
+   "source_date": "2026-11-27",
+   "source_url": "https://www.q-net.or.kr/man004.do?ARTL_SEQ=5283125&BOARD_ID=Q001&gSite=Q&id=man00402s01",
+   "checked_at": "2026-12-23",
+   "date_status": "공고 확정",
+   "stage_label": "필기",
+   "recommended_hours": 90,
+   "recommended_basis": "필기·실기(필답) 2단계 — 입문자 기준 90시간(이 도구 가정)",
+   "notes": [
+    "필기시험은 정해진 기간(2/12~3/2 등) 중 원하는 날짜·시험장을 골라 치르는 CBT 방식입니다.",
+    "실기시험은 필답형이며 1회 4/18(일)·2회 7/10(토)·3회 11/6(토)에 치러집니다.",
+    "원서접수는 첫날 10:00부터 마지막 날 18:00까지이며 휴일은 제외합니다."
+   ],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "verified": "에듀윌 IT자격증 페이지에서 정보처리기사 필기+실기 과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "해커스자격증",
+     "verified": "해커스자격증 시험정보 페이지 제목에 정보처리기사 포함 확인(2026-12-23)"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-certification",
+    "question_slug": "education-certification-best-general"
+   },
+   "rounds": [
+    {
+     "label": "2027년 1회",
+     "reg_start": "2027-01-18",
+     "reg_end": "2027-01-21",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-02-12",
+     "exam_end": "2027-03-02",
+     "exam_time": "기간 중 선택(CBT)",
+     "result_date": "2027-03-10",
+     "second": {
+      "label": "실기",
+      "reg_start": "2027-03-22",
+      "reg_end": "2027-03-25",
+      "exam_date": "2027-04-18",
+      "result_date": "2027-06-11"
+     }
+    },
+    {
+     "label": "2027년 2회",
+     "reg_start": "2027-04-12",
+     "reg_end": "2027-04-15",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-05-07",
+     "exam_end": "2027-05-26",
+     "exam_time": "기간 중 선택(CBT)",
+     "result_date": "2027-06-02",
+     "second": {
+      "label": "실기",
+      "reg_start": "2027-06-15",
+      "reg_end": "2027-06-18",
+      "exam_date": "2027-07-10",
+      "result_date": "2027-09-10"
+     }
+    },
+    {
+     "label": "2027년 3회",
+     "reg_start": "2027-07-20",
+     "reg_end": "2027-07-23",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-08-13",
+     "exam_end": "2027-09-01",
+     "exam_time": "기간 중 선택(CBT)",
+     "result_date": "2027-09-08",
+     "second": {
+      "label": "실기",
+      "reg_start": "2027-09-21",
+      "reg_end": "2027-09-24",
+      "exam_date": "2027-11-06",
+      "result_date": "2027-12-31"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gongmuwon-9",
+   "name": "9급 공무원",
+   "short": "9급 공무원",
+   "group": "공무원",
+   "group_key": "gov",
+   "issuer": "인사혁신처",
+   "issuer_url": "https://www.mpm.go.kr/",
+   "source_name": "2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호, 2026-11-05)",
+   "source_date": "2026-11-05",
+   "source_url": "https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&cntId=1134&mode=view&pageIdx=1",
+   "checked_at": "2026-12-23",
+   "date_status": "공고 확정",
+   "stage_label": "필기",
+   "recommended_hours": 180,
+   "recommended_basis": "필기(국어 + 선택 2과목) + 면접 — 입문자 기준 180시간(이 도구 가정)",
+   "notes": [
+    "2027년부터 9급 공채 필기의 영어·한국사는 능력검정시험 성적으로 대체됩니다(한국사는 한국사능력검정시험 3급 이상).",
+    "원서접수는 2027-01-25 09:00 ~ 01-29 18:00입니다.",
+    "세부 직렬·선발인원은 2027년 1월 초 계획 공고에서 확정됩니다."
+   ],
+   "prep": [
+    {
+     "slug": "공단기",
+     "verified": "'9급 공무원 학원 어디가 유명해?' 질문에서 6개 AI 전원(6/6)이 1순위로 꼽음"
+    },
+    {
+     "slug": "에듀윌",
+     "verified": "GenRank '공무원 및 자격증 학원' 공식 1위"
+    },
+    {
+     "slug": "박문각",
+     "verified": "GenRank '공무원 및 자격증 학원' 공식 2위, 6개 AI 중 2곳이 상위 3위 안에 꼽음"
+    },
+    {
+     "slug": "해커스공무원",
+     "verified": "'9급 공무원 학원' 질문에서 6개 AI 중 4곳이 상위 3위 안에 꼽음"
+    },
+    {
+     "slug": "메가공무원",
+     "verified": "'9급 공무원 학원' 질문에서 6개 AI 중 4곳이 상위 3위 안에 꼽음"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-certification",
+    "question_slug": "education-certification-best-general"
+   },
+   "rounds": [
+    {
+     "label": "2027년 국가직 9급",
+     "reg_start": "2027-01-25",
+     "reg_end": "2027-01-29",
+     "reg_time": "09:00~18:00",
+     "exam_date": "2027-03-27",
+     "exam_end": "2027-03-27",
+     "exam_time": "필기",
+     "result_date": "2027-04-30",
+     "second": {
+      "label": "면접",
+      "reg_start": null,
+      "reg_end": null,
+      "exam_date": "2027-05-27",
+      "exam_end": "2027-06-01",
+      "result_date": "2027-06-16"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "hanguksa",
+   "name": "한국사능력검정시험(심화)",
+   "short": "한국사능력검정",
+   "group": "공무원·한국사",
+   "group_key": "gov",
+   "issuer": "국사편찬위원회",
+   "issuer_url": "https://www.history.go.kr/",
+   "source_name": "2027년도 한국사능력검정시험 시행 일정(국사편찬위원회, 2026-10-30 보도자료 · 2026-11-03 공지)",
+   "source_date": "2026-11-03",
+   "source_url": "https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&menuId=000000000944",
+   "checked_at": "2026-12-23",
+   "date_status": "공고 확정",
+   "stage_label": "시험",
+   "recommended_hours": 60,
+   "recommended_basis": "심화 1과목·50문항 — 입문자 기준 60시간(이 도구 가정)",
+   "notes": [
+    "제82·85·86회는 심화만 시행하고, 기본·심화를 함께 보는 회차는 제83·84회입니다.",
+    "합격자 발표일은 2026-12-11 보도자료 기준이며 국사편찬위원회 공지에 회차별로 별도 안내될 수 있습니다.",
+    "정기접수는 첫날 10:00 ~ 마지막 날 17:00, 시·도별 접수 일자가 다를 수 있습니다."
+   ],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "verified": "에듀윌 한국사 페이지에서 한국사능력검정시험 심화(1·2·3급) 강의 확인(2026-12-23)"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-certification",
+    "question_slug": "education-certification-best-general"
+   },
+   "rounds": [
+    {
+     "label": "제82회 (심화만)",
+     "reg_start": "2027-01-12",
+     "reg_end": "2027-01-19",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-02-13",
+     "exam_end": "2027-02-13",
+     "result_date": "2027-02-26"
+    },
+    {
+     "label": "제83회 (기본·심화)",
+     "reg_start": "2027-04-20",
+     "reg_end": "2027-04-27",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-05-23",
+     "exam_end": "2027-05-23",
+     "result_date": "2027-06-04"
+    },
+    {
+     "label": "제84회 (기본·심화)",
+     "reg_start": "2027-07-06",
+     "reg_end": "2027-07-13",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-08-07",
+     "exam_end": "2027-08-07",
+     "result_date": "2027-08-20"
+    },
+    {
+     "label": "제85회 (심화만)",
+     "reg_start": "2027-09-06",
+     "reg_end": "2027-09-13",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-10-16",
+     "exam_end": "2027-10-16",
+     "result_date": "2027-10-29"
+    },
+    {
+     "label": "제86회 (심화만)",
+     "reg_start": "2027-11-02",
+     "reg_end": "2027-11-09",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-11-27",
+     "exam_end": "2027-11-27",
+     "result_date": "2027-12-10"
+    }
+   ]
+  },
+  {
+   "slug": "computer-1",
+   "name": "컴퓨터활용능력 1급",
+   "short": "컴활 1급",
+   "group": "국가기술자격",
+   "group_key": "tech",
+   "issuer": "대한상공회의소 자격평가사업단",
+   "issuer_url": "https://license.korcham.net/",
+   "source_name": "2027년 상시 자격시험 시작일정 안내(대한상공회의소, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01)",
+   "source_date": "2026-11-25",
+   "source_url": "https://license.korcham.net/customer/noticeview.do?num=267646",
+   "checked_at": "2026-12-23",
+   "date_status": "공고 확정(상시)",
+   "stage_label": "필기",
+   "recommended_hours": 75,
+   "recommended_basis": "필기 3과목 × 15시간 + 실기 30시간 = 75시간(이 도구 가정)",
+   "notes": [
+    "상시검정이라 회차가 없고, 2027-01-04 접수 개시 후 지역 상공회의소별로 개설된 시험일을 골라 응시합니다.",
+    "원서접수는 시험일 4일 전까지이며, 첫 시험일은 서울 및 전국상의 기준 2027-01-08(금)입니다.",
+    "지역 상공회의소별 시행 날짜가 다를 수 있습니다."
+   ],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "verified": "에듀윌 IT자격증 페이지에서 컴퓨터활용능력 1급·2급 과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "해커스자격증",
+     "verified": "해커스자격증 시험정보 페이지 제목에 컴퓨터활용능력 포함 확인(2026-12-23)"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-certification",
+    "question_slug": "education-certification-best-general"
+   },
+   "rounds": [
+    {
+     "label": "상시 첫 시험 (2027-01-08)",
+     "reg_start": "2027-01-04",
+     "reg_end": "2027-01-04",
+     "reg_time": "접수 개시 01-04 · 시험일 4일 전 마감",
+     "exam_date": "2027-01-08",
+     "exam_end": "2027-01-08",
+     "std": true,
+     "note": "상시검정 — 01-04 접수 개시, 첫 시험 01-08(금). 이후 원하는 개설일을 골라 응시(시험일 4일 전 마감)."
+    }
+   ]
+  },
+  {
+   "slug": "sqld",
+   "name": "SQLD (SQL 개발자)",
+   "short": "SQLD",
+   "group": "데이터자격",
+   "group_key": "data",
+   "issuer": "한국데이터산업진흥원 (데이터자격검정)",
+   "issuer_url": "https://www.dataq.or.kr/",
+   "source_name": "2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원, 2026-11-27)",
+   "source_date": "2026-11-27",
+   "source_url": "https://www.dataq.or.kr/",
+   "checked_at": "2026-12-23",
+   "date_status": "공고 확정",
+   "stage_label": "시험",
+   "recommended_hours": 40,
+   "recommended_basis": "2과목 × 20시간 = 40시간(이 도구 가정)",
+   "notes": [
+    "원서접수는 첫날 10:00 ~ 마지막 날 18:00, 시험은 10:00~11:30(90분)입니다.",
+    "합격자 발표는 시험일 약 4주 뒤입니다."
+   ],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "verified": "에듀윌 SQLD 페이지에서 SQLD 합격패스 확인(2026-12-23)"
+    },
+    {
+     "slug": "해커스자격증",
+     "verified": "해커스자격증 시험정보 페이지 제목에 SQLD 포함 확인(2026-12-23)"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-certification",
+    "question_slug": "education-certification-best-general"
+   },
+   "rounds": [
+    {
+     "label": "제64회",
+     "reg_start": "2027-02-01",
+     "reg_end": "2027-02-05",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-03-13",
+     "exam_end": "2027-03-13",
+     "result_date": "2027-04-09"
+    },
+    {
+     "label": "제65회",
+     "reg_start": "2027-04-26",
+     "reg_end": "2027-04-30",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-05-29",
+     "exam_end": "2027-05-29",
+     "result_date": "2027-06-25"
+    },
+    {
+     "label": "제66회",
+     "reg_start": "2027-07-26",
+     "reg_end": "2027-07-30",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-08-28",
+     "exam_end": "2027-08-28",
+     "result_date": "2027-09-24"
+    },
+    {
+     "label": "제67회",
+     "reg_start": "2027-10-12",
+     "reg_end": "2027-10-18",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-11-14",
+     "exam_end": "2027-11-14",
+     "result_date": "2027-12-10"
+    }
+   ]
+  },
+  {
+   "slug": "adsp",
+   "name": "ADsP (데이터분석 준전문가)",
+   "short": "ADsP",
+   "group": "데이터자격",
+   "group_key": "data",
+   "issuer": "한국데이터산업진흥원 (데이터자격검정)",
+   "issuer_url": "https://www.dataq.or.kr/",
+   "source_name": "2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원, 2026-11-27)",
+   "source_date": "2026-11-27",
+   "source_url": "https://www.dataq.or.kr/",
+   "checked_at": "2026-12-23",
+   "date_status": "공고 확정",
+   "stage_label": "시험",
+   "recommended_hours": 45,
+   "recommended_basis": "3과목 × 15시간 = 45시간(이 도구 가정)",
+   "notes": [
+    "원서접수는 첫날 10:00 ~ 마지막 날 18:00, 시험은 10:00~11:30(90분)입니다.",
+    "제55회는 일요일(10-31) 시행입니다."
+   ],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "verified": "에듀윌 데이터 ALL패스(ADsP+SQLD) 확인(2026-12-23)"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-certification",
+    "question_slug": "education-certification-best-general"
+   },
+   "rounds": [
+    {
+     "label": "제52회",
+     "reg_start": "2027-01-25",
+     "reg_end": "2027-01-29",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-02-27",
+     "exam_end": "2027-02-27",
+     "result_date": "2027-03-26"
+    },
+    {
+     "label": "제53회",
+     "reg_start": "2027-04-12",
+     "reg_end": "2027-04-16",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-05-15",
+     "exam_end": "2027-05-15",
+     "result_date": "2027-06-11"
+    },
+    {
+     "label": "제54회",
+     "reg_start": "2027-07-12",
+     "reg_end": "2027-07-16",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-08-14",
+     "exam_end": "2027-08-14",
+     "result_date": "2027-09-10"
+    },
+    {
+     "label": "제55회",
+     "reg_start": "2027-09-27",
+     "reg_end": "2027-10-01",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-10-31",
+     "exam_end": "2027-10-31",
+     "result_date": "2027-11-26"
+    }
+   ]
+  },
+  {
+   "slug": "toeic",
+   "name": "TOEIC (토익)",
+   "short": "TOEIC",
+   "group": "어학",
+   "group_key": "lang",
+   "issuer": "YBM 한국TOEIC위원회",
+   "issuer_url": "https://www.toeic.co.kr/",
+   "source_name": "2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회)",
+   "source_date": "2026-11-02",
+   "source_url": "https://www.toeic.co.kr/",
+   "checked_at": "2026-12-23",
+   "date_status": "공고 확정",
+   "stage_label": "시험",
+   "recommended_hours": 80,
+   "recommended_basis": "LC·RC 2영역 × 40시간, 목표 700점대 입문 기준(이 도구 가정)",
+   "notes": [
+    "정기접수는 시험 약 7주 전 월요일 10:00에 열려 약 2주 전 월요일 10:00에 닫힙니다.",
+    "정기접수가 닫힌 뒤 특별추가접수(수요일 10:00~대부분 목요일 13:00)가 한 번 더 열립니다.",
+    "토요일 시험은 1·6·12월 3회(제587·598·612회)뿐이고 나머지는 일요일입니다.",
+    "성적 발표는 대부분 화요일 12:00이며 시험일 약 9~10일 뒤입니다."
+   ],
+   "prep": [
+    {
+     "slug": "파고다어학원",
+     "verified": "파고다어학원 강의안내에서 토익·오픽·토익스피킹 과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "ybm-어학원",
+     "verified": "YBM어학원 강의목록에서 토익 강좌 확인(2026-12-23)"
+    },
+    {
+     "slug": "시원스쿨",
+     "verified": "AI 답변에서 시원스쿨랩 토익 기출 보카가 1개 AI의 2순위로 언급"
+    },
+    {
+     "slug": "산타",
+     "verified": "토익 질문에서 6개 AI 중 3곳이 1순위로 꼽음(산타·산타토익)"
+    },
+    {
+     "slug": "듀오링고",
+     "verified": "GenRank '언어 학습 앱' 공식 1위 — 그러나 토익 질문에서 AI 1순위 0/6"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-language",
+    "question_slug": "education-languages-best-general"
+   },
+   "rounds": [
+    {
+     "label": "제587회",
+     "reg_start": "2026-11-30",
+     "reg_end": "2027-01-04",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-01-06",
+     "alt_reg_end": "2027-01-13",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-01-16",
+     "exam_end": "2027-01-16",
+     "result_date": "2027-01-26"
+    },
+    {
+     "label": "제588회",
+     "reg_start": "2026-12-14",
+     "reg_end": "2027-01-18",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-01-20",
+     "alt_reg_end": "2027-01-28",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-01-31",
+     "exam_end": "2027-01-31",
+     "result_date": "2027-02-09"
+    },
+    {
+     "label": "제589회",
+     "reg_start": "2026-12-28",
+     "reg_end": "2027-02-01",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-02-03",
+     "alt_reg_end": "2027-02-11",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-02-14",
+     "exam_end": "2027-02-14",
+     "result_date": "2027-02-25"
+    },
+    {
+     "label": "제590회",
+     "reg_start": "2027-01-04",
+     "reg_end": "2027-02-08",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-02-10",
+     "alt_reg_end": "2027-02-18",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-02-21",
+     "exam_end": "2027-02-21",
+     "result_date": "2027-03-02"
+    },
+    {
+     "label": "제591회",
+     "reg_start": "2027-01-11",
+     "reg_end": "2027-02-15",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-02-17",
+     "alt_reg_end": "2027-02-25",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-02-28",
+     "exam_end": "2027-02-28",
+     "result_date": "2027-03-09"
+    },
+    {
+     "label": "제592회",
+     "reg_start": "2027-01-25",
+     "reg_end": "2027-03-01",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-03-03",
+     "alt_reg_end": "2027-03-11",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-03-14",
+     "exam_end": "2027-03-14",
+     "result_date": "2027-03-23"
+    },
+    {
+     "label": "제593회",
+     "reg_start": "2027-02-08",
+     "reg_end": "2027-03-15",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-03-17",
+     "alt_reg_end": "2027-03-25",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-03-28",
+     "exam_end": "2027-03-28",
+     "result_date": "2027-04-06"
+    },
+    {
+     "label": "제594회",
+     "reg_start": "2027-02-22",
+     "reg_end": "2027-03-29",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-03-31",
+     "alt_reg_end": "2027-04-08",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-04-11",
+     "exam_end": "2027-04-11",
+     "result_date": "2027-04-20"
+    },
+    {
+     "label": "제595회",
+     "reg_start": "2027-03-08",
+     "reg_end": "2027-04-12",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-04-14",
+     "alt_reg_end": "2027-04-22",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-04-25",
+     "exam_end": "2027-04-25",
+     "result_date": "2027-05-04"
+    },
+    {
+     "label": "제596회",
+     "reg_start": "2027-03-22",
+     "reg_end": "2027-04-26",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-04-28",
+     "alt_reg_end": "2027-05-06",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-05-09",
+     "exam_end": "2027-05-09",
+     "result_date": "2027-05-18"
+    },
+    {
+     "label": "제597회",
+     "reg_start": "2027-04-12",
+     "reg_end": "2027-05-17",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-05-19",
+     "alt_reg_end": "2027-05-27",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-05-30",
+     "exam_end": "2027-05-30",
+     "result_date": "2027-06-08"
+    },
+    {
+     "label": "제598회",
+     "reg_start": "2027-04-26",
+     "reg_end": "2027-05-31",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-06-02",
+     "alt_reg_end": "2027-06-09",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-06-12",
+     "exam_end": "2027-06-12",
+     "result_date": "2027-06-22"
+    },
+    {
+     "label": "제599회",
+     "reg_start": "2027-05-10",
+     "reg_end": "2027-06-14",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-06-16",
+     "alt_reg_end": "2027-06-24",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-06-27",
+     "exam_end": "2027-06-27",
+     "result_date": "2027-07-06"
+    },
+    {
+     "label": "제600회",
+     "reg_start": "2027-05-24",
+     "reg_end": "2027-06-28",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-06-30",
+     "alt_reg_end": "2027-07-08",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-07-11",
+     "exam_end": "2027-07-11",
+     "result_date": "2027-07-20"
+    },
+    {
+     "label": "제601회",
+     "reg_start": "2027-06-07",
+     "reg_end": "2027-07-12",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-07-14",
+     "alt_reg_end": "2027-07-22",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-07-25",
+     "exam_end": "2027-07-25",
+     "result_date": "2027-08-03"
+    },
+    {
+     "label": "제602회",
+     "reg_start": "2027-06-21",
+     "reg_end": "2027-07-26",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-07-28",
+     "alt_reg_end": "2027-08-05",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-08-08",
+     "exam_end": "2027-08-08",
+     "result_date": "2027-08-17"
+    },
+    {
+     "label": "제603회",
+     "reg_start": "2027-07-05",
+     "reg_end": "2027-08-09",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-08-11",
+     "alt_reg_end": "2027-08-19",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-08-22",
+     "exam_end": "2027-08-22",
+     "result_date": "2027-09-02"
+    },
+    {
+     "label": "제604회",
+     "reg_start": "2027-07-12",
+     "reg_end": "2027-08-16",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-08-18",
+     "alt_reg_end": "2027-08-26",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-08-29",
+     "exam_end": "2027-08-29",
+     "result_date": "2027-09-07"
+    },
+    {
+     "label": "제605회",
+     "reg_start": "2027-07-26",
+     "reg_end": "2027-08-30",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-09-01",
+     "alt_reg_end": "2027-09-09",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-09-12",
+     "exam_end": "2027-09-12",
+     "result_date": "2027-09-21"
+    },
+    {
+     "label": "제606회",
+     "reg_start": "2027-08-09",
+     "reg_end": "2027-09-13",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-09-15",
+     "alt_reg_end": "2027-09-23",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-09-26",
+     "exam_end": "2027-09-26",
+     "result_date": "2027-10-05"
+    },
+    {
+     "label": "제607회",
+     "reg_start": "2027-08-30",
+     "reg_end": "2027-10-04",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-10-06",
+     "alt_reg_end": "2027-10-14",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-10-17",
+     "exam_end": "2027-10-17",
+     "result_date": "2027-10-26"
+    },
+    {
+     "label": "제608회",
+     "reg_start": "2027-09-13",
+     "reg_end": "2027-10-18",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-10-20",
+     "alt_reg_end": "2027-10-28",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-10-31",
+     "exam_end": "2027-10-31",
+     "result_date": "2027-11-09"
+    },
+    {
+     "label": "제609회",
+     "reg_start": "2027-09-27",
+     "reg_end": "2027-11-01",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-11-03",
+     "alt_reg_end": "2027-11-11",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-11-14",
+     "exam_end": "2027-11-14",
+     "result_date": "2027-11-23"
+    },
+    {
+     "label": "제610회",
+     "reg_start": "2027-10-11",
+     "reg_end": "2027-11-15",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-11-17",
+     "alt_reg_end": "2027-11-25",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-11-28",
+     "exam_end": "2027-11-28",
+     "result_date": "2027-12-07"
+    },
+    {
+     "label": "제611회",
+     "reg_start": "2027-10-25",
+     "reg_end": "2027-11-29",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-12-01",
+     "alt_reg_end": "2027-12-09",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-12-12",
+     "exam_end": "2027-12-12",
+     "result_date": "2027-12-21"
+    },
+    {
+     "label": "제612회",
+     "reg_start": "2027-11-08",
+     "reg_end": "2027-12-13",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-12-15",
+     "alt_reg_end": "2027-12-22",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-12-25",
+     "exam_end": "2027-12-25",
+     "result_date": "2028-01-04"
+    }
+   ]
+  },
+  {
+   "slug": "jlpt",
+   "name": "JLPT (일본어능력시험)",
+   "short": "JLPT",
+   "group": "어학",
+   "group_key": "lang",
+   "issuer": "JLPT 한국실시위원회 (서울·부산·제주)",
+   "issuer_url": "https://www.jlpt.or.kr/",
+   "source_name": "2026년 제1·2회 JLPT 접수 일정(JLPT 서울실시위원회) — 2027년 일정은 공고 전",
+   "source_date": "2026-12-23",
+   "source_url": "https://www.jlpt.or.kr/",
+   "checked_at": "2026-12-23",
+   "date_status": "공고 전",
+   "stage_label": "시험",
+   "recommended_hours": 120,
+   "recommended_basis": "언어지식·독해·청해 3영역 × 40시간, N3 기준(이 도구 가정)",
+   "notes": [
+    "2026-12-23 기준 JLPT 서울실시위원회는 2027년 일정을 발표하지 않았습니다.",
+    "참고(2026년 공식): 제1회 접수 4/1~4/19, 시험 7/5(일) · 제2회 접수 9/1~9/20, 시험 12/6(일).",
+    "JLPT는 매년 7월·12월의 첫째 일요일 시행이 규정입니다. 2027년 공고가 나오면 이 표를 갱신합니다.",
+    "접수는 지역(서울 jlpt.or.kr · 부산 bsjlpt.or.kr · 제주 jlpt.or.kr)마다 사이트가 다릅니다."
+   ],
+   "prep": [
+    {
+     "slug": "시사일본어학원",
+     "verified": "시사일본어학원 2027년 01월 JLPT N1·N2 강좌 확인(2026-12-23)"
+    },
+    {
+     "slug": "파고다어학원",
+     "verified": "파고다어학원 강의안내에서 JLPT 과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "ybm-어학원",
+     "verified": "YBM어학원 종로센터 '2027년 7월 시험대비 JLPT' 강좌 확인(2026-12-23)"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-language",
+    "question_slug": "education-language-best-general"
+   },
+   "rounds": [],
+   "ref_2026": [
+    {
+     "label": "2026년 제1회 (참고)",
+     "reg_start": "2026-04-01",
+     "reg_end": "2026-04-19",
+     "exam_date": "2026-07-05",
+     "result_date": null
+    },
+    {
+     "label": "2026년 제2회 (참고)",
+     "reg_start": "2026-09-01",
+     "reg_end": "2026-09-20",
+     "exam_date": "2026-12-06",
+     "result_date": null
+    }
+   ]
+  },
+  {
+   "slug": "gongin-junggaesa",
+   "name": "공인중개사",
+   "short": "공인중개사",
+   "group": "국가전문자격",
+   "group_key": "pro",
+   "issuer": "한국산업인력공단 (Q-Net)",
+   "issuer_url": "https://www.q-net.or.kr/",
+   "source_name": "2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호, 2026-12-08)",
+   "source_date": "2026-12-08",
+   "source_url": "https://www.q-net.or.kr/man004.do?ARTL_SEQ=5282729&BOARD_ID=Q001&gId=64&gSite=L&id=man00402",
+   "checked_at": "2026-12-23",
+   "date_status": "사전 공고(예정)",
+   "stage_label": "1·2차",
+   "recommended_hours": 240,
+   "recommended_basis": "1차 2과목 + 2차 4과목 × 40시간 = 240시간(이 도구 가정)",
+   "notes": [
+    "제38회 공인중개사는 1·2차를 같은 날 접수·시행·발표합니다.",
+    "원서접수는 2027-08-02 09:00 ~ 08-06 18:00, 빈자리 추가접수는 2027-09-30 ~ 10-01입니다.",
+    "사전 공고 기준이며 최종 일정은 자격별 시행계획 공고문에서 확인해야 합니다."
+   ],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "verified": "에듀윌 공인중개사 페이지에서 합격자 수 1위 문구·과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "해커스-공인중개사-학원",
+     "verified": "GenRank '공무원 및 자격증 학원' 4위 — 브랜드명이 공인중개사 전문 학원"
+    }
+   ],
+   "genrank": {
+    "category_key": "services-education-certification",
+    "question_slug": "education-certification-best-general"
+   },
+   "rounds": [
+    {
+     "label": "제38회 (1·2차 동시)",
+     "reg_start": "2027-08-02",
+     "reg_end": "2027-08-06",
+     "reg_time": "09:00~18:00",
+     "exam_date": "2027-10-30",
+     "exam_end": "2027-10-30",
+     "exam_end_note": "1·2차 동시",
+     "result_date": "2027-12-01",
+     "alt_reg_start": "2027-09-30",
+     "alt_reg_end": "2027-10-01",
+     "alt_label": "빈자리 추가접수"
+    }
+   ]
+  }
+ ]
+}

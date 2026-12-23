@@ -1,0 +1,92 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//genrank-ai-jury//v8//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:접수 마감 전에 · 공인중개사
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:gongin-junggaesa-0-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 시작
+DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-08-02 ~ 2027-08-06 (09:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongin-junggaesa-0-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 마감
+DESCRIPTION:마감 2027-08-06 09:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongin-junggaesa-0-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 빈자리 추가접수 시작
+DESCRIPTION:추가접수 2027-09-30 ~ 2027-10-01\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 빈자리 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongin-junggaesa-0-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 빈자리 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-10-01 \nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 빈자리 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongin-junggaesa-0-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 시험일 (1·2차)
+DESCRIPTION:공인중개사 제38회 (1·2차 동시) · 2027-10-30\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 시험일 (1·2차)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongin-junggaesa-0-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 합격 발표
+DESCRIPTION:공인중개사 제38회 (1·2차 동시) 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 합격 발표
+END:VALARM
+END:VEVENT
+END:VCALENDAR

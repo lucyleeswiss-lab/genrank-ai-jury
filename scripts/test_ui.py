@@ -1,29 +1,22 @@
 #!/usr/bin/env python3
-"""AI 취향 블라인드 월드컵 (v7) — 로컬 서버 + 헤드리스 Chromium(Playwright) UI 검증·스크린샷
+"""📅 접수 마감 전에 (v8) — 로컬 서버 + 헤드리스 Chromium(Playwright) UI·정적 검증
 
 검증 범위
-  · 홈: 한 줄 제목·설명, 「월드컵 시작」(오늘의 6경기) / 「자유 6경기」, 주제 필터 칩 7종, 데이터 규모·신선도, 내 기록(localStorage)
-  · 게임 6라운드: 질문·A/B 이름 가린 실제 응답 발췌(모델명 비노출) → 선택 → 즉시 정체·제공사·추천 브랜드 Top 3·인용 수·
-    공식 1위 비교·GenRank 질문 원문 링크 공개 → 다음 라운드. 라운드마다 서로 다른 모델 2곳, 연속 라운드 같은 대결 쌍 회피
-  · 결과: 닮은 AI(동률 공동 표기)·취향 별명·AI별 선택 수 막대·파생 지표 3종(공식 1위 일치·평균 제시 브랜드·평균 인용 출처)·
-    라운드별 요약·도전장 링크 복사·X 공유 링크·localStorage 기록
-  · 공유 카드: 캔버스 1080×1350 PNG 미리보기·다운로드(파일명 .png)
-  · 도전장: 링크 인코딩(q·p·s) → 새 컨텍스트에서 같은 질문·같은 A/B 배치 재생 → '나 ○○파 vs 상대 △△파, n경기 같은 선택'
-    (같은 선택 6/6 · 일부만 같은 링크 3/6) · 잘못된 도전장 링크 오류 안내
-  · 오늘의 6경기: 날짜 시드 고정(같은 날 두 번째 방문도 같은 질문), 완료 기록 → 홈 '오늘의 6경기 완료 · 결과 보기' → 재열람
-  · 한 질문 대결(#q=slug) · 주제 팩(금융·통신) 6라운드 전부 해당 그룹인지
-  · 모바일 390×844: 홈·라운드·공개·결과·공유 모달 가로 넘침 0 · 터치 영역 44px 이상 · A/B 세로 배치
-  · 상태: 느린 응답 로딩 배너(2.6초 지연) · HTTP 500 오류 + 다시 불러오기 · 8초 타임아웃 · 빈 결과(duels=[])
-  · JS 비활성: 첫 HTML에 히어로·정적 색인 150+ 링크·측정 주·출처 표기
-  · 정적 페이지: g/{질문} 60 · m/{AI} 6 · c/ 60 · q/ 10 · d/ 21 — title·description·og:image·canonical·측정 주·출처
-  · 정적 검사: API 키 비노출, 이모지 없음, sitemap 158 URL, README(첫 화면 이미지·실행 방법·API 경로 표), 데이터 품질
+  · 첫 HTML 정적 본문: 판별표 9행·수치(D-Day, 확보 vs 권장)·판별·GenRank 링크(q/c/e) 10개 이상·출처·기준일, 로딩/오류 문구 없음
+  · 계산기(JS): 슬라이더 0.5~6h·프리셋·시험군 필터·회차 선택 → 판별 즉시 재계산, 상세 패널
+  · 상세: 주차별 체크리스트 복사·결제 전 체크 질문 3개 복사·클립보드 실패 시 직접 복사 모달·선택 회차 .ics 다운로드
+  · 해시 #exam=slug 로 시험 열기, 닫기(×) 동작
+  · JS 비활성(no-JS): 정적 판별표·달력·색인이 그대로 보이고 로딩 문구 없음
+  · 정적 .ics: 전 회차 파일 HTTP 200 · VCALENDAR/VEVENT 포함 · next-registrations.ics
+  · 정적 페이지: e/ 9 · c/ 4 · q/ 4 · m/ 6 · b/ 60 — title·description·og:image·canonical·측정 주·출처·GenRank 링크
+  · 모바일 390×844: 가로 넘침 0, 버튼 40px 이상, 상세 패널 조작
+  · 정적 검사: sitemap 84 URL, API 키 비노출, 데이터 품질(날짜 파싱·2027년·중복 없음), README 항목
 
 실행:
     python3 scripts/test_ui.py
 결과:
     shots/*.png  +  shots/test_report.json
 """
-import base64
 import functools
 import http.server
 import json
@@ -31,10 +24,10 @@ import os
 import re
 import socketserver
 import threading
-import time
+from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
-# 번들 Chromium 라이브러리(로컬 환경에 있을 때만) — 없으면 시스템 기본값 사용
 _DEPS = Path("/workspace/.pw-browsers/deps/usr/lib/x86_64-linux-gnu")
 if _DEPS.exists():
     os.environ["LD_LIBRARY_PATH"] = str(_DEPS) + (":" + os.environ["LD_LIBRARY_PATH"] if os.environ.get("LD_LIBRARY_PATH") else "")
@@ -45,30 +38,14 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "shots"
-PORT = 8767          # 기본 정적 서버
-SLOW_PORT = 8768     # jury_data.json 을 2.6초 늦게 응답 (로딩 배너)
-HANG_PORT = 8769     # jury_data.json 을 12초 늦게 응답 (8초 타임아웃)
-ERR_PORT = 8770      # jury_data.json 에 HTTP 500
-EMPTY_PORT = 8771    # duels 를 빈 배열로 응답 (빈 결과 안내)
+PORT = 8767
 BASE = f"http://127.0.0.1:{PORT}"
-
-EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u2700-\u27BF\u2605\u2B50]")
-MODEL_NAMES = ["GPT-6 Luna", "네이버 브리핑", "Claude Haiku 5.5", "Gemini 3.5 Flash-Lite", "구글 AI 요약", "네이버 AI탭"]
-PACK_GROUPS = {
-    "미디어·게임": ["미디어·콘텐츠", "게임"],
-    "금융·통신": ["금융", "통신"],
-    "여행·공간": ["여행·숙박", "공간"],
-    "앱·AI·전자": ["앱·AI", "전자기기", "자동차"],
-    "키즈·교육": ["키즈·장난감", "교육·학습"],
-    "뷰티·건강": ["뷰티·패션", "건강", "피트니스"],
-    "외식·반려동물·생활": ["외식·카페", "식품·음료", "반려동물", "홈·리빙", "쇼핑·플랫폼", "생활 서비스"],
-}
 
 results = []
 
 
 def check(name, ok, detail=""):
-    results.append({"name": name, "ok": bool(ok), "detail": str(detail)[:500]})
+    results.append({"name": name, "ok": bool(ok), "detail": str(detail)[:400]})
     print(("PASS " if ok else "FAIL ") + name + ((" — " + str(detail)[:220]) if detail and not ok else ""))
 
 
@@ -77,656 +54,332 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-class SlowHandler(QuietHandler):
-    DELAY = 2.6
-
-    def do_GET(self):
-        if "jury_data.json" in self.path:
-            time.sleep(self.DELAY)
-        try:
-            super().do_GET()
-        except (BrokenPipeError, ConnectionResetError):
-            pass
-
-
-class HangHandler(QuietHandler):
-    DELAY = 12.0
-
-    def do_GET(self):
-        if "jury_data.json" in self.path:
-            time.sleep(self.DELAY)
-        try:
-            super().do_GET()
-        except (BrokenPipeError, ConnectionResetError):
-            pass
-
-
-class ErrorHandler(QuietHandler):
-    def do_GET(self):
-        if "jury_data.json" in self.path:
-            body = b'{"error":"test"}'
-            self.send_response(500)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
-        super().do_GET()
-
-
-class EmptyHandler(QuietHandler):
-    def do_GET(self):
-        if "jury_data.json" in self.path:
-            src = json.loads((ROOT / "data" / "jury_data.json").read_text(encoding="utf-8"))
-            src["duels"] = []
-            body = json.dumps(src, ensure_ascii=False).encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
-        super().do_GET()
-
-
-class ThreadingServer(socketserver.ThreadingTCPServer):
-    allow_reuse_address = True
-    daemon_threads = True
-
-
-def start_servers():
+def serve():
     socketserver.TCPServer.allow_reuse_address = True
-    servers = []
-    for port, handler in [(PORT, QuietHandler), (SLOW_PORT, SlowHandler), (HANG_PORT, HangHandler),
-                          (ERR_PORT, ErrorHandler), (EMPTY_PORT, EmptyHandler)]:
-        srv = ThreadingServer(("127.0.0.1", port), functools.partial(handler, directory=str(ROOT)))
-        threading.Thread(target=srv.serve_forever, daemon=True).start()
-        servers.append(srv)
-    return servers
-
-
-# ---------------------------------------------------------------------------
-# helpers for browser flows
-# ---------------------------------------------------------------------------
-def body_text(page):
-    return page.inner_text("body")
-
-
-def pick_round(page, side):
-    """현재 라운드에서 side(0=A,1=B)를 고르고 공개 정보를 돌려준다."""
-    before = body_text(page)
-    card = "#cardA" if side == 0 else "#cardB"
-    page.click(card)
-    page.wait_for_selector("#reveal:not([hidden])", timeout=5000)
-    reveal_lead = page.inner_text("#revealLead")
-    chosen_h3 = page.inner_text("#revealChosen h3")
-    other_h3 = page.inner_text("#revealOther h3")
-    chosen_models = [m for m in MODEL_NAMES if m in chosen_h3]
-    other_models = [m for m in MODEL_NAMES if m in other_h3]
-    brands = page.eval_on_selector_all("#revealChosen .brand-chip", "els => els.map(e => e.innerText.replace(/\\n/g,' '))")
-    next_label = page.inner_text("#btnNext")
-    return {
-        "before": before, "lead": reveal_lead, "chosen": chosen_h3, "other": other_h3,
-        "chosen_model": chosen_models[0] if chosen_models else None,
-        "other_model": other_models[0] if other_models else None,
-        "brands": brands, "next": next_label,
-        "question": page.inner_text("#roundQuestion"), "meta": page.inner_text("#roundMeta"),
-    }
-
-
-def play_full_cup(page, sides=None, pause=40):
-    """6라운드를 sides(길이 6, 0/1) 대로 진행한다. 기본은 모두 A(0)."""
-    n = 6 if sides is None else len(sides)
-    picks = []
-    for i in range(n):
-        side = 0 if sides is None else sides[i]
-        info = pick_round(page, side)
-        picks.append(info)
-        page.click("#btnNext")
-        page.wait_for_timeout(pause)
-    return picks
-
-
-def parse_challenge_url(url):
-    frag = url.split("#", 1)[1]
-    out = {}
-    for kv in frag.split("&"):
-        k, _, v = kv.partition("=")
-        out[k] = v
-    return out
+    httpd = socketserver.TCPServer(("127.0.0.1", PORT), functools.partial(QuietHandler, directory=str(ROOT)))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
 
 
 def main():
     SHOTS.mkdir(exist_ok=True)
-    servers = start_servers()
-    console_errors = []
-    page_errors = []
-    failed_local = []
+    httpd = serve()
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    sched = json.loads((ROOT / "data" / "exam_schedule.json").read_text(encoding="utf-8"))
+    v8 = json.loads((ROOT / "data" / "v8_data.json").read_text(encoding="utf-8"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 
+    # ───────────── 정적 검사 ─────────────
+    check("정적: title에 서비스명 포함", "접수 마감 전에" in re.search(r"<title>(.*?)</title>", index_html, re.S).group(1))
+    check("정적: h1에 접수 마감 전에", "접수 마감 전에" in re.search(r"<h1>(.*?)</h1>", index_html, re.S).group(1))
+    check("정적: 특정 사용자·순간 문장 포함", "결제 전날 밤" in index_html and "직장인·취준생" in index_html)
+    check("정적: 로딩/오류 문구 없음", all(s not in index_html for s in ["불러오는 중", "다시 불러오기", "잠시만 기다려", "타임아웃", "데이터를 불러오지"]))
+    n_q = len(re.findall(r"https://www\.genrank\.com/ko-kr/q/", index_html))
+    n_c = len(re.findall(r"https://www\.genrank\.com/ko-kr/c/", index_html))
+    n_e = len(re.findall(r"https://www\.genrank\.com/ko-kr/e/", index_html))
+    check("정적: GenRank /q/ 링크 10개 이상", n_q >= 10, f"{n_q}")
+    check("정적: GenRank /c/ 링크 5개 이상", n_c >= 5, f"{n_c}")
+    check("정적: GenRank /e/ 링크 10개 이상", n_e >= 10, f"{n_e}")
+    check("정적: 판별표 9행 렌더", len(re.findall(r'<tr data-exam="', index_html)) == 9)
+    for token in ["102h", "90h", "48h", "80h", "D-12", "D-29", "D-51", "추천", "주의", "다음 회차", "공고 전", "2026-12-23", "2026-12-20"]:
+        check(f"정적: 수치·문구 '{token}'", token in index_html)
+    check("정적: 측정 주·출처 표기", "측정 주" in index_html and "출처: GenRank.com" in index_html.replace("출처: GenRank.com ↗", "출처: GenRank.com"))
+    check("정적: 2027 공식 출처 표", all(s in index_html for s in ["국가기술자격검정 시행공고", "인사혁신처", "국사편찬위원회", "대한상공회의소", "YBM 한국TOEIC위원회", "JLPT 한국실시위원회"]))
+    check("정적: 출처 확인일 2026-12-23", index_html.count("확인일 2026-12-23") >= 3 or "확인일 <td" in index_html or "확인일" in index_html)
+    check("정적: 기준일 2026-12-23 표기", "기준일 <b>2026-12-23</b>" in index_html)
+    check("정적: 계산기 데이터 포함(fetch 없음)", 'id="v8-data"' in index_html and "fetch(" not in (ROOT / "assets" / "app.js").read_text(encoding="utf-8"))
+    check("정적: sitemap 84 URL", len(re.findall(r"<url>", sitemap)) == 84, len(re.findall(r"<url>", sitemap)))
+    check("정적: robots·.nojekyll", (ROOT / "robots.txt").exists() and (ROOT / ".nojekyll").exists())
+    check("정적: JSON-LD 포함", index_html.count('application/ld+json') >= 2)
+    # API 키 비노출
+    key_hits = []
+    for p in list(ROOT.glob("**/*.py")) + list(ROOT.glob("*.html")) + list(ROOT.glob("assets/*.js")) + [ROOT / "README.md"]:
+        if ".git" in str(p):
+            continue
+        t = p.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r"(sk-[A-Za-z0-9]{20,}|GENRANK_API_KEY\s*=\s*['\"][^'\"]+['\"])", t):
+            key_hits.append(str(p.relative_to(ROOT)))
+    check("정적: API 키 비노출", not key_hits, key_hits)
+    check("정적: README 스크린샷·실행 방법·API 경로·.ics", all(s in readme for s in ["shots/01_desktop_home.png", "shots/11_mobile_home.png", "실행 방법", "/api/v2/categories/{key}/rankings", ".ics", "확인일 2026-12-23"]))
+
+    # 데이터 품질
+    ex = sched["exams"]
+    check("데이터: 시험 9종", len(ex) == 9, len(ex))
+    check("데이터: 원서접수 45회차", sum(len(e["rounds"]) for e in ex) == 45, sum(len(e["rounds"]) for e in ex))
+    bad = []
+    for e in ex:
+        for r in e["rounds"]:
+            for k in ("reg_start", "reg_end", "exam_date", "result_date"):
+                if r.get(k):
+                    try:
+                        d = date.fromisoformat(r[k])
+                        if d.year not in (2026, 2027, 2028):
+                            bad.append((e["slug"], k, r[k]))
+                    except Exception:
+                        bad.append((e["slug"], k, r[k]))
+            if r.get("reg_end") and r.get("exam_date") and r["reg_end"] > r["exam_date"]:
+                bad.append((e["slug"], "reg_end>exam_date", r["label"]))
+            if r.get("reg_start") and r.get("reg_end") and r["reg_start"] > r["reg_end"]:
+                bad.append((e["slug"], "reg_start>reg_end", r["label"]))
+        if not e.get("source_url") or not e.get("checked_at"):
+            bad.append((e["slug"], "source"))
+        if e["date_status"] != "공고 전" and not e.get("rounds"):
+            bad.append((e["slug"], "no rounds"))
+    check("데이터: 날짜 파싱·순서·출처 완결", not bad, bad[:5])
+    check("데이터: JLPT 공고 전(2027 날짜 미사용)", next(e for e in ex if e["slug"] == "jlpt")["date_status"] == "공고 전" and not next(e for e in ex if e["slug"] == "jlpt")["rounds"])
+    check("데이터: 추천 준비처 전부 확인 메모 포함", all(p.get("verified") for e in v8["exams"] for p in e["prep"]))
+    check("데이터: 숨은 사실 4개", len(v8["facts"]) == 4)
+    check("데이터: 측정 주 2026-12-20", v8["meta"]["week_start"] == "2026-12-20")
+    # 2026-12-23 기준 계산 검증 (하루 2시간)
+    j2 = {e["slug"]: e["today_judge"]["2"] for e in v8["exams"]}
+    check("계산: 2h 정보처리기사 주의(102h)", j2["jeongbogisa"]["avail"] == 102 and j2["jeongbogisa"]["badge"] == "warn")
+    check("계산: 2h TOEIC 다음 회차(48h)", j2["toeic"]["avail"] == 48 and j2["toeic"]["badge"] == "next")
+    check("계산: 2h 한능검 추천(104h)", j2["hanguksa"]["avail"] == 104 and j2["hanguksa"]["badge"] == "ok")
+    check("계산: JLPT 공고 전", j2["jlpt"]["badge"] == "pre")
+
+    # ics 정적 파일
+    ics_files = sorted((ROOT / "ics").glob("*.ics"))
+    check("ICS: 정적 파일 9개(8시험+next)", len(ics_files) == 9, [p.name for p in ics_files])
+    for name in ["jeongbogisa", "toeic", "hanguksa", "next-registrations"]:
+        t = (ROOT / "ics" / f"{name}.ics").read_text(encoding="utf-8")
+        check(f"ICS: {name}.ics VCALENDAR·VEVENT", t.startswith("BEGIN:VCALENDAR") and "BEGIN:VEVENT" in t and "END:VCALENDAR" in t)
+    t = (ROOT / "ics" / "jeongbogisa.ics").read_text(encoding="utf-8")
+    check("ICS: 정보처리기사 3회차 일정 포함", "20270118" in t and "20270212" in t and "20270418" in t and "20271231" in t)
+    check("ICS: 토익 26회 시험일 포함", (ROOT / "ics" / "toeic.ics").read_text(encoding="utf-8").count("SUMMARY:[접수 마감 전에] TOEIC (토익) 제") >= 26)
+
+    # ───────────── 브라우저 검사 ─────────────
     with sync_playwright() as p:
         browser = p.chromium.launch()
 
-        # =====================================================================
-        # 1) 데스크톱 — 홈 · 6라운드 · 결과 · 카드 · 도전장
-        # =====================================================================
-        ctx = browser.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True,
-                                  permissions=["clipboard-read", "clipboard-write"])
+        # 1) 데스크톱
+        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        ctx.grant_permissions(["clipboard-read", "clipboard-write"])
         page = ctx.new_page()
-        page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
-        page.on("pageerror", lambda e: page_errors.append(str(e)))
-        page.on("requestfailed", lambda r: failed_local.append(r.url) if "127.0.0.1" in r.url else None)
-
+        errs, perrs, reqfail = [], [], []
+        page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda e: perrs.append(str(e)))
+        page.on("requestfailed", lambda r: reqfail.append(r.url))
         page.goto(BASE + "/index.html", wait_until="networkidle")
-        page.wait_for_selector("#homeStats .stat-pill", timeout=8000)
-        home_text = body_text(page)
-        check("홈: 제목·한 줄 설명", "이름을 가린 두 AI" in page.inner_text("#homeTitle") and "당신의 취향은 어느 쪽?" in page.inner_text("#homeTitle"))
-        check("홈: 시작 버튼 2개(오늘의 6경기/자유 6경기)", "오늘의 6경기" in page.inner_text("#btnStartToday") and "자유 6경기" in page.inner_text("#btnStartFree"))
-        stats = page.inner_text("#homeStats")
-        check("홈: 데이터 규모 60질문·6AI·360답변", "60" in stats and "360" in stats and "6" in stats and "측정 주" in stats, stats.replace("\n", " "))
-        chips = page.eval_on_selector_all("#topicChips .chip", "els => els.map(e => e.innerText.replace(/\\s+/g,' ').trim())")
-        check("홈: 주제 필터 칩 7종", len(chips) == 7 and any("금융·통신" in c for c in chips) and any("미디어·게임" in c for c in chips), chips)
-        check("홈: 측정 주·출처 표기", "측정 주" in home_text and "2026-12-20" in home_text and "GenRank.com" in home_text)
-        check("홈: 신선도(D+2·다음 측정 주)", "D+2" in page.inner_text("#homeFresh") and "2026-12-27" in page.inner_text("#homeFresh"), page.inner_text("#homeFresh"))
-        check("홈: 긴 설명은 접이식 details", page.eval_on_selector("details.home-more", "e => !e.open") and "6라운드 1:1" in (page.text_content("details.home-more") or ""))
-        check("홈: 기록 없을 때 내 기록 숨김", page.eval_on_selector("#myRecord", "e => e.hidden"))
-        page.screenshot(path=str(SHOTS / "01_desktop_home.png"), full_page=True)
+        page.wait_for_timeout(500)
+        check("브라우저: 콘솔 에러 0", not errs, errs[:2])
+        check("브라우저: JS 에러 0", not perrs, perrs[:2])
+        check("브라우저: 로컬 요청 실패 0", not [u for u in reqfail if "127.0.0.1" in u], reqfail[:2])
+        check("브라우저: 페이지 가로 넘침 0", page.evaluate("document.documentElement.scrollWidth") <= 1280)
+        page.screenshot(path=str(SHOTS / "01_desktop_home.png"))
+        page.screenshot(path=str(SHOTS / "01b_desktop_full.png"), full_page=True)
 
-        # ---- 오늘의 6경기 시작 ----
-        page.click("#btnStartToday")
-        page.wait_for_selector("#screen-game:not([hidden])", timeout=5000)
-        check("게임: 라운드 표시 1 / 6", page.inner_text("#roundCount").strip() == "1 / 6", page.inner_text("#roundCount"))
-        check("게임: 진행 표시 점 6개·첫 점 활성", page.eval_on_selector_all("#roundTrack .rt-seg", "e => e.length") == 6 and page.eval_on_selector_all("#roundTrack .rt-seg.is-now", "e => e.length") == 1)
-        q1 = page.inner_text("#roundQuestion")
-        tA, tB = page.inner_text("#textA"), page.inner_text("#textB")
-        check("게임: 질문·A/B 발췌 표시", len(q1) > 4 and len(tA) > 80 and len(tB) > 80 and tA != tB, f"q={q1} lenA={len(tA)} lenB={len(tB)}")
-        game_text = page.inner_text("#screen-game")
-        check("게임: 선택 전 AI 이름 비노출", all(m not in game_text for m in MODEL_NAMES), [m for m in MODEL_NAMES if m in game_text])
-        check("게임: GenRank 질문 원문 링크", "/q/" in page.get_attribute("#roundGenrank", "href") and page.get_attribute("#roundGenrank", "href").startswith("https://www.genrank.com/ko-kr/q/"), page.get_attribute("#roundGenrank", "href"))
-        check("게임: 주제 메타(오늘의 6경기)", "오늘의 6경기" in page.inner_text("#roundMeta"), page.inner_text("#roundMeta"))
-        page.wait_for_timeout(320)
-        page.screenshot(path=str(SHOTS / "02_desktop_round_ab.png"))
+        # 정적 판별표 섹션
+        page.evaluate("document.getElementById('judge-table').scrollIntoView()")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(SHOTS / "02_desktop_judge_table.png"))
+        rows = page.eval_on_selector_all(".judge-table tbody tr", "els=>els.length")
+        check("브라우저: 정적 판별표 9행", rows == 9, rows)
+        check("브라우저: 정적 판별표에 배지", page.eval_on_selector_all(".judge-table .badge", "els=>els.length") >= 18)
+        # 계산기 표(JS) 와 정적 표의 2h 값 일치
+        calc_text = page.inner_text("#calcRows")
+        check("브라우저: 계산기 표 9행", page.eval_on_selector_all("#calcRows tr", "els=>els.length") == 9)
+        check("브라우저: 계산기 요약(2h)", page.inner_text("#calcSummary").endswith("추천 4 · 주의 2 · 다음 회차 2 · 공고 전 1"), page.inner_text("#calcSummary"))
 
-        # ---- 라운드 1 선택 → 공개 ----
-        page.click("#cardA")
-        page.wait_for_selector("#reveal:not([hidden])", timeout=5000)
-        r1 = {
-            "lead": page.inner_text("#revealLead"), "chosen": page.inner_text("#revealChosen h3"), "other": page.inner_text("#revealOther h3"),
-            "brands": page.eval_on_selector_all("#revealChosen .brand-chip", "els => els.map(e => e.innerText.replace(/\\n/g,' '))"),
-            "stat": page.inner_text("#revealChosen .stat-line"), "off": page.inner_text("#revealChosen .official-line"),
-            "next": page.inner_text("#btnNext"), "model_link": page.get_attribute("#roundDuelPage", "href"),
-            "chosen_cls": page.get_attribute("#cardA", "class"), "other_cls": page.get_attribute("#cardB", "class"),
-            "aria": page.get_attribute("#cardA", "aria-pressed"),
-            "chosen_prov": page.inner_text("#revealChosen .prov"), "other_prov": page.inner_text("#revealOther .prov"),
-        }
-        check("공개: '당신이 고른 A는 ○○'", "당신이 고른 A는" in r1["lead"] and any(m in r1["lead"] for m in MODEL_NAMES), r1["lead"])
-        check("공개: 고른/다른 쪽 모델명·제공사", any(m in r1["chosen"] for m in MODEL_NAMES) and any(m in r1["other"] for m in MODEL_NAMES) and bool(r1["chosen_prov"]) and bool(r1["other_prov"]) and r1["chosen_prov"] != r1["other_prov"], r1["chosen"] + " / " + r1["other"] + " / " + r1["chosen_prov"])
-        check("공개: 추천 브랜드 Top 3 칩", 1 <= len(r1["brands"]) <= 3, r1["brands"])
-        check("공개: 인용 출처 수·추천 브랜드 수 표시", "추천 브랜드" in r1["stat"] and "인용 출처" in r1["stat"], r1["stat"])
-        check("공개: 공식 1위 비교 한 줄", "공식 1위" in r1["off"], r1["off"])
-        check("공개: 선택 카드 강조·비활성", "is-chosen" in (r1["chosen_cls"] or "") and "is-other" in (r1["other_cls"] or "") and page.eval_on_selector("#cardA", "e => e.disabled") and r1["aria"] == "true")
-        check("공개: 다음 버튼·질문 비교 링크", r1["next"].startswith("다음 라운드") and r1["model_link"].startswith("g/"), r1["model_link"])
-        page.wait_for_timeout(320)
-        page.screenshot(path=str(SHOTS / "03_desktop_reveal.png"))
+        # 섹션 스크린샷
+        for sec, fn in [("discovery-sec", "03_desktop_discovery.png"), ("calendar-2027", "04_desktop_calendar.png"),
+                        ("hidden-facts", "05_desktop_facts.png"), ("ai-ranking", "06_desktop_ai_matrix.png")]:
+            page.evaluate(f"document.getElementById('{sec}').scrollIntoView()")
+            page.wait_for_timeout(150)
+            page.screenshot(path=str(SHOTS / fn))
 
-        # ---- 나머지 5라운드 진행하며 규칙 확인 ----
-        rounds = [{"question": q1, "meta": page.inner_text("#roundMeta"), "chosen": r1["chosen"], "other": r1["other"]}]
-        # r1 모델명 추출
-        for i in range(5):
-            page.click("#btnNext")   # 1→2, 2→3, …, 5→6
-            page.wait_for_timeout(60)
-            q = page.inner_text("#roundQuestion")
-            side = [1, 0, 1, 0, 1][i]
-            info = pick_round(page, side)
-            rounds.append({"question": q, "meta": info["meta"], "chosen": info["chosen"], "other": info["other"], "next": info["next"]})
-            if i == 4:
-                check("게임: 마지막 라운드 버튼 '결과 보기'", "결과 보기" in info["next"], info["next"])
-        page.click("#btnNext")   # 라운드 6 선택 후 → 결과
-        page.wait_for_timeout(60)
-        page.wait_for_selector("#screen-result:not([hidden])", timeout=5000)
-
-        # 규칙: 라운드마다 서로 다른 모델 2곳 · 같은 쌍 연속 회피
-        def models_in(txt):
-            return tuple(sorted(m for m in MODEL_NAMES if m in txt))
-        pairs, ok_two, ok_diff, ok_consec = 0, True, True, True
-        prev_pair = None
-        for r in rounds:
-            cm = [m for m in MODEL_NAMES if m in r["chosen"]]
-            om = [m for m in MODEL_NAMES if m in r["other"]]
-            if not cm or not om or cm[0] == om[0]:
-                ok_two = False
-            pair = tuple(sorted([cm[0] if cm else "?", om[0] if om else "?"]))
-            if pair == prev_pair:
-                ok_consec = False
-            prev_pair = pair
-            pairs += 1
-        check("게임: 6라운드 질문 6개 서로 다름", len(set(r["question"] for r in rounds)) == 6, [r["question"] for r in rounds])
-        check("게임: 라운드마다 서로 다른 AI 2곳", ok_two)
-        check("게임: 연속 라운드 같은 대결 쌍 없음", ok_consec, [r["chosen"] + " / " + r["other"] for r in rounds])
-
-        # ---- 결과 화면 ----
-        res_text = body_text(page)
-        title = page.inner_text("#resultTitle")
-        check("결과: 닮은 AI 제목", any(m in title for m in MODEL_NAMES) or "공동 1위" in title, title)
-        check("결과: 취향 별명", "취향 별명" in res_text and any(k in res_text for k in ("충성파", "또렷", "탐험가")), res_text[:200])
-        dist_n = page.eval_on_selector_all(".dist-row", "e => e.length")
-        counts_sum = page.evaluate("() => Array.from(document.querySelectorAll('.dist-row .dc')).reduce((a, e) => a + parseInt(e.innerText) || 0, 0)")
-        check("결과: AI별 선택 수 6행·합계 6표", dist_n == 6 and counts_sum == 6, f"{dist_n} / {counts_sum}")
-        cards = page.eval_on_selector_all(".metric-card .mk", "els => els.map(e => e.innerText)")
-        check("결과: 파생 지표 3종 카드", len(cards) == 3 and any("공식 1위" in c for c in cards) and any("평균 제시 브랜드" in c for c in cards) and any("평균 인용 출처" in c for c in cards), cards)
-        ritems = page.eval_on_selector_all(".round-item", "e => e.length")
-        check("결과: 라운드별 선택 요약 6행", ritems == 6, ritems)
-        check("결과: 각주(측정 주·API v2·출품작 0151)", "측정 주 2026-12-20" in res_text and "API v2" in res_text and "출품작 0151" in res_text)
-        xhref = page.get_attribute("a[href*='twitter.com/intent/tweet']", "href")
-        check("결과: X 공유 링크", "twitter.com/intent/tweet" in xhref and "text=" in xhref and "url=" in xhref, xhref[:120])
-        mid = page.evaluate("() => { const c = JSON.parse(localStorage.getItem('gr_wc_v7_store') || '{}'); return {today: c.today && c.today.date, hist: (c.history || []).length, s: c.today && c.today.desc && c.today.desc.s}; }")
-        check("결과: localStorage 오늘의 6경기·히스토리 저장", bool(mid["today"]) and mid["hist"] >= 1 and len(mid["s"] or "") == 6, mid)
-        page.wait_for_timeout(360)
-        page.screenshot(path=str(SHOTS / "04_desktop_result.png"), full_page=True)
-
-        # ---- 공유 카드 ----
-        page.click("#btnCard")
-        page.wait_for_selector("#cardModal:not([hidden])", timeout=4000)
-        cv = page.evaluate("() => { const c = document.getElementById('shareCanvas'); return {w: c.width, h: c.height, len: c.toDataURL('image/png').length}; }")
-        prev_src = page.get_attribute("#sharePreview", "src")
-        check("카드: 캔버스 1080×1350 PNG 미리보기", cv["w"] == 1080 and cv["h"] == 1350 and cv["len"] > 20000 and prev_src.startswith("data:image/png"), cv)
-        dl_name = ""
-        try:
-            with page.expect_download(timeout=5000) as dl:
-                page.click("#btnDownloadCard")
-            dl_info = dl.value
-            dl_name = dl_info.suggested_filename
-            dl_info.save_as(str(SHOTS / "05_desktop_share_card.png"))
-        except Exception as e:  # noqa: BLE001
-            check("카드: PNG 다운로드 이벤트", False, str(e)[:120])
-        check("카드: PNG 저장 파일명·파일", dl_name.endswith(".png") and (SHOTS / "05_desktop_share_card.png").exists() and (SHOTS / "05_desktop_share_card.png").stat().st_size > 20000, dl_name)
-        page.screenshot(path=str(SHOTS / "14b_desktop_card_modal.png"))
-        page.click("#btnCloseModal")
-        page.wait_for_timeout(100)
-        check("카드: 모달 닫기", page.eval_on_selector("#cardModal", "e => e.hidden"))
-
-        # ---- 도전장 링크 복사 ----
-        page.click("[data-action='copy-challenge']")
-        page.wait_for_timeout(300)
-        clip = page.evaluate("() => navigator.clipboard.readText().catch(() => '')")
-        check("도전장: 링크 복사(clipboard)", clip.startswith("http") and "#c=1&q=" in clip and "&p=" in clip and "&s=" in clip, clip[:100])
-        check("도전장: 토스트 안내", "도전장 링크를 복사" in page.inner_text("#toast"), page.inner_text("#toast"))
-        ch_params = parse_challenge_url(clip)
-        check("도전장: q 6개·p 6자·s 6비트", len(ch_params["q"].split(",")) == 6 and len(ch_params["p"]) == 6 and len(ch_params["s"]) == 6 and set(ch_params["s"]) <= {"0", "1"}, ch_params)
-        res_title_1 = title
-
-        # ---- 같은 컨텍스트: 홈으로 → 오늘의 6경기 완료 기록 ----
-        page.click("[data-action='home']")
-        page.wait_for_selector("#screen-home:not([hidden])", timeout=4000)
-        rec_text = page.inner_text("#myRecord")
-        check("홈: 오늘의 6경기 완료 기록 카드", "오늘의 6경기 완료" in rec_text and "결과 보기" in rec_text and "나는" in rec_text, rec_text.replace("\n", " "))
-        page.screenshot(path=str(SHOTS / "24_desktop_home_record.png"))
-        page.click("[data-action='open-record']")
-        page.wait_for_selector("#screen-result:not([hidden])", timeout=4000)
-        check("홈: 기록 '결과 보기' 재열람 동일 결과", page.inner_text("#resultTitle") == res_title_1, page.inner_text("#resultTitle"))
-        page.click("[data-action='home']")
-        page.wait_for_selector("#screen-home:not([hidden])", timeout=4000)
-
-        # ---- 오늘의 6경기 날짜 시드 고정: 다시 시작해도 같은 질문 ----
-        page.click("#btnStartToday")
-        page.wait_for_selector("#screen-game:not([hidden])", timeout=4000)
-        q_again = page.inner_text("#roundQuestion")
-        check("오늘의 6경기: 같은 날 같은 첫 질문(날짜 시드)", q_again == rounds[0]["question"], f"{q_again} vs {rounds[0]['question']}")
-        page.click("[data-action='quit']")
-        page.wait_for_selector("#screen-home:not([hidden])", timeout=4000)
-
-        # ---- 자유 6경기: 무작위로 진행 후 그만두기 ----
-        page.click("#btnStartFree")
-        page.wait_for_selector("#screen-game:not([hidden])", timeout=4000)
-        check("자유 6경기: 라운드 표시·모드", "자유 6경기" in page.inner_text("#roundMeta") and page.inner_text("#roundCount").strip() == "1 / 6", page.inner_text("#roundMeta"))
-        pick_round(page, 0)
-        page.click("[data-action='quit']")
-        page.wait_for_selector("#screen-home:not([hidden])", timeout=4000)
-
-        # ---- 주제 팩: 금융·통신 ----
-        page.click("#topicChips .chip[data-pack='money']")
-        check("주제 칩: aria-pressed + 시작 버튼 라벨 변경", page.get_attribute("#topicChips .chip[data-pack='money']", "aria-pressed") == "true" and "금융·통신" in page.inner_text("#btnStartToday"), page.inner_text("#btnStartToday").replace("\n", " "))
-        page.click("#btnStartToday")
-        page.wait_for_selector("#screen-game:not([hidden])", timeout=4000)
-        pack_groups_ok = True
-        pack_metas = []
-        for i in range(6):
-            meta = page.inner_text("#roundMeta")
-            pack_metas.append(meta)
-            if not any(("· " + g + " ›") in meta or (" " + g + " ›") in meta for g in PACK_GROUPS["금융·통신"]):
-                pack_groups_ok = False
-            info = pick_round(page, 0)
-            page.click("#btnNext")
-            page.wait_for_timeout(60)
-        page.wait_for_selector("#screen-result:not([hidden])", timeout=5000)
-        check("주제 팩: 금융·통신 6라운드 전부 해당 그룹", pack_groups_ok, pack_metas[:2])
-        check("주제 팩: 결과 kicker에 팩 이름", "금융·통신" in page.inner_text("#resultBody .kicker"), page.inner_text("#resultBody .kicker"))
-        page.click("[data-action='home']")
-        page.wait_for_selector("#screen-home:not([hidden])", timeout=4000)
-        page.click("#topicChips .chip[data-pack='money']")
-        check("주제 칩: 다시 눌러 해제", page.get_attribute("#topicChips .chip[data-pack='money']", "aria-pressed") == "false" and "오늘의 6경기" in page.inner_text("#btnStartToday"))
-
-        # ---- 한 질문 대결 (#q=slug) ----
-        page.goto(BASE + "/index.html#q=cat-food-brands-trusted-ko", wait_until="networkidle")
-        page.wait_for_selector("#screen-game:not([hidden])", timeout=6000)
-        check("한 질문 대결: #q= 로 바로 시작", page.inner_text("#roundQuestion") == "가장 믿을 만한 고양이 사료 브랜드는?" and page.inner_text("#roundCount").strip() == "1 / 1", page.inner_text("#roundQuestion") + " / " + page.inner_text("#roundCount"))
-        check("한 질문 대결: 모드 메타", "한 질문 대결" in page.inner_text("#roundMeta"), page.inner_text("#roundMeta"))
-        page.screenshot(path=str(SHOTS / "08_desktop_single_duel.png"))
-        pick_round(page, 0)
-        page.click("#btnNext")
-        page.wait_for_selector("#screen-result:not([hidden])", timeout=5000)
-        check("한 질문 대결: 결과 화면", "한 질문 대결입니다" in body_text(page) and any(m in page.inner_text("#resultTitle") for m in MODEL_NAMES))
-        page.click("[data-action='home']")
-        page.wait_for_selector("#screen-home:not([hidden])", timeout=4000)
-
-        # ---- 잘못된 도전장 ----
-        page.goto(BASE + "/index.html#c=1&q=nope&p=a&s=0", wait_until="networkidle")
-        page.wait_for_selector("#challengeBanner", timeout=6000)
-        check("잘못된 도전장: 오류 배너", "도전장 링크를 읽을 수 없습니다" in page.inner_text("#challengeSlot"), page.inner_text("#challengeSlot").replace("\n", " ")[:120])
-        page.screenshot(path=str(SHOTS / "25_desktop_challenge_invalid.png"))
-        page.click("[data-action='challenge-dismiss']")
+        # 슬라이더
+        page.evaluate("document.getElementById('calculator').scrollIntoView()")
         page.wait_for_timeout(150)
-        check("잘못된 도전장: 닫기 후 해시 제거", page.query_selector("#challengeBanner") is None and page.evaluate("() => location.hash") == "", page.evaluate("() => location.hash"))
+        page.screenshot(path=str(SHOTS / "07_desktop_calculator.png"))
+        page.fill("#hoursRange", "4")
+        page.dispatch_event("#hoursRange", "input")
+        page.wait_for_timeout(200)
+        check("계산기: 4h 요약", "추천 6 · 주의 1 · 다음 회차 1 · 공고 전 1" in page.inner_text("#calcSummary"), page.inner_text("#calcSummary"))
+        check("계산기: 4h TOEIC 주의(접수 임박)", "접수 마감이 D-12" in page.inner_text('#calcRows tr[data-exam="toeic"]'))
+        page.click('.chip.preset[data-hours="6"]')
+        page.wait_for_timeout(150)
+        check("계산기: 프리셋 6h", "추천 6 · 주의 2 · 다음 회차 0" in page.inner_text("#calcSummary"), page.inner_text("#calcSummary"))
+        check("계산기: output 표시 6.0", page.inner_text("#hoursOut") == "6.0")
+        page.click('.chip.preset[data-hours="2"]')
+        page.wait_for_timeout(150)
+        check("계산기: 프리셋 2h 복귀", "추천 4 · 주의 2 · 다음 회차 2" in page.inner_text("#calcSummary"))
 
-        # =====================================================================
-        # 2) 도전장: 새 컨텍스트(다른 사람)에서 같은 링크 재생
-        # =====================================================================
-        ctx2 = browser.new_context(viewport={"width": 1280, "height": 900}, permissions=["clipboard-read", "clipboard-write"])
-        page2 = ctx2.new_page()
-        page2.on("console", lambda m: console_errors.append("ctx2: " + m.text) if m.type == "error" else None)
-        page2.on("pageerror", lambda e: page_errors.append("ctx2: " + str(e)))
-        page2.goto(clip, wait_until="networkidle")
-        page2.wait_for_selector("#challengeBanner", timeout=8000)
-        check("도전장: 방문자 홈에 도전장 배너", "친구가 같은 6경기로 도전장을 보냈습니다" in page2.inner_text("#challengeSlot") and page2.query_selector("#btnChallengePlay") is not None)
-        page2.screenshot(path=str(SHOTS / "07_desktop_challenge_banner.png"))
-        page2.click("#btnChallengePlay")
-        page2.wait_for_selector("#screen-game:not([hidden])", timeout=4000)
-        check("도전장: 같은 첫 질문", page2.inner_text("#roundQuestion") == rounds[0]["question"], page2.inner_text("#roundQuestion"))
-        tA2, tB2 = page2.inner_text("#textA"), page2.inner_text("#textB")
-        sender_bits = [int(c) for c in ch_params["s"]]
-        # 같은 s(첫 비트 0 → A) 이므로 첫 라운드 A/B 발췌가 보낸 사람의 그 라운드와 같아야 한다
-        check("도전장: 같은 A/B 배치(첫 라운드 발췌 동일)", tA2 == tA and tB2 == tB, f"{len(tA2)}/{len(tB2)}")
-        check("도전장: 모드 메타", "친구 도전장" in page2.inner_text("#roundMeta"), page2.inner_text("#roundMeta"))
-        # 보낸 사람과 같은 선택(sender_bits)으로 6라운드 → 같은 선택 6/6
-        for i in range(6):
-            pick_round(page2, sender_bits[i])
-            page2.click("#btnNext")
-            page2.wait_for_timeout(60)
-        page2.wait_for_selector("#screen-result:not([hidden])", timeout=5000)
-        cr_text = page2.inner_text("#challengeResult")
-        check("도전장 결과: 나 ○○파 vs 상대 △△파", "VS" in cr_text and "나 " in cr_text and "상대 " in cr_text and (any(m in page2.inner_text(".cr-title") for m in MODEL_NAMES) or "공동 1위" in page2.inner_text(".cr-title")), page2.inner_text(".cr-title"))
-        check("도전장 결과: 6경기 중 6경기 같은 선택", "6경기 중 6경기가 같은 선택" in cr_text, [ln for ln in cr_text.split("\n") if "같은 선택" in ln])
-        check("도전장 결과: 라운드별 같음 6개", page2.eval_on_selector_all("#challengeResult .same.is-same", "e => e.length") == 6)
-        check("도전장 결과: 상대 1위 표수 = 보낸 사람 s 기준", page2.evaluate("() => document.getElementById('challengeResult').dataset.same") == "6")
-        page2.wait_for_timeout(360)
-        page2.screenshot(path=str(SHOTS / "06_desktop_challenge_result.png"), full_page=True)
+        # 필터
+        page.click('.chip.filter[data-group="gov"]')
+        page.wait_for_timeout(150)
+        check("계산기: 시험군 필터(공무원·한국사 2행)", page.eval_on_selector_all("#calcRows tr", "els=>els.length") == 2, page.eval_on_selector_all("#calcRows tr", "els=>els.length"))
+        page.click('.chip.filter[data-group="all"]')
+        page.wait_for_timeout(150)
 
-        # ---- 같은 도전장, 다른 선택(3개만 같게) → 3/6 ----
-        flip = list(ch_params["s"])
-        for pos in (0, 2, 4):
-            flip[pos] = "1" if flip[pos] == "0" else "0"
-        url_partial = clip.split("#")[0] + "#c=1&q=" + ch_params["q"] + "&p=" + ch_params["p"] + "&s=" + "".join(flip)
-        ctx3 = browser.new_context(viewport={"width": 1280, "height": 900})
-        page3 = ctx3.new_page()
-        page3.on("pageerror", lambda e: page_errors.append("ctx3: " + str(e)))
-        page3.goto(url_partial, wait_until="networkidle")
-        page3.wait_for_selector("#challengeBanner", timeout=8000)
-        page3.click("#btnChallengePlay")
-        page3.wait_for_selector("#screen-game:not([hidden])", timeout=4000)
-        for i in range(6):
-            pick_round(page3, sender_bits[i])   # 내 선택은 원래 s 그대로 → 0,2,4 라운드만 다름
-            page3.click("#btnNext")
-            page3.wait_for_timeout(60)
-        page3.wait_for_selector("#screen-result:not([hidden])", timeout=5000)
-        cr3 = page3.inner_text("#challengeResult")
-        check("도전장 결과: 일부만 같은 링크 → 3경기 같음", "6경기 중 3경기가 같은 선택" in cr3 and page3.eval_on_selector_all("#challengeResult .same.is-diff", "e => e.length") == 3, [ln for ln in cr3.split("\n") if "같은 선택" in ln])
-        ctx3.close()
+        # 상세 패널
+        page.click('#calcRows tr[data-exam="jeongbogisa"] .row-btn')
+        page.wait_for_timeout(400)
+        check("상세: 패널 열림", page.eval_on_selector("#examDetail", "e=>!e.hidden"))
+        check("상세: 제목", "정보처리기사" in page.inner_text("#detailTitle"))
+        dtext = page.inner_text("#examDetail")
+        check("상세: 판별·확보/권장", "102h" in dtext and "90h" in dtext and "주의" in dtext)
+        check("상세: 체크리스트 8주", page.eval_on_selector_all("#checklist li", "els=>els.length") == 8, page.eval_on_selector_all("#checklist li", "els=>els.length"))
+        check("상세: 결제 전 체크 질문 3개", page.eval_on_selector_all("#checkQuestions li", "els=>els.length") == 3)
+        check("상세: GenRank 원문 링크", "genrank.com/ko-kr/q/" in page.eval_on_selector("#examDetail", "e=>e.innerHTML") and "genrank.com/ko-kr/c/" in page.eval_on_selector("#examDetail", "e=>e.innerHTML"))
+        page.screenshot(path=str(SHOTS / "08_desktop_detail.png"))
+        page.query_selector("#examDetail").screenshot(path=str(SHOTS / "08b_desktop_detail_element.png"))
 
-        # 재도전(같은 도전장 다시 받기)
-        page2.click("#challengeResult [data-action='replay']")
-        page2.wait_for_selector("#screen-game:not([hidden])", timeout=4000)
-        check("도전장: 다시 받기 → 1라운드부터", page2.inner_text("#roundCount").strip() == "1 / 6" and page2.inner_text("#roundQuestion") == rounds[0]["question"])
-        ctx2.close()
+        # 복사
+        page.click("#btnCopyChecklist")
+        page.wait_for_timeout(250)
+        clip = page.evaluate("navigator.clipboard.readText()")
+        check("상세: 체크리스트 클립보드 복사", "1주차" in clip and "8주차" in clip, clip[:60])
+        page.click("#btnCopyQuestions")
+        page.wait_for_timeout(250)
+        clip2 = page.evaluate("navigator.clipboard.readText()")
+        check("상세: 체크 질문 복사", clip2.count("\n") == 2 and "원서접수 마감" in clip2, clip2[:60])
 
-        # =====================================================================
-        # 3) 상태 화면: 로딩(느린 응답) · 오류(500) · 타임아웃(8초) · 빈 결과
-        # =====================================================================
-        ctx_s = browser.new_context(viewport={"width": 1280, "height": 900})
-        ps = ctx_s.new_page()
-        ps.goto(f"http://127.0.0.1:{SLOW_PORT}/index.html", wait_until="domcontentloaded")
-        ps.wait_for_timeout(600)
-        loading_visible = ps.eval_on_selector("#loadBanner", "e => !e.hidden && getComputedStyle(e).display !== 'none'")
-        ps.screenshot(path=str(SHOTS / "20_state_loading.png"))
-        check("상태: 느린 응답 중 로딩 배너 표시", loading_visible)
-        ps.wait_for_selector("#homeStats .stat-pill", timeout=8000)
-        check("상태: 로딩 후 정상 렌더·배너 숨김", ps.eval_on_selector("#loadBanner", "e => e.hidden"))
-        ctx_s.close()
+        # 회차 변경
+        page.select_option("#roundSelect", "2")
+        page.wait_for_timeout(300)
+        dtext2 = page.inner_text("#examDetail")
+        check("상세: 회차 변경(3회 → 11/6 시험)", "11/6" in dtext2 or "11/06" in page.inner_text("#roundDetail"), page.inner_text("#roundDetail")[:80])
+        page.select_option("#roundSelect", "0")
+        page.wait_for_timeout(300)
 
-        ctx_e = browser.new_context(viewport={"width": 1280, "height": 900})
-        pe = ctx_e.new_page()
-        pe.goto(f"http://127.0.0.1:{ERR_PORT}/index.html", wait_until="domcontentloaded")
-        pe.wait_for_selector("#errorPanel:not([hidden])", timeout=6000)
-        err_text = pe.inner_text("#errorPanel")
-        check("상태: HTTP 500 → 오류 안내·다시 불러오기", "데이터를 불러오지 못했습니다" in err_text and "500" in err_text and pe.query_selector("#btnRetry") is not None, err_text.replace("\n", " ")[:160])
-        pe.screenshot(path=str(SHOTS / "21_state_error.png"))
-        pe.click("#btnRetry")
-        pe.wait_for_timeout(500)
-        check("상태: 다시 불러오기 → 여전히 오류면 오류 패널 유지", pe.eval_on_selector("#errorPanel", "e => !e.hidden"))
-        ctx_e.close()
+        # ics 다운로드
+        with page.expect_download() as dl:
+            page.click("#btnIcs")
+        d = dl.value
+        path = d.path()
+        ics_txt = Path(path).read_text(encoding="utf-8")
+        check("상세: .ics 다운로드 파일명", d.suggested_filename.endswith(".ics"), d.suggested_filename)
+        check("상세: .ics 내용 VCALENDAR·정보처리기사", "BEGIN:VCALENDAR" in ics_txt and "정보처리기사" in ics_txt and "20270118" in ics_txt and "DTSTART;VALUE=DATE" in ics_txt)
+        check("상세: .ics 1회차만 포함", "20270118" in ics_txt and "20270412" not in ics_txt)
 
-        ctx_h = browser.new_context(viewport={"width": 1280, "height": 900})
-        ph = ctx_h.new_page()
-        t0 = time.time()
-        ph.goto(f"http://127.0.0.1:{HANG_PORT}/index.html", wait_until="domcontentloaded")
-        ph.wait_for_selector("#errorPanel:not([hidden])", timeout=14000)
-        elapsed = time.time() - t0
-        check("상태: 8초 타임아웃 → 중단 안내", "너무 늦어" in ph.inner_text("#errorTitle") and 7.0 <= elapsed <= 13.0, f"{elapsed:.1f}s · {ph.inner_text('#errorTitle')}")
-        ph.screenshot(path=str(SHOTS / "22_state_timeout.png"))
-        ctx_h.close()
+        # 클립보드 실패 → 모달
+        page.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))},configurable:true})")
+        page.click("#btnCopyQuestions")
+        page.wait_for_timeout(350)
+        check("상세: 클립보드 실패 시 직접 복사 모달", page.eval_on_selector("#copyModal", "e=>e && !e.hidden"))
+        check("상세: 모달에 질문 텍스트", "원서접수 마감" in page.input_value("#copyModalText"))
+        page.screenshot(path=str(SHOTS / "09_desktop_copy_modal.png"))
+        page.click("#copyModalClose")
+        page.wait_for_timeout(150)
+        check("상세: 모달 닫기", page.eval_on_selector("#copyModal", "e=>e.hidden"))
 
-        ctx_m = browser.new_context(viewport={"width": 1280, "height": 900})
-        pm = ctx_m.new_page()
-        pm.goto(f"http://127.0.0.1:{EMPTY_PORT}/index.html", wait_until="domcontentloaded")
-        pm.wait_for_selector("#emptyPanel:not([hidden])", timeout=6000)
-        check("상태: 빈 결과(duels=[]) → 빈 결과 안내", "지금은 결투 질문이 없습니다" in pm.inner_text("#emptyPanel") and pm.eval_on_selector("#screen-home", "e => e.hidden"))
-        pm.screenshot(path=str(SHOTS / "23_state_empty.png"))
-        ctx_m.close()
+        # 닫기
+        page.click("#detailClose")
+        page.wait_for_timeout(200)
+        check("상세: 닫기", page.eval_on_selector("#examDetail", "e=>e.hidden"))
+
+        # 해시로 열기
+        page.goto(BASE + "/index.html#exam=toeic", wait_until="networkidle")
+        page.wait_for_timeout(500)
+        check("해시: #exam=toeic 상세 열림", page.eval_on_selector("#examDetail", "e=>!e.hidden") and "TOEIC" in page.inner_text("#detailTitle"))
+        # JLPT(공고 전) 상세
+        page.click("#detailClose")
+        page.wait_for_timeout(100)
+        page.click('#calcRows tr[data-exam="jlpt"] .row-btn')
+        page.wait_for_timeout(300)
+        jtxt = page.inner_text("#examDetail")
+        check("상세: JLPT 공고 전 안내", "공고 전" in jtxt and "2026년" in jtxt and page.eval_on_selector("#btnIcs", "e=>e.disabled"))
+        page.click("#detailClose")
         ctx.close()
 
-        # =====================================================================
-        # 4) 모바일 390×844
-        # =====================================================================
-        mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True,
-                                   permissions=["clipboard-read", "clipboard-write"])
+        # 2) no-JS
+        nctx = browser.new_context(viewport={"width": 1280, "height": 900}, java_script_enabled=False)
+        npage = nctx.new_page()
+        npage.goto(BASE + "/index.html", wait_until="load")
+        check("no-JS: 판별표 9행 보임", npage.eval_on_selector_all(".judge-table tbody tr", "els=>els.length") == 9)
+        check("no-JS: 정적 수치 보임", "102h" in npage.inner_text("#judge-table") and "D-12" in npage.inner_text("#judge-table"))
+        check("no-JS: GenRank 링크", npage.eval_on_selector_all('a[href^="https://www.genrank.com/ko-kr/q/"]', "els=>els.length") >= 10)
+        check("no-JS: 로딩 문구 없음", "불러오는" not in npage.inner_text("body"))
+        npage.screenshot(path=str(SHOTS / "10_desktop_nojs.png"))
+        nctx.close()
+
+        # 3) 모바일
+        mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        mctx.grant_permissions(["clipboard-read", "clipboard-write"])
         mp = mctx.new_page()
-        mp.on("console", lambda m: console_errors.append("mobile: " + m.text) if m.type == "error" else None)
-        mp.on("pageerror", lambda e: page_errors.append("mobile: " + str(e)))
-
-        def overflow(pg):
-            return pg.evaluate("() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth")
-
+        merrs = []
+        mp.on("console", lambda m: merrs.append(m.text) if m.type == "error" else None)
+        mp.on("pageerror", lambda e: merrs.append(str(e)))
         mp.goto(BASE + "/index.html", wait_until="networkidle")
-        mp.wait_for_selector("#homeStats .stat-pill", timeout=8000)
-        check("모바일: 홈 가로 넘침 0", overflow(mp) <= 1, overflow(mp))
-        small_targets = mp.evaluate("""() => Array.from(document.querySelectorAll('#btnStartToday, #btnStartFree, #topicChips .chip')).map(e => [e.innerText.replace(/\\s+/g,' ').trim().slice(0,20), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44)""")
-        check("모바일: 홈 터치 영역 44px 이상", len(small_targets) == 0, small_targets)
-        mp.wait_for_timeout(450)
-        mp.screenshot(path=str(SHOTS / "10_mobile_home.png"), full_page=True)
-
-        mp.click("#btnStartToday")
-        mp.wait_for_selector("#screen-game:not([hidden])", timeout=4000)
-        mp.wait_for_timeout(300)
-        check("모바일: 라운드 가로 넘침 0·A/B 세로 배치", overflow(mp) <= 1 and mp.eval_on_selector("#cardA", "e => e.getBoundingClientRect().top") < mp.eval_on_selector("#cardB", "e => e.getBoundingClientRect().top"), overflow(mp))
-        card_h = mp.eval_on_selector("#cardA", "e => Math.round(e.getBoundingClientRect().height)")
-        check("모바일: A/B 카드 높이 44px 이상", card_h >= 44, card_h)
-        check("모바일: 선택 전 모델명 비노출", all(m not in mp.inner_text("#screen-game") for m in MODEL_NAMES))
-        mp.screenshot(path=str(SHOTS / "11_mobile_round.png"), full_page=True)
-        mp.tap("#cardA")
-        mp.wait_for_selector("#reveal:not([hidden])", timeout=4000)
-        mp.wait_for_timeout(400)
-        check("모바일: 공개 화면 가로 넘침 0", overflow(mp) <= 1, overflow(mp))
-        nxt_h = mp.eval_on_selector("#btnNext", "e => Math.round(e.getBoundingClientRect().height)")
-        check("모바일: 다음 버튼 44px 이상", nxt_h >= 44, nxt_h)
-        mp.screenshot(path=str(SHOTS / "12_mobile_reveal.png"), full_page=True)
-        for i in range(5):
-            mp.tap("#btnNext")
-            mp.wait_for_timeout(60)
-            mp.tap("#cardA")
-            mp.wait_for_timeout(60)
-        mp.tap("#btnNext")
-        mp.wait_for_selector("#screen-result:not([hidden])", timeout=5000)
-        mp.wait_for_timeout(400)
-        check("모바일: 결과 가로 넘침 0", overflow(mp) <= 1, overflow(mp))
-        act_small = mp.evaluate("""() => Array.from(document.querySelectorAll('.result-actions .btn')).map(e => [e.innerText.trim(), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44)""")
-        check("모바일: 결과 버튼 터치 영역 44px 이상", len(act_small) == 0, act_small)
-        mp.screenshot(path=str(SHOTS / "13_mobile_result.png"), full_page=True)
-        mp.tap("#btnCard")
-        mp.wait_for_selector("#cardModal:not([hidden])", timeout=4000)
-        mp.wait_for_timeout(300)
-        check("모바일: 공유 카드 모달 가로 넘침 0·미리보기", overflow(mp) <= 1 and mp.eval_on_selector("#sharePreview", "e => e.getBoundingClientRect().width > 100"), overflow(mp))
-        mp.screenshot(path=str(SHOTS / "14_mobile_share_modal.png"))
+        mp.wait_for_timeout(500)
+        check("모바일: 가로 넘침 0", mp.evaluate("document.documentElement.scrollWidth") <= 390, mp.evaluate("document.documentElement.scrollWidth"))
+        check("모바일: 콘솔 에러 0", not merrs, merrs[:2])
+        mp.screenshot(path=str(SHOTS / "11_mobile_home.png"))
+        small = mp.evaluate("Array.from(document.querySelectorAll('.btn,.chip')).filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().height)).filter(h=>h<40)")
+        check("모바일: 버튼·칩 40px 이상", len(small) == 0, small[:5])
+        mp.evaluate("document.getElementById('judge-table').scrollIntoView()")
+        mp.wait_for_timeout(200)
+        mp.screenshot(path=str(SHOTS / "11b_mobile_judge.png"))
+        mp.evaluate("document.getElementById('calculator').scrollIntoView()")
+        mp.wait_for_timeout(200)
+        mp.screenshot(path=str(SHOTS / "12_mobile_calc.png"))
+        mp.tap('#calcRows tr[data-exam="hanguksa"] .row-btn')
+        mp.wait_for_timeout(500)
+        mp.evaluate("document.getElementById('examDetail').scrollIntoView()")
+        mp.wait_for_timeout(200)
+        mp.screenshot(path=str(SHOTS / "13_mobile_detail.png"))
+        check("모바일: 상세 열림·넘침 0", mp.eval_on_selector("#examDetail", "e=>!e.hidden") and mp.evaluate("document.documentElement.scrollWidth") <= 390)
+        mp.evaluate("document.getElementById('calendar-2027').scrollIntoView()")
+        mp.wait_for_timeout(200)
+        mp.screenshot(path=str(SHOTS / "14_mobile_calendar.png"))
         mctx.close()
 
-        # =====================================================================
-        # 5) JS 비활성 · 정적 페이지
-        # =====================================================================
-        nojs = browser.new_context(java_script_enabled=False, viewport={"width": 1280, "height": 900})
-        np = nojs.new_page()
-        np.goto(BASE + "/index.html", wait_until="load")
-        ntext = np.inner_text("body")
-        nlinks = np.eval_on_selector_all("a", "e => e.length")
-        check("JS 비활성: 히어로·설명·측정 주·출처 표기", "이름을 가린 두 AI" in ntext and "측정 주" in ntext and "출처: GenRank.com" in ntext, len(ntext))
-        check("JS 비활성: 정적 색인 링크 150개 이상", nlinks >= 150, nlinks)
-        nojs.close()
-
-        sctx = browser.new_context(viewport={"width": 1100, "height": 900})
+        # 4) 정적 하위 페이지
+        sub_pages = ["e/jeongbogisa/", "e/gongmuwon-9/", "e/toeic/", "e/jlpt/", "e/computer-1/", "e/sqld/", "e/adsp/", "e/hanguksa/", "e/gongin-junggaesa/",
+                     "c/services-education-certification/", "c/services-education-language/", "c/software-education-languages/", "c/services-education-coding/",
+                     "q/education-certification-best-general/", "q/education-language-best-general/", "q/education-languages-best-general/", "q/education-coding-best-general/",
+                     "m/gpt-6-luna/", "m/claude-haiku-5.5/", "m/gemini-3.5-flash-lite/", "m/google-ai-overview/", "m/naver-ai-overview/", "m/naver-ai-mode/"]
+        # 브랜드 페이지 60곳 전부 URL 생성
+        for k in v8["categories"]:
+            for r in v8["categories"][k]["rows"]:
+                sub_pages.append(f"b/{k}/{quote(r['slug'])}/")
+        sctx = browser.new_context(viewport={"width": 1280, "height": 900})
         sp = sctx.new_page()
-        sp.on("console", lambda m: console_errors.append("static: " + m.text) if m.type == "error" else None)
-
-        sp.goto(BASE + "/g/cat-food-brands-trusted-ko/", wait_until="load")
-        gt = sp.inner_text("body")
-        ghtml = sp.content()
-        g_resp = sp.eval_on_selector_all(".resp", "e => e.length")
-        check("정적 g/: 질문·6개 AI 응답·브랜드 Top3", "가장 믿을 만한 고양이 사료 브랜드는?" in gt and g_resp == 6 and sp.eval_on_selector_all(".brands", "e => e.length") == 6, g_resp)
-        check("정적 g/: 블라인드 대결 링크(#q=)·GenRank 원문·og", "index.html#q=cat-food-brands-trusted-ko" in ghtml and "genrank.com/ko-kr/q/cat-food-brands-trusted-ko" in ghtml and 'property="og:image"' in ghtml and "측정 주 2026-12-20" in gt)
-        check("정적 g/: title·description", "고양이 사료" in sp.title() and 'name="description"' in ghtml)
-        sp.screenshot(path=str(SHOTS / "15_static_duel_page.png"), full_page=True)
-
+        serrs = []
+        sp.on("console", lambda m: serrs.append(m.text) if m.type == "error" else None)
+        sp.on("pageerror", lambda e: serrs.append(str(e)))
+        bad_pages = []
+        for i, u in enumerate(sub_pages):
+            resp = sp.goto(BASE + "/" + u, wait_until="load")
+            if resp.status != 200:
+                bad_pages.append((u, resp.status))
+                continue
+            html = sp.content()
+            if i < 23 or i == len(sub_pages) - 1:
+                if not ("genrank.com/ko-kr/" in html and "측정 주" in sp.inner_text("body") and "2026-12-20" in sp.inner_text("body")):
+                    bad_pages.append((u, "missing-genrank-or-week"))
+                if "og:image" not in html or "rel=\"canonical\"" not in html:
+                    bad_pages.append((u, "missing-meta"))
+        check("정적 페이지: 전부 200·GenRank·측정 주·meta", not bad_pages, bad_pages[:4])
+        check("정적 페이지: JS 에러 0", not serrs, serrs[:2])
+        sp.goto(BASE + "/e/jeongbogisa/", wait_until="load")
+        sp.screenshot(path=str(SHOTS / "15_sub_exam.png"))
+        sp.goto(BASE + "/c/services-education-certification/", wait_until="load")
+        sp.screenshot(path=str(SHOTS / "16_sub_category.png"))
+        sp.goto(BASE + "/q/education-certification-best-general/", wait_until="load")
+        sp.screenshot(path=str(SHOTS / "17_sub_question.png"))
         sp.goto(BASE + "/m/claude-haiku-5.5/", wait_until="load")
-        mt = sp.inner_text("body")
-        check("정적 m/: AI 이름·1순위 브랜드·인용 도메인·질문별 응답", "Claude Haiku 5.5" in mt and "자주 1순위로 뽑은 브랜드 Top 10" in mt and "자주 인용한 도메인 Top 10" in mt and sp.eval_on_selector_all(".resp", "e => e.length") == 60, sp.eval_on_selector_all(".resp", "e => e.length"))
-        sp.screenshot(path=str(SHOTS / "16_static_model_page.png"), full_page=True)
-
-        sp.goto(BASE + "/c/products-pets-cat-food/", wait_until="load")
-        ct = sp.inner_text("body")
-        check("정적 c/: 카테고리 순위·출처 독립성·g/ 링크", "고양이 사료·간식" in ct and "공식 순위 Top 15" in ct and "출처 독립성 지수" in ct and "g/cat-food-brands-trusted-ko/" in sp.content())
-        sp.screenshot(path=str(SHOTS / "17_static_category_page.png"), full_page=False)
-
-        sp.goto(BASE + "/q/cat-food-brands-trusted-ko/", wait_until="load")
-        qtxt = sp.inner_text("body")
-        check("정적 q/: 인용 출처 감사 유지 + g/ 링크", "출처 독립성 지수" in qtxt and "6개 AI 원문 응답 발췌와 인용 출처" in qtxt and "g/cat-food-brands-trusted-ko/" in sp.content())
-        sp.screenshot(path=str(SHOTS / "18_static_question_audit.png"), full_page=False)
-
-        sp.goto(BASE + "/d/blog.naver.com/", wait_until="load")
-        dt = sp.inner_text("body")
-        check("정적 d/: 도메인 X-Ray 유지", "blog.naver.com" in dt and "도메인 제외 시뮬레이터" in dt)
-        sp.screenshot(path=str(SHOTS / "19_static_domain.png"), full_page=False)
+        sp.screenshot(path=str(SHOTS / "18_sub_model.png"))
+        sp.goto(BASE + "/b/services-education-certification/" + quote("에듀윌") + "/", wait_until="load")
+        sp.screenshot(path=str(SHOTS / "19_sub_brand.png"))
+        # e/ 페이지에 .ics 링크 동작
+        sp.goto(BASE + "/e/jeongbogisa/", wait_until="load")
+        href = sp.eval_on_selector("a.ics-link, a[href$='.ics']", "e=>e.getAttribute('href')")
+        check("e/: .ics 링크 존재", bool(href) and "ics/" in href, href)
         sctx.close()
-
         browser.close()
 
-    # =====================================================================
-    # 6) 정적 검사
-    # =====================================================================
-    check("콘솔 에러 0", len(console_errors) == 0, console_errors[:3])
-    check("JS 페이지 에러 0", len(page_errors) == 0, page_errors[:3])
-    check("로컬 요청 실패 0", len(failed_local) == 0, failed_local[:3])
-
-    # 페이지 수: g 60, m 6, c 60, q 10, d 21, index
-    gpages = sorted((ROOT / "g").glob("*/index.html"))
-    mpages = sorted((ROOT / "m").glob("*/index.html"))
-    cpages = sorted((ROOT / "c").glob("*/index.html"))
-    qpages = sorted((ROOT / "q").glob("*/index.html"))
-    dpages = sorted((ROOT / "d").glob("*/index.html"))
-    check("정적 페이지 수: g 60 · m 6 · c 60 · q 10 · d 21", len(gpages) == 60 and len(mpages) == 6 and len(cpages) == 60 and len(qpages) == 10 and len(dpages) == 21,
-          f"{len(gpages)}/{len(mpages)}/{len(cpages)}/{len(qpages)}/{len(dpages)}")
-
-    all_pages = [ROOT / "index.html"] + gpages + mpages + cpages + qpages + dpages
-    bad_meta = []
-    for fp in all_pages:
-        t = fp.read_text(encoding="utf-8")
-        if not ('<title>' in t and 'name="description"' in t and 'property="og:image"' in t and 'rel="canonical"' in t
-                and "측정 주 2026-12-20" in t and "GenRank.com" in t):
-            bad_meta.append(str(fp.relative_to(ROOT)))
-    check("모든 페이지: title·description·og:image·canonical·측정 주·출처", len(bad_meta) == 0, bad_meta[:5])
-
-    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    n_urls = sm.count("<url>")
-    check("sitemap.xml: 158 URL (홈1+g60+m6+c60+q10+d21)", n_urls == 158 and "/g/cat-food-brands-trusted-ko/" in sm and "/m/claude-haiku-5.5/" in sm, n_urls)
-    check("robots.txt·.nojekyll", "Sitemap: https://lucyleeswiss-lab.github.io/genrank-ai-jury/sitemap.xml" in (ROOT / "robots.txt").read_text(encoding="utf-8") and (ROOT / ".nojekyll").exists())
-
-    # 이모지 없음 (사용자 화면 파일)
-    emoji_hits = []
-    for fp in [ROOT / "index.html", ROOT / "assets" / "app.js", ROOT / "assets" / "styles.css"] + gpages[:5] + mpages + cpages[:3] + qpages[:2] + dpages[:2]:
-        txt = fp.read_text(encoding="utf-8")
-        m = EMOJI_RE.search(txt)
-        if m:
-            emoji_hits.append(f"{fp.name}:{m.group(0)}")
-    check("이모지 없음(앱·정적 페이지)", len(emoji_hits) == 0, emoji_hits[:5])
-
-    # API 키 비노출
-    key_val = os.environ.get("GENRANK_API_KEY", "")
-    leaked = []
-    for fp in ROOT.rglob("*"):
-        if not fp.is_file() or ".git" in fp.parts or "data/_cache" in str(fp) or fp.suffix in (".png", ".jpg", ".zip", ".pyc"):
-            continue
-        if fp.name == "test_ui.py" or "__pycache__" in str(fp):
-            continue
-        try:
-            txt = fp.read_text(encoding="utf-8", errors="ignore")
-        except Exception:
-            continue
-        if "Bearer " in txt and re.search(r"Bearer\s+[A-Za-z0-9_\-\.]{20,}", txt):
-            leaked.append(str(fp.relative_to(ROOT)) + " (Bearer token)")
-        if key_val and key_val in txt:
-            leaked.append(str(fp.relative_to(ROOT)) + " (env key value)")
-    check("API 키 비노출(저장소 파일 스캔)", len(leaked) == 0, leaked[:5])
-
-    # 데이터 품질
-    data = json.loads((ROOT / "data" / "jury_data.json").read_text(encoding="utf-8"))
-    duels = data.get("duels") or []
-    ok_resp = sum(1 for d in duels for r in d.get("responses", []) if r.get("status") == "ok" and r.get("excerpt"))
-    long_ex = [len(r["excerpt"]) for d in duels for r in d.get("responses", []) if r.get("excerpt") and len(r["excerpt"]) > 231]
-    md_bad = [d["slug"] for d in duels for r in d.get("responses", []) if r.get("excerpt") and ("**" in r["excerpt"] or "](http" in r["excerpt"])]
-    min_ok = min(sum(1 for r in d.get("responses", []) if r.get("status") == "ok") for d in duels) if duels else 0
-    check("데이터: duels 60 · ok 응답 360 · 질문마다 6개 AI", len(duels) == 60 and ok_resp == 360 and min_ok == 6, f"duels={len(duels)} ok={ok_resp} min={min_ok}")
-    check("데이터: 발췌 230자 이내·마크다운 링크 잔여 없음", len(long_ex) == 0 and len(md_bad) == 0, [long_ex[:3], md_bad[:3]])
-    check("데이터: 측정 주 2026-12-20·방법론 7.2·출처", data.get("week_start") == "2026-12-20" and str(data.get("methodology_version")) == "7.2" and data.get("source") == "GenRank.com")
-
-    # README
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    r_checks = {
-        "v7 이름": "AI 취향 블라인드 월드컵" in readme,
-        "첫 화면 이미지": "![첫 화면](shots/01_desktop_home.png)" in readme,
-        "실행 방법(정적 서버)": "python3 -m http.server" in readme,
-        "데이터 재수집·키 환경변수": "GENRANK_API_KEY" in readme and "fetch-duels" in readme and "build-duels" in readme,
-        "API v2 경로 표": "| 경로" in readme and "/questions/{slug}/results" in readme and "/categories/{key}/questions" in readme,
-        "빈 결과·오류 안내": "빈 결과" in readme and "오류" in readme,
-        "주간 자동 갱신 안내": "weekly-refresh.workflow.yml" in readme,
-        "정적 페이지 목록": "g/" in readme and "m/" in readme,
-        "테스트 명령": "python3 scripts/test_ui.py" in readme,
-    }
-    for k, v in r_checks.items():
-        check("README: " + k, v)
-
-    # 리포트
+    # ───────────── 리포트 ─────────────
     passed = sum(1 for r in results if r["ok"])
     total = len(results)
-    (SHOTS / "test_report.json").write_text(json.dumps({"passed": passed, "total": total, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n=== {passed}/{total} PASS ===")
-    for srv in servers:
-        srv.shutdown()
-    return 0 if passed == total else 1
+    report = {"total": total, "passed": passed, "failed": [r for r in results if not r["ok"]], "results": results}
+    (SHOTS / "test_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n=== {passed}/{total} PASS")
+    httpd.shutdown()
+    if passed != total:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

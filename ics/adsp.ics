@@ -1,0 +1,232 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//genrank-ai-jury//v8//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:접수 마감 전에 · ADsP (데이터분석 준전문가)
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:adsp-0-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 원서접수 시작
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-01-25 ~ 2027-01-29 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-0-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 원서접수 마감
+DESCRIPTION:마감 2027-01-29 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-0-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 시험일 (시험)
+DESCRIPTION:ADsP (데이터분석 준전문가) 제52회 · 2027-02-27\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-0-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 합격 발표
+DESCRIPTION:ADsP (데이터분석 준전문가) 제52회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-1-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제53회 원서접수 시작
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-04-12 ~ 2027-04-16 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제53회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-1-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제53회 원서접수 마감
+DESCRIPTION:마감 2027-04-16 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제53회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-1-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제53회 시험일 (시험)
+DESCRIPTION:ADsP (데이터분석 준전문가) 제53회 · 2027-05-15\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제53회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-1-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제53회 합격 발표
+DESCRIPTION:ADsP (데이터분석 준전문가) 제53회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제53회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-2-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제54회 원서접수 시작
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-07-12 ~ 2027-07-16 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제54회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-2-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270717
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제54회 원서접수 마감
+DESCRIPTION:마감 2027-07-16 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제54회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-2-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제54회 시험일 (시험)
+DESCRIPTION:ADsP (데이터분석 준전문가) 제54회 · 2027-08-14\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제54회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-2-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제54회 합격 발표
+DESCRIPTION:ADsP (데이터분석 준전문가) 제54회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제54회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-3-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제55회 원서접수 시작
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-09-27 ~ 2027-10-01 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제55회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-3-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제55회 원서접수 마감
+DESCRIPTION:마감 2027-10-01 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제55회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-3-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제55회 시험일 (시험)
+DESCRIPTION:ADsP (데이터분석 준전문가) 제55회 · 2027-10-31\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제55회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adsp-3-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271127
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제55회 합격 발표
+DESCRIPTION:ADsP (데이터분석 준전문가) 제55회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제55회 합격 발표
+END:VALARM
+END:VEVENT
+END:VCALENDAR

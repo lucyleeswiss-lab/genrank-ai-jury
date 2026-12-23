@@ -1,0 +1,92 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//genrank-ai-jury//v8//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:접수 마감 전에 · 9급 공무원
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:gongmuwon-9-0-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 시작
+DESCRIPTION:인사혁신처 · 원서접수 2027-01-25 ~ 2027-01-29 (09:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongmuwon-9-0-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 마감
+DESCRIPTION:마감 2027-01-29 09:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongmuwon-9-0-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 시험일 (필기)
+DESCRIPTION:9급 공무원 2027년 국가직 9급 · 2027-03-27\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 시험일 (필기)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongmuwon-9-0-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 합격 발표
+DESCRIPTION:9급 공무원 2027년 국가직 9급 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongmuwon-9-0-s2exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 면접 시험일
+DESCRIPTION:9급 공무원 2027년 국가직 9급 면접 시험일 2027-05-27 ~ 2027-06-01\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 면접 시험일
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gongmuwon-9-0-s2result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 최종 합격 발표
+DESCRIPTION:9급 공무원 2027년 국가직 9급 최종 발표 2027-06-16\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 최종 합격 발표
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,288 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//genrank-ai-jury//v8//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:접수 마감 전에 · 한국사능력검정시험(심화)
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:hanguksa-0-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 원서접수 시작
+DESCRIPTION:국사편찬위원회 · 원서접수 2027-01-12 ~ 2027-01-19 (10:00~17:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-0-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 원서접수 마감
+DESCRIPTION:마감 2027-01-19 10:00~17:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-0-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 시험일 (시험)
+DESCRIPTION:한국사능력검정시험(심화) 제82회 (심화만) · 2027-02-13\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-0-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 합격 발표
+DESCRIPTION:한국사능력검정시험(심화) 제82회 (심화만) 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-1-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제83회 (기본·심화) 원서접수 시작
+DESCRIPTION:국사편찬위원회 · 원서접수 2027-04-20 ~ 2027-04-27 (10:00~17:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제83회 (기본·심화) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-1-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제83회 (기본·심화) 원서접수 마감
+DESCRIPTION:마감 2027-04-27 10:00~17:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제83회 (기본·심화) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-1-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제83회 (기본·심화) 시험일 (시험)
+DESCRIPTION:한국사능력검정시험(심화) 제83회 (기본·심화) · 2027-05-23\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제83회 (기본·심화) 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-1-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제83회 (기본·심화) 합격 발표
+DESCRIPTION:한국사능력검정시험(심화) 제83회 (기본·심화) 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제83회 (기본·심화) 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-2-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제84회 (기본·심화) 원서접수 시작
+DESCRIPTION:국사편찬위원회 · 원서접수 2027-07-06 ~ 2027-07-13 (10:00~17:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제84회 (기본·심화) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-2-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제84회 (기본·심화) 원서접수 마감
+DESCRIPTION:마감 2027-07-13 10:00~17:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제84회 (기본·심화) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-2-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제84회 (기본·심화) 시험일 (시험)
+DESCRIPTION:한국사능력검정시험(심화) 제84회 (기본·심화) · 2027-08-07\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제84회 (기본·심화) 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-2-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제84회 (기본·심화) 합격 발표
+DESCRIPTION:한국사능력검정시험(심화) 제84회 (기본·심화) 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제84회 (기본·심화) 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-3-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제85회 (심화만) 원서접수 시작
+DESCRIPTION:국사편찬위원회 · 원서접수 2027-09-06 ~ 2027-09-13 (10:00~17:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제85회 (심화만) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-3-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제85회 (심화만) 원서접수 마감
+DESCRIPTION:마감 2027-09-13 10:00~17:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제85회 (심화만) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-3-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271017
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제85회 (심화만) 시험일 (시험)
+DESCRIPTION:한국사능력검정시험(심화) 제85회 (심화만) · 2027-10-16\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제85회 (심화만) 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-3-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제85회 (심화만) 합격 발표
+DESCRIPTION:한국사능력검정시험(심화) 제85회 (심화만) 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제85회 (심화만) 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-4-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제86회 (심화만) 원서접수 시작
+DESCRIPTION:국사편찬위원회 · 원서접수 2027-11-02 ~ 2027-11-09 (10:00~17:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제86회 (심화만) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-4-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제86회 (심화만) 원서접수 마감
+DESCRIPTION:마감 2027-11-09 10:00~17:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제86회 (심화만) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-4-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271128
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제86회 (심화만) 시험일 (시험)
+DESCRIPTION:한국사능력검정시험(심화) 제86회 (심화만) · 2027-11-27\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제86회 (심화만) 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanguksa-4-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제86회 (심화만) 합격 발표
+DESCRIPTION:한국사능력검정시험(심화) 제86회 (심화만) 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제86회 (심화만) 합격 발표
+END:VALARM
+END:VEVENT
+END:VCALENDAR

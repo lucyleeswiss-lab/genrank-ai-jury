@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GenRank API v2 데이터 수집 스크립트 — 「AI 취향 블라인드 월드컵 (AI Taste Blind World Cup)」
+"""GenRank API v2 데이터 수집 스크립트 — 「📅 접수 마감 전에」 v8 (GenRank 개발 트랙 0151)
 
 사용법:
     export GENRANK_API_KEY=...      # 또는 볼트 named secret (셸에서 이름으로 참조)

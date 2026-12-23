@@ -1,0 +1,2192 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//genrank-ai-jury//v8//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:접수 마감 전에 · TOEIC (토익)
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:toeic-0-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제587회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2026-11-30 ~ 2027-01-04 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제587회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-0-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제587회 원서접수 마감
+DESCRIPTION:마감 2027-01-04 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제587회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-0-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제587회 추가접수 시작
+DESCRIPTION:추가접수 2027-01-06 ~ 2027-01-13\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제587회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-0-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제587회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-01-13 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제587회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-0-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제587회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제587회 · 2027-01-16\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제587회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-0-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제587회 합격 발표
+DESCRIPTION:TOEIC (토익) 제587회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제587회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-1-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제588회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2026-12-14 ~ 2027-01-18 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제588회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-1-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제588회 원서접수 마감
+DESCRIPTION:마감 2027-01-18 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제588회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-1-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제588회 추가접수 시작
+DESCRIPTION:추가접수 2027-01-20 ~ 2027-01-28\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제588회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-1-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제588회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-01-28 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제588회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-1-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제588회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제588회 · 2027-01-31\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제588회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-1-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제588회 합격 발표
+DESCRIPTION:TOEIC (토익) 제588회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제588회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-2-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제589회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2026-12-28 ~ 2027-02-01 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제589회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-2-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제589회 원서접수 마감
+DESCRIPTION:마감 2027-02-01 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제589회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-2-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제589회 추가접수 시작
+DESCRIPTION:추가접수 2027-02-03 ~ 2027-02-11\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제589회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-2-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제589회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-02-11 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제589회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-2-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제589회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제589회 · 2027-02-14\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제589회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-2-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제589회 합격 발표
+DESCRIPTION:TOEIC (토익) 제589회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제589회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-3-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제590회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-01-04 ~ 2027-02-08 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제590회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-3-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제590회 원서접수 마감
+DESCRIPTION:마감 2027-02-08 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제590회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-3-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제590회 추가접수 시작
+DESCRIPTION:추가접수 2027-02-10 ~ 2027-02-18\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제590회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-3-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제590회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-02-18 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제590회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-3-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제590회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제590회 · 2027-02-21\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제590회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-3-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제590회 합격 발표
+DESCRIPTION:TOEIC (토익) 제590회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제590회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-4-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제591회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-01-11 ~ 2027-02-15 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제591회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-4-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제591회 원서접수 마감
+DESCRIPTION:마감 2027-02-15 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제591회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-4-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제591회 추가접수 시작
+DESCRIPTION:추가접수 2027-02-17 ~ 2027-02-25\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제591회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-4-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제591회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-02-25 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제591회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-4-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제591회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제591회 · 2027-02-28\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제591회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-4-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제591회 합격 발표
+DESCRIPTION:TOEIC (토익) 제591회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제591회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-5-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제592회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-01-25 ~ 2027-03-01 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제592회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-5-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제592회 원서접수 마감
+DESCRIPTION:마감 2027-03-01 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제592회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-5-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제592회 추가접수 시작
+DESCRIPTION:추가접수 2027-03-03 ~ 2027-03-11\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제592회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-5-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제592회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-03-11 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제592회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-5-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제592회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제592회 · 2027-03-14\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제592회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-5-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제592회 합격 발표
+DESCRIPTION:TOEIC (토익) 제592회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제592회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-6-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제593회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-02-08 ~ 2027-03-15 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제593회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-6-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제593회 원서접수 마감
+DESCRIPTION:마감 2027-03-15 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제593회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-6-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제593회 추가접수 시작
+DESCRIPTION:추가접수 2027-03-17 ~ 2027-03-25\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제593회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-6-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제593회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-03-25 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제593회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-6-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제593회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제593회 · 2027-03-28\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제593회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-6-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제593회 합격 발표
+DESCRIPTION:TOEIC (토익) 제593회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제593회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-7-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제594회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-02-22 ~ 2027-03-29 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제594회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-7-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제594회 원서접수 마감
+DESCRIPTION:마감 2027-03-29 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제594회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-7-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제594회 추가접수 시작
+DESCRIPTION:추가접수 2027-03-31 ~ 2027-04-08\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제594회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-7-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제594회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-04-08 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제594회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-7-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제594회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제594회 · 2027-04-11\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제594회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-7-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제594회 합격 발표
+DESCRIPTION:TOEIC (토익) 제594회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제594회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-8-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제595회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-03-08 ~ 2027-04-12 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제595회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-8-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제595회 원서접수 마감
+DESCRIPTION:마감 2027-04-12 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제595회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-8-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제595회 추가접수 시작
+DESCRIPTION:추가접수 2027-04-14 ~ 2027-04-22\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제595회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-8-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제595회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-04-22 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제595회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-8-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제595회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제595회 · 2027-04-25\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제595회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-8-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제595회 합격 발표
+DESCRIPTION:TOEIC (토익) 제595회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제595회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-9-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제596회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-03-22 ~ 2027-04-26 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제596회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-9-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제596회 원서접수 마감
+DESCRIPTION:마감 2027-04-26 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제596회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-9-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제596회 추가접수 시작
+DESCRIPTION:추가접수 2027-04-28 ~ 2027-05-06\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제596회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-9-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제596회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-05-06 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제596회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-9-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제596회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제596회 · 2027-05-09\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제596회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-9-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제596회 합격 발표
+DESCRIPTION:TOEIC (토익) 제596회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제596회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-10-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제597회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-04-12 ~ 2027-05-17 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제597회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-10-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제597회 원서접수 마감
+DESCRIPTION:마감 2027-05-17 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제597회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-10-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제597회 추가접수 시작
+DESCRIPTION:추가접수 2027-05-19 ~ 2027-05-27\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제597회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-10-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제597회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-05-27 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제597회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-10-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제597회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제597회 · 2027-05-30\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제597회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-10-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제597회 합격 발표
+DESCRIPTION:TOEIC (토익) 제597회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제597회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-11-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제598회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-04-26 ~ 2027-05-31 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제598회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-11-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제598회 원서접수 마감
+DESCRIPTION:마감 2027-05-31 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제598회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-11-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제598회 추가접수 시작
+DESCRIPTION:추가접수 2027-06-02 ~ 2027-06-09\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제598회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-11-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제598회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-06-09 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제598회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-11-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제598회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제598회 · 2027-06-12\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제598회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-11-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제598회 합격 발표
+DESCRIPTION:TOEIC (토익) 제598회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제598회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-12-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제599회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-05-10 ~ 2027-06-14 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제599회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-12-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제599회 원서접수 마감
+DESCRIPTION:마감 2027-06-14 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제599회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-12-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제599회 추가접수 시작
+DESCRIPTION:추가접수 2027-06-16 ~ 2027-06-24\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제599회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-12-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제599회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-06-24 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제599회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-12-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제599회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제599회 · 2027-06-27\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제599회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-12-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제599회 합격 발표
+DESCRIPTION:TOEIC (토익) 제599회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제599회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-13-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제600회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-05-24 ~ 2027-06-28 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제600회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-13-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제600회 원서접수 마감
+DESCRIPTION:마감 2027-06-28 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제600회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-13-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제600회 추가접수 시작
+DESCRIPTION:추가접수 2027-06-30 ~ 2027-07-08\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제600회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-13-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제600회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-07-08 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제600회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-13-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제600회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제600회 · 2027-07-11\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제600회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-13-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제600회 합격 발표
+DESCRIPTION:TOEIC (토익) 제600회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제600회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-14-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제601회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-06-07 ~ 2027-07-12 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제601회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-14-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제601회 원서접수 마감
+DESCRIPTION:마감 2027-07-12 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제601회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-14-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270715
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제601회 추가접수 시작
+DESCRIPTION:추가접수 2027-07-14 ~ 2027-07-22\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제601회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-14-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270723
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제601회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-07-22 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제601회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-14-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제601회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제601회 · 2027-07-25\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제601회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-14-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270804
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제601회 합격 발표
+DESCRIPTION:TOEIC (토익) 제601회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제601회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-15-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제602회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-06-21 ~ 2027-07-26 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제602회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-15-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제602회 원서접수 마감
+DESCRIPTION:마감 2027-07-26 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제602회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-15-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제602회 추가접수 시작
+DESCRIPTION:추가접수 2027-07-28 ~ 2027-08-05\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제602회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-15-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제602회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-08-05 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제602회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-15-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제602회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제602회 · 2027-08-08\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제602회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-15-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제602회 합격 발표
+DESCRIPTION:TOEIC (토익) 제602회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제602회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-16-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제603회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-07-05 ~ 2027-08-09 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제603회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-16-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제603회 원서접수 마감
+DESCRIPTION:마감 2027-08-09 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제603회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-16-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270812
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제603회 추가접수 시작
+DESCRIPTION:추가접수 2027-08-11 ~ 2027-08-19\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제603회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-16-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270820
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제603회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-08-19 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제603회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-16-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270822
+DTEND;VALUE=DATE:20270823
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제603회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제603회 · 2027-08-22\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제603회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-16-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270903
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제603회 합격 발표
+DESCRIPTION:TOEIC (토익) 제603회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제603회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-17-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제604회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-07-12 ~ 2027-08-16 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제604회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-17-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제604회 원서접수 마감
+DESCRIPTION:마감 2027-08-16 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제604회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-17-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270818
+DTEND;VALUE=DATE:20270819
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제604회 추가접수 시작
+DESCRIPTION:추가접수 2027-08-18 ~ 2027-08-26\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제604회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-17-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270827
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제604회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-08-26 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제604회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-17-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270830
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제604회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제604회 · 2027-08-29\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제604회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-17-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제604회 합격 발표
+DESCRIPTION:TOEIC (토익) 제604회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제604회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-18-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제605회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-07-26 ~ 2027-08-30 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제605회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-18-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제605회 원서접수 마감
+DESCRIPTION:마감 2027-08-30 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제605회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-18-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제605회 추가접수 시작
+DESCRIPTION:추가접수 2027-09-01 ~ 2027-09-09\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제605회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-18-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제605회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-09-09 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제605회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-18-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제605회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제605회 · 2027-09-12\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제605회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-18-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제605회 합격 발표
+DESCRIPTION:TOEIC (토익) 제605회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제605회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-19-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제606회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-08-09 ~ 2027-09-13 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제606회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-19-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제606회 원서접수 마감
+DESCRIPTION:마감 2027-09-13 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제606회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-19-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제606회 추가접수 시작
+DESCRIPTION:추가접수 2027-09-15 ~ 2027-09-23\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제606회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-19-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제606회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-09-23 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제606회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-19-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제606회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제606회 · 2027-09-26\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제606회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-19-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제606회 합격 발표
+DESCRIPTION:TOEIC (토익) 제606회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제606회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-20-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제607회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-08-30 ~ 2027-10-04 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제607회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-20-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제607회 원서접수 마감
+DESCRIPTION:마감 2027-10-04 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제607회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-20-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제607회 추가접수 시작
+DESCRIPTION:추가접수 2027-10-06 ~ 2027-10-14\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제607회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-20-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제607회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-10-14 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제607회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-20-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제607회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제607회 · 2027-10-17\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제607회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-20-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271026
+DTEND;VALUE=DATE:20271027
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제607회 합격 발표
+DESCRIPTION:TOEIC (토익) 제607회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제607회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-21-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제608회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-09-13 ~ 2027-10-18 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제608회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-21-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제608회 원서접수 마감
+DESCRIPTION:마감 2027-10-18 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제608회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-21-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제608회 추가접수 시작
+DESCRIPTION:추가접수 2027-10-20 ~ 2027-10-28\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제608회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-21-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제608회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-10-28 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제608회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-21-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제608회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제608회 · 2027-10-31\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제608회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-21-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제608회 합격 발표
+DESCRIPTION:TOEIC (토익) 제608회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제608회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-22-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제609회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-09-27 ~ 2027-11-01 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제609회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-22-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제609회 원서접수 마감
+DESCRIPTION:마감 2027-11-01 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제609회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-22-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제609회 추가접수 시작
+DESCRIPTION:추가접수 2027-11-03 ~ 2027-11-11\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제609회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-22-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제609회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-11-11 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제609회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-22-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제609회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제609회 · 2027-11-14\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제609회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-22-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제609회 합격 발표
+DESCRIPTION:TOEIC (토익) 제609회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제609회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-23-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제610회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-10-11 ~ 2027-11-15 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제610회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-23-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제610회 원서접수 마감
+DESCRIPTION:마감 2027-11-15 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제610회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-23-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제610회 추가접수 시작
+DESCRIPTION:추가접수 2027-11-17 ~ 2027-11-25\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제610회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-23-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제610회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-11-25 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제610회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-23-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제610회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제610회 · 2027-11-28\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제610회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-23-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제610회 합격 발표
+DESCRIPTION:TOEIC (토익) 제610회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제610회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-24-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제611회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-10-25 ~ 2027-11-29 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제611회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-24-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271129
+DTEND;VALUE=DATE:20271130
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제611회 원서접수 마감
+DESCRIPTION:마감 2027-11-29 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제611회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-24-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제611회 추가접수 시작
+DESCRIPTION:추가접수 2027-12-01 ~ 2027-12-09\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제611회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-24-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제611회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-12-09 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제611회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-24-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제611회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제611회 · 2027-12-12\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제611회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-24-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271221
+DTEND;VALUE=DATE:20271222
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제611회 합격 발표
+DESCRIPTION:TOEIC (토익) 제611회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제611회 합격 발표
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-25-regstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271108
+DTEND;VALUE=DATE:20271109
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제612회 원서접수 시작
+DESCRIPTION:YBM 한국TOEIC위원회 · 원서접수 2027-11-08 ~ 2027-12-13 (10:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제612회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-25-regend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제612회 원서접수 마감
+DESCRIPTION:마감 2027-12-13 10:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제612회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-25-altstart@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제612회 추가접수 시작
+DESCRIPTION:추가접수 2027-12-15 ~ 2027-12-22\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제612회 추가접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-25-altend@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271222
+DTEND;VALUE=DATE:20271223
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제612회 추가접수 마감
+DESCRIPTION:추가접수 마감 2027-12-22 10:00~13:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제612회 추가접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-25-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제612회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제612회 · 2027-12-25\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제612회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toeic-25-result@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280104
+DTEND;VALUE=DATE:20280105
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제612회 합격 발표
+DESCRIPTION:TOEIC (토익) 제612회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제612회 합격 발표
+END:VALARM
+END:VEVENT
+END:VCALENDAR

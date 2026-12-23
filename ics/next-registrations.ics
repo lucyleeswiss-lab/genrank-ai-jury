@@ -1,0 +1,330 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//genrank-ai-jury//v8//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:접수 마감 전에 · 2027 다음 원서접수
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:next-jeongbogisa-start@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:[접수 마감 전에] 정보처리기사 2027년 1회 원서접수 시작
+DESCRIPTION:한국산업인력공단 (Q-Net) · 접수 2027-01-18 ~ 2027-01-21 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 정보처리기사 2027년 1회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-jeongbogisa-end@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:[접수 마감 전에] 정보처리기사 2027년 1회 원서접수 마감
+DESCRIPTION:마감 2027-01-21 10:00~18:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 정보처리기사 2027년 1회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-jeongbogisa-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270303
+SUMMARY:[접수 마감 전에] 정보처리기사 2027년 1회 시험일 (필기)
+DESCRIPTION:정보처리기사 2027년 1회 2027-02-12\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 정보처리기사 2027년 1회 시험일 (필기)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-gongmuwon-9-start@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 시작
+DESCRIPTION:인사혁신처 · 접수 2027-01-25 ~ 2027-01-29 (09:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-gongmuwon-9-end@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 마감
+DESCRIPTION:마감 2027-01-29 09:00~18:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-gongmuwon-9-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 시험일 (필기)
+DESCRIPTION:9급 공무원 2027년 국가직 9급 2027-03-27\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 시험일 (필기)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-hanguksa-start@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 원서접수 시작
+DESCRIPTION:국사편찬위원회 · 접수 2027-01-12 ~ 2027-01-19 (10:00~17:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-hanguksa-end@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 원서접수 마감
+DESCRIPTION:마감 2027-01-19 10:00~17:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-hanguksa-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 시험일 (시험)
+DESCRIPTION:한국사능력검정시험(심화) 제82회 (심화만) 2027-02-13\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/hanguksa/\n출처: 2027년도 한국사능력검정시험 시행 일정(국사편찬위원회\, 2026-10-30 보도자료 · 2026-11-03 공지) · 확인일 2026-12-23
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 한국사능력검정시험(심화) 제82회 (심화만) 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-computer-1-start@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 원서접수 시작
+DESCRIPTION:대한상공회의소 자격평가사업단 · 접수 2027-01-04 ~ 2027-01-04 (접수 개시 01-04 · 시험일 4일 전 마감)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-computer-1-end@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 원서접수 마감
+DESCRIPTION:마감 2027-01-04 접수 개시 01-04 · 시험일 4일 전 마감\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-computer-1-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 시험일 (필기)
+DESCRIPTION:컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 2027-01-08\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 시험일 (필기)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-sqld-start@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제64회 원서접수 시작
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 접수 2027-02-01 ~ 2027-02-05 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] SQLD (SQL 개발자) 제64회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-sqld-end@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제64회 원서접수 마감
+DESCRIPTION:마감 2027-02-05 10:00~18:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] SQLD (SQL 개발자) 제64회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-sqld-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제64회 시험일 (시험)
+DESCRIPTION:SQLD (SQL 개발자) 제64회 2027-03-13\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] SQLD (SQL 개발자) 제64회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-adsp-start@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 원서접수 시작
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 접수 2027-01-25 ~ 2027-01-29 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-adsp-end@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 원서접수 마감
+DESCRIPTION:마감 2027-01-29 10:00~18:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-adsp-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 시험일 (시험)
+DESCRIPTION:ADsP (데이터분석 준전문가) 제52회 2027-02-27\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/adsp/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] ADsP (데이터분석 준전문가) 제52회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-toeic-end@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제587회 원서접수 마감
+DESCRIPTION:마감 2027-01-04 10:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제587회 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-toeic-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:[접수 마감 전에] TOEIC (토익) 제587회 시험일 (시험)
+DESCRIPTION:TOEIC (토익) 제587회 2027-01-16\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/toeic/\n출처: 2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회\, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회) · 확인일 2026-12-23
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] TOEIC (토익) 제587회 시험일 (시험)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-gongin-junggaesa-start@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 시작
+DESCRIPTION:한국산업인력공단 (Q-Net) · 접수 2027-08-02 ~ 2027-08-06 (09:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 시작
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-gongin-junggaesa-end@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 마감
+DESCRIPTION:마감 2027-08-06 09:00~18:00\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 마감
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:next-gongin-junggaesa-exam@genrank-ai-jury
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 시험일 (1·2차)
+DESCRIPTION:공인중개사 제38회 (1·2차 동시) 2027-10-30\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 시험일 (1·2차)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

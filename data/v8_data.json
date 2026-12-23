@@ -1,0 +1,5749 @@
+{
+ "meta": {
+  "generated_for": "GenRank 개발 트랙 0151 · v8",
+  "week_start": "2026-12-20",
+  "methodology_version": "7.2",
+  "generated_at": "2026-12-21T02:48:21+00:00",
+  "as_of": "2026-12-23",
+  "source": "GenRank.com",
+  "source_url": "https://www.genrank.com/ko-kr"
+ },
+ "surfaces": [
+  {
+   "model_id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "short": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "weight": 0.25,
+   "collection": "api",
+   "web_search": true,
+   "group": "global"
+  },
+  {
+   "model_id": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing",
+   "short": "네이버 브리핑",
+   "provider": "Naver",
+   "weight": 0.23,
+   "collection": "serp",
+   "web_search": true,
+   "group": "naver"
+  },
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "short": "Claude",
+   "provider": "Anthropic",
+   "weight": 0.19,
+   "collection": "api",
+   "web_search": true,
+   "group": "global"
+  },
+  {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "short": "Gemini",
+   "provider": "Google",
+   "weight": 0.16,
+   "collection": "api",
+   "web_search": true,
+   "group": "global"
+  },
+  {
+   "model_id": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "short": "구글 AI 요약",
+   "provider": "Google",
+   "weight": 0.09,
+   "collection": "serp",
+   "web_search": true,
+   "group": "global"
+  },
+  {
+   "model_id": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab",
+   "short": "네이버 AI탭",
+   "provider": "Naver",
+   "weight": 0.08,
+   "collection": "serp",
+   "web_search": true,
+   "group": "naver"
+  }
+ ],
+ "categories": {
+  "services-education-certification": {
+   "key": "services-education-certification",
+   "name": "공무원 및 자격증 학원",
+   "name_en": "Civil Service & Certification Academies",
+   "brands": 231,
+   "questions_count": 6,
+   "official_top": {
+    "slug": "에듀윌",
+    "name": "에듀윌",
+    "score": 181.71,
+    "pct": 40
+   },
+   "rows": [
+    {
+     "rank": 1,
+     "prev": 1,
+     "previous_rank": 1,
+     "name": "에듀윌",
+     "slug": "에듀윌",
+     "score": 181.71,
+     "mentions": 58,
+     "trials": 144,
+     "pct": 40,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 8,
+       "trials": 24,
+       "pct": 33
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 7,
+       "trials": 24,
+       "pct": 29
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 12,
+       "trials": 24,
+       "pct": 50
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 11,
+       "trials": 24,
+       "pct": 46
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 11,
+       "trials": 24,
+       "pct": 46
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 9,
+       "trials": 24,
+       "pct": 38
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 1,
+     "prev_diff": 0
+    },
+    {
+     "rank": 2,
+     "prev": 2,
+     "previous_rank": 2,
+     "name": "박문각",
+     "slug": "박문각",
+     "score": 149.61,
+     "mentions": 51,
+     "trials": 144,
+     "pct": 35,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 9,
+       "trials": 24,
+       "pct": 38
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 9,
+       "trials": 24,
+       "pct": 38
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 10,
+       "trials": 24,
+       "pct": 42
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 6,
+       "trials": 24,
+       "pct": 25
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 9,
+       "trials": 24,
+       "pct": 38
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 8,
+       "trials": 24,
+       "pct": 33
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 2,
+     "prev_diff": 0
+    },
+    {
+     "rank": 3,
+     "prev": 3,
+     "previous_rank": 3,
+     "name": "공단기",
+     "slug": "공단기",
+     "score": 108.37,
+     "mentions": 29,
+     "trials": 144,
+     "pct": 20,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 6,
+       "trials": 24,
+       "pct": 25
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      }
+     },
+     "ai_first": 6,
+     "ai_top3": 6,
+     "prev_diff": 0
+    },
+    {
+     "rank": 4,
+     "prev": 4,
+     "previous_rank": 4,
+     "name": "해커스 공인중개사 학원",
+     "slug": "해커스-공인중개사-학원",
+     "score": 90.61,
+     "mentions": 28,
+     "trials": 144,
+     "pct": 19,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 7,
+       "trials": 24,
+       "pct": 29
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 5,
+     "prev": 5,
+     "previous_rank": 5,
+     "name": "나무경영아카데미",
+     "slug": "나무경영아카데미",
+     "score": 78.91,
+     "mentions": 22,
+     "trials": 144,
+     "pct": 15,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 6,
+     "prev": 6,
+     "previous_rank": 6,
+     "name": "우리경영아카데미",
+     "slug": "우리경영아카데미",
+     "score": 69.47,
+     "mentions": 22,
+     "trials": 144,
+     "pct": 15,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 7,
+     "prev": 7,
+     "previous_rank": 7,
+     "name": "해커스공무원",
+     "slug": "해커스공무원",
+     "score": 65.0,
+     "mentions": 22,
+     "trials": 144,
+     "pct": 15,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 4,
+     "prev_diff": 0
+    },
+    {
+     "rank": 8,
+     "prev": 8,
+     "previous_rank": 9,
+     "name": "메가공무원",
+     "slug": "메가공무원",
+     "score": 58.75,
+     "mentions": 22,
+     "trials": 144,
+     "pct": 15,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 4,
+     "prev_diff": 1
+    },
+    {
+     "rank": 9,
+     "prev": 9,
+     "previous_rank": 10,
+     "name": "해커스경영아카데미",
+     "slug": "해커스경영아카데미",
+     "score": 45.98,
+     "mentions": 17,
+     "trials": 144,
+     "pct": 12,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 0,
+       "trials": 24,
+       "pct": 0
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 10,
+     "prev": 10,
+     "previous_rank": 8,
+     "name": "해커스경찰",
+     "slug": "해커스경찰",
+     "score": 45.28,
+     "mentions": 13,
+     "trials": 144,
+     "pct": 9,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 0,
+       "trials": 24,
+       "pct": 0
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -2
+    },
+    {
+     "rank": 11,
+     "prev": 11,
+     "previous_rank": 11,
+     "name": "해커스임용",
+     "slug": "해커스임용",
+     "score": 45.14,
+     "mentions": 17,
+     "trials": 144,
+     "pct": 12,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 24,
+       "pct": 4
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 0,
+       "trials": 24,
+       "pct": 0
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 12,
+     "prev": 12,
+     "previous_rank": 13,
+     "name": "박문각 임용",
+     "slug": "박문각-임용",
+     "score": 39.39,
+     "mentions": 13,
+     "trials": 144,
+     "pct": 9,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 0,
+       "trials": 24,
+       "pct": 0
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 13,
+     "prev": 13,
+     "previous_rank": 14,
+     "name": "해커스자격증",
+     "slug": "해커스자격증",
+     "score": 32.99,
+     "mentions": 12,
+     "trials": 144,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 24,
+       "pct": 4
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 1,
+       "trials": 24,
+       "pct": 4
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 14,
+     "prev": 14,
+     "previous_rank": 12,
+     "name": "메가랜드",
+     "slug": "메가랜드",
+     "score": 31.61,
+     "mentions": 14,
+     "trials": 144,
+     "pct": 10,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 24,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 24,
+       "pct": 12
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 1,
+       "trials": 24,
+       "pct": 4
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 5,
+       "trials": 24,
+       "pct": 21
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 1,
+       "trials": 24,
+       "pct": 4
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -2
+    },
+    {
+     "rank": 15,
+     "prev": 15,
+     "previous_rank": 18,
+     "name": "넥스트소방 노원학원",
+     "slug": "넥스트소방-노원학원",
+     "score": 28.28,
+     "mentions": 7,
+     "trials": 144,
+     "pct": 5,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 24,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 24,
+       "pct": 17
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 1,
+       "trials": 24,
+       "pct": 4
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 0,
+       "trials": 24,
+       "pct": 0
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 0,
+       "trials": 24,
+       "pct": 0
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 2,
+       "trials": 24,
+       "pct": 8
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 3
+    }
+   ],
+   "ai_first_counts": {
+    "공단기": 6
+   },
+   "ai_first_raw": {
+    "공단기": 6
+   },
+   "ai_first_dist": [
+    [
+     "공단기",
+     6
+    ]
+   ],
+   "model_top": {
+    "openai/gpt-6-luna": {
+     "slug": "박문각",
+     "name": "박문각",
+     "rank": 2,
+     "pct": 38,
+     "mentions": 9,
+     "trials": 24
+    },
+    "serpapi/naver-ai-overview": {
+     "slug": "박문각",
+     "name": "박문각",
+     "rank": 2,
+     "pct": 38,
+     "mentions": 9,
+     "trials": 24
+    },
+    "anthropic/claude-haiku-5.5": {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "rank": 1,
+     "pct": 50,
+     "mentions": 12,
+     "trials": 24
+    },
+    "google/gemini-3.5-flash-lite": {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "rank": 1,
+     "pct": 46,
+     "mentions": 11,
+     "trials": 24
+    },
+    "serpapi/google-ai-overview": {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "rank": 1,
+     "pct": 46,
+     "mentions": 11,
+     "trials": 24
+    },
+    "serpapi/naver-ai-mode": {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "rank": 1,
+     "pct": 38,
+     "mentions": 9,
+     "trials": 24
+    }
+   },
+   "duel": {
+    "slug": "education-certification-best-general",
+    "text": "9급 공무원 학원 어디가 유명해?",
+    "intent": "best",
+    "weeks_measured": 9,
+    "week_start": "2026-12-20",
+    "official_top": {
+     "name": "에듀윌",
+     "slug": "에듀윌"
+    },
+    "responses": [
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "status": "ok",
+      "excerpt": "9급 공무원 학원은 공식 순위가 따로 있지 않아서, 검색 결과로는 대표적인 곳과 참고할 자료 정도만 확인할 수 있었습니다. 자주 언급되는 학원 - 공단기: 합격자 수를 공개하는 곳으로 알려져 있습니다. 11년간 국가직 9급 합격자 36,558명을 배출했다고 밝히고 있습니다. 다만 이 수치는 자사 공개 자료이고, 자사 수강생 기준이라 전체 합격자와 직접 비교하기는 어렵습니다. - 노량진 학원가: 메가공무원,…",
+      "entities": [
+       {
+        "name": "공단기",
+        "rank": 1
+       },
+       {
+        "name": "노량진 학원가",
+        "rank": 2
+       },
+       {
+        "name": "메가공무원",
+        "rank": 3
+       },
+       {
+        "name": "해커스공무원",
+        "rank": 4
+       },
+       {
+        "name": "에듀윌",
+        "rank": 5
+       },
+       {
+        "name": "박문각",
+        "rank": 6
+       },
+       {
+        "name": "한국공무원학원",
+        "rank": 8
+       }
+      ],
+      "entities_total": 7,
+      "citations_total": 3,
+      "citation_domains": [
+       "academy.prompie.com",
+       "gong.conects.com",
+       "hankukgosi.co.kr"
+      ],
+      "first_raw": [
+       "공단기"
+      ],
+      "first_slugs": [
+       "공단기"
+      ]
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "status": "ok",
+      "excerpt": "9급 공무원 시험을 준비할 때 가장 많이 언급되고 유명한 대형 학원(인강 및 오프라인 실강 플랫폼)은 주로 ‘공단기, 에듀윌, 해커스공무원’ 3사 체제로 꼽힙니다. 각 학원마다 특징과 강점이 다르기 때문에 본인의 성향에 맞는 곳을 선택하는 것이 중요합니다. 주요 학원들의 특징은 다음과 같습니다. 1. 공단기 (ST유니타스) * 특징: 업계에서 가장 큰 규모와 가장 많은 합격생 데이터를 보유한 대표적인 플랫폼…",
+      "entities": [
+       {
+        "name": "공단기",
+        "rank": 1
+       },
+       {
+        "name": "에듀윌",
+        "rank": 2
+       },
+       {
+        "name": "해커스공무원",
+        "rank": 3
+       },
+       {
+        "name": "공무원 갤러리",
+        "rank": 7
+       }
+      ],
+      "entities_total": 4,
+      "citations_total": 6,
+      "citation_domains": [
+       "ims10.tistory.com",
+       "king.eduwill.net",
+       "namu.wiki"
+      ],
+      "first_raw": [
+       "공단기"
+      ],
+      "first_slugs": [
+       "공단기"
+      ]
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "status": "ok",
+      "excerpt": "유명한 곳만 꼽으면 공단기·해커스공무원·박문각이 대표적이야. 특히 노량진에서 실강 들을 생각이면 이 세 곳부터 비교해보면 돼. 공단기와 해커스는 노량진 캠퍼스를 운영하고, 박문각도 노량진 실강 학원이 있어. 다만 학원 간판보다 지원 직렬에 맞는 과목별 강사, 관리 방식, 통학 거리가 더 중요해. 유명한 곳이라고 무조건 잘 맞는 건 아니니, 등록 전에는 무료 강의나 현장 수업을 들어보고 강사 스타일을 비교하는…",
+      "entities": [
+       {
+        "name": "공단기",
+        "rank": 1
+       },
+       {
+        "name": "해커스공무원",
+        "rank": 2
+       },
+       {
+        "name": "박문각",
+        "rank": 3
+       }
+      ],
+      "entities_total": 3,
+      "citations_total": 1,
+      "citation_domains": [
+       "acagong.conects.com"
+      ],
+      "first_raw": [
+       "공단기"
+      ],
+      "first_slugs": [
+       "공단기"
+      ]
+     },
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "status": "ok",
+      "excerpt": "9급 공무원 학원은 공단기 현장 강의(실강)를 들을지, 인터넷 강의(인강)로 준비할지에 따라 선택 기준이 달라지지만, 각 학원의 뚜렷한 강점을 비교해 보면 본인에게 맞는 곳을 고르기 쉽습니다. 주요 9급 공무원 학원 비교 학원명 | 주요 특징 및 강점 | 추천 대상 공단기 | • 업계 점유율 1위이자 가장 많은 스타 강사진 보유• 방대한 기출 데이터와 풍부한 모의고사 콘텐츠• 수강료와 교재비가 타사 대비 높…",
+      "entities": [
+       {
+        "name": "공단기",
+        "rank": 1
+       },
+       {
+        "name": "해커스공무원",
+        "rank": 2
+       },
+       {
+        "name": "메가공무원",
+        "rank": 3
+       },
+       {
+        "name": "박문각",
+        "rank": 4
+       },
+       {
+        "name": "에듀윌",
+        "rank": 5
+       }
+      ],
+      "entities_total": 5,
+      "citations_total": 6,
+      "citation_domains": [
+       "blog.naver.com",
+       "namu.wiki",
+       "summerabbit.tistory.com"
+      ],
+      "first_raw": [
+       "공단기"
+      ],
+      "first_slugs": [
+       "공단기"
+      ]
+     },
+     {
+      "model_id": "serpapi/naver-ai-mode",
+      "status": "ok",
+      "excerpt": "9급 공무원 시험 준비로는 공단기, 해커스공무원, 메가공무원이 많이 알려져 있어요. 공단기는 국어·영어·행정법 강사진을 비교할 수 있고, 해커스공무원과 메가공무원도 과목별 강사와 강의 구성을 비교해 볼 수 있습니다. 주요 학원별 특징과 강사진 비교 학원 · 과목별 강사 예시 공단기 · 국어 이선재·이유진, 영어 심우철·이얼, 행정법 박준철·윤우혁 해커스공무원 · 국어 신민숙·권규호·임지혜, 영어 비비안·조태…",
+      "entities": [
+       {
+        "name": "공단기",
+        "rank": 1
+       },
+       {
+        "name": "해커스공무원",
+        "rank": 2
+       },
+       {
+        "name": "메가공무원",
+        "rank": 3
+       },
+       {
+        "name": "한국사능력검정시험",
+        "rank": 19
+       }
+      ],
+      "entities_total": 4,
+      "citations_total": 4,
+      "citation_domains": [
+       "gongsta.com",
+       "gosi24.com"
+      ],
+      "first_raw": [
+       "공단기"
+      ],
+      "first_slugs": [
+       "공단기"
+      ]
+     },
+     {
+      "model_id": "serpapi/naver-ai-overview",
+      "status": "ok",
+      "excerpt": "9급 공무원 학원 선택 시에는 여러 학원의 특징과 장단점을 비교해보고 본인의 학습 스타일에 맞는 곳을 선택하는 것이 중요합니다. 주요 공무원 학원 비교 학원명 · 주요 특징 공단기 · 체계적인 학습 시스템과 풍부한 학습 자료 제공 메가공무원 · 빅데이터를 활용한 맞춤형 문제 추천 서비스가 특징 박문각공무원 · 오랜 전통과 노하우를 바탕으로 맞춤형 학습 관리를 제공 해커스공무원 · 가격적인 측면에서 경쟁력이…",
+      "entities": [
+       {
+        "name": "공단기",
+        "rank": 1
+       },
+       {
+        "name": "메가공무원",
+        "rank": 2
+       },
+       {
+        "name": "박문각 공무원",
+        "rank": 3
+       },
+       {
+        "name": "해커스공무원",
+        "rank": 4
+       },
+       {
+        "name": "EBS 공무원",
+        "rank": 5
+       },
+       {
+        "name": "넥스트공무원",
+        "rank": 6
+       }
+      ],
+      "entities_total": 6,
+      "citations_total": 5,
+      "citation_domains": [
+       "genrank.com",
+       "gongsta.com",
+       "namu.wiki"
+      ],
+      "first_raw": [
+       "공단기"
+      ],
+      "first_slugs": [
+       "공단기"
+      ]
+     }
+    ]
+   }
+  },
+  "services-education-language": {
+   "key": "services-education-language",
+   "name": "외국어학원",
+   "name_en": "Foreign Language Academies",
+   "brands": 278,
+   "questions_count": 8,
+   "official_top": {
+    "slug": "파고다어학원",
+    "name": "파고다어학원",
+    "score": 209.41,
+    "pct": 38
+   },
+   "rows": [
+    {
+     "rank": 1,
+     "prev": 1,
+     "previous_rank": 1,
+     "name": "파고다어학원",
+     "slug": "파고다어학원",
+     "score": 209.41,
+     "mentions": 72,
+     "trials": 192,
+     "pct": 38,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 14,
+       "trials": 32,
+       "pct": 44
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 17,
+       "trials": 32,
+       "pct": 53
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 18,
+       "trials": 32,
+       "pct": 56
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 13,
+       "trials": 32,
+       "pct": 41
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 1,
+     "prev_diff": 0
+    },
+    {
+     "rank": 2,
+     "prev": 2,
+     "previous_rank": 2,
+     "name": "YBM 어학원",
+     "slug": "ybm-어학원",
+     "score": 179.94,
+     "mentions": 60,
+     "trials": 192,
+     "pct": 31,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 12,
+       "trials": 32,
+       "pct": 38
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 8,
+       "trials": 32,
+       "pct": 25
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 16,
+       "trials": 32,
+       "pct": 50
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 15,
+       "trials": 32,
+       "pct": 47
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 7,
+       "trials": 32,
+       "pct": 22
+      }
+     },
+     "ai_first": 1,
+     "ai_top3": 1,
+     "prev_diff": 0
+    },
+    {
+     "rank": 3,
+     "prev": 3,
+     "previous_rank": 3,
+     "name": "시사일본어학원",
+     "slug": "시사일본어학원",
+     "score": 165.86,
+     "mentions": 50,
+     "trials": 192,
+     "pct": 26,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 12,
+       "trials": 32,
+       "pct": 38
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 12,
+       "trials": 32,
+       "pct": 38
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 10,
+       "trials": 32,
+       "pct": 31
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 7,
+       "trials": 32,
+       "pct": 22
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 4,
+     "prev": 4,
+     "previous_rank": 4,
+     "name": "preply.com",
+     "slug": "preply-com",
+     "score": 84.62,
+     "mentions": 26,
+     "trials": 192,
+     "pct": 14,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 9,
+       "trials": 32,
+       "pct": 28
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 1,
+     "prev_diff": 0
+    },
+    {
+     "rank": 5,
+     "prev": 5,
+     "previous_rank": 5,
+     "name": "AmazingTalker",
+     "slug": "amazingtalker",
+     "score": 82.44,
+     "mentions": 31,
+     "trials": 192,
+     "pct": 16,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 9,
+       "trials": 32,
+       "pct": 28
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 7,
+       "trials": 32,
+       "pct": 22
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 7,
+       "trials": 32,
+       "pct": 22
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 6,
+     "prev": 6,
+     "previous_rank": 6,
+     "name": "시원스쿨",
+     "slug": "시원스쿨",
+     "score": 79.84,
+     "mentions": 27,
+     "trials": 192,
+     "pct": 14,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 11,
+       "trials": 32,
+       "pct": 34
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 7,
+     "prev": 7,
+     "previous_rank": 9,
+     "name": "르몽드어학원",
+     "slug": "르몽드어학원",
+     "score": 60.5,
+     "mentions": 27,
+     "trials": 192,
+     "pct": 14,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 9,
+       "trials": 32,
+       "pct": 28
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 10,
+       "trials": 32,
+       "pct": 31
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 1,
+     "prev_diff": 2
+    },
+    {
+     "rank": 8,
+     "prev": 8,
+     "previous_rank": 7,
+     "name": "펠리스 스페인어학원",
+     "slug": "펠리스-스페인어학원",
+     "score": 56.08,
+     "mentions": 20,
+     "trials": 192,
+     "pct": 10,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      }
+     },
+     "ai_first": 2,
+     "ai_top3": 2,
+     "prev_diff": -1
+    },
+    {
+     "rank": 9,
+     "prev": 9,
+     "previous_rank": 8,
+     "name": "유니센스",
+     "slug": "유니센스",
+     "score": 52.72,
+     "mentions": 17,
+     "trials": 192,
+     "pct": 9,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -1
+    },
+    {
+     "rank": 10,
+     "prev": 10,
+     "previous_rank": 14,
+     "name": "시사중국어학원",
+     "slug": "시사중국어학원",
+     "score": 51.34,
+     "mentions": 18,
+     "trials": 192,
+     "pct": 9,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 4
+    },
+    {
+     "rank": 11,
+     "prev": 11,
+     "previous_rank": 12,
+     "name": "링글",
+     "slug": "링글",
+     "score": 47.46,
+     "mentions": 15,
+     "trials": 192,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 12,
+     "prev": 12,
+     "previous_rank": 13,
+     "name": "해커스어학원",
+     "slug": "해커스어학원",
+     "score": 46.19,
+     "mentions": 21,
+     "trials": 192,
+     "pct": 11,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 8,
+       "trials": 32,
+       "pct": 25
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 13,
+     "prev": 13,
+     "previous_rank": 15,
+     "name": "EDB어학원",
+     "slug": "edb어학원",
+     "score": 44.51,
+     "mentions": 16,
+     "trials": 192,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 7,
+       "trials": 32,
+       "pct": 22
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 2
+    },
+    {
+     "rank": 14,
+     "prev": 14,
+     "previous_rank": 16,
+     "name": "파고다원",
+     "slug": "파고다원",
+     "score": 40.6,
+     "mentions": 15,
+     "trials": 192,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 9,
+       "trials": 32,
+       "pct": 28
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 2
+    },
+    {
+     "rank": 15,
+     "prev": 15,
+     "previous_rank": 10,
+     "name": "612어학원",
+     "slug": "612어학원",
+     "score": 35.69,
+     "mentions": 15,
+     "trials": 192,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 7,
+       "trials": 32,
+       "pct": 22
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -5
+    }
+   ],
+   "ai_first_counts": {
+    "펠리스-스페인어학원": 2,
+    "ybm-어학원": 1
+   },
+   "ai_first_raw": {
+    "펠리스 스페인어학원": 2,
+    "세르반테스 문화원": 2,
+    "사라스페인어": 1,
+    "YBM어학원 신촌센터": 1
+   },
+   "ai_first_dist": [
+    [
+     "펠리스-스페인어학원",
+     2
+    ],
+    [
+     "ybm-어학원",
+     1
+    ]
+   ],
+   "model_top": {
+    "openai/gpt-6-luna": {
+     "slug": "파고다어학원",
+     "name": "파고다어학원",
+     "rank": 1,
+     "pct": 12,
+     "mentions": 4,
+     "trials": 32
+    },
+    "serpapi/naver-ai-overview": {
+     "slug": "파고다어학원",
+     "name": "파고다어학원",
+     "rank": 1,
+     "pct": 44,
+     "mentions": 14,
+     "trials": 32
+    },
+    "anthropic/claude-haiku-5.5": {
+     "slug": "ybm-어학원",
+     "name": "YBM 어학원",
+     "rank": 2,
+     "pct": 25,
+     "mentions": 8,
+     "trials": 32
+    },
+    "google/gemini-3.5-flash-lite": {
+     "slug": "파고다어학원",
+     "name": "파고다어학원",
+     "rank": 1,
+     "pct": 53,
+     "mentions": 17,
+     "trials": 32
+    },
+    "serpapi/google-ai-overview": {
+     "slug": "파고다어학원",
+     "name": "파고다어학원",
+     "rank": 1,
+     "pct": 56,
+     "mentions": 18,
+     "trials": 32
+    },
+    "serpapi/naver-ai-mode": {
+     "slug": "파고다어학원",
+     "name": "파고다어학원",
+     "rank": 1,
+     "pct": 41,
+     "mentions": 13,
+     "trials": 32
+    }
+   },
+   "duel": {
+    "slug": "education-language-best-general",
+    "text": "스페인어나 프랑스어 배우기 좋은 학원 추천해 줘",
+    "intent": "best",
+    "weeks_measured": 9,
+    "week_start": "2026-12-20",
+    "official_top": {
+     "name": "파고다어학원",
+     "slug": "파고다어학원"
+    },
+    "responses": [
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "status": "ok",
+      "excerpt": "서울 기준으로 찾을 수 있는 곳 위주로 정리했습니다. 다만 검색된 자료 대부분이 블로그 비교글이나 수강 후기 모음이고, 일부는 2021년 무렵 글이라 최신 가격과 운영 여부는 반드시 직접 확인하세요. 거주 지역을 알려주시면 더 좁혀 드릴 수 있습니다. 스페인어 - 펠리스 스페인어학원: 강남, 종로, 홍대에 지점이 있고 실시간 대면 수업을 제공합니다. 지점 교차 수업진행이 가능하다는 장점이 있습니다. - 미라…",
+      "entities": [
+       {
+        "name": "펠리스 스페인어학원",
+        "rank": 1
+       },
+       {
+        "name": "미라솔 스페인어학원",
+        "rank": 2
+       },
+       {
+        "name": "비바 스페인어학원",
+        "rank": 3
+       },
+       {
+        "name": "AmazingTalker",
+        "rank": 4
+       },
+       {
+        "name": "쎄비앙 프랑스어학원",
+        "rank": 5
+       },
+       {
+        "name": "르몽드어학원",
+        "rank": 6
+       },
+       {
+        "name": "신중성어학원",
+        "rank": 7
+       },
+       {
+        "name": "서울알리앙스프랑세즈",
+        "rank": 8
+       }
+      ],
+      "entities_total": 9,
+      "citations_total": 2,
+      "citation_domains": [
+       "amazingtalker.co.kr"
+      ],
+      "first_raw": [
+       "펠리스 스페인어학원"
+      ],
+      "first_slugs": [
+       "펠리스-스페인어학원"
+      ]
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "status": "ok",
+      "excerpt": "스페인어와 프랑스어는 명확한 전문 교육기관과 오랜 전통을 가진 학원들이 잘 잡혀 있는 편입니다. 목적(취미/회화 vs 공인 자격증 시험)과 선호하는 지역에 따라 선택하기 좋은 대표적인 학원들을 정리해 드립니다. 스페인어 학원 추천 1. 사라 스페인어 학원 (강남) * 특징: 기초 회화부터 DELE(스페인어 공인 자격증) 시험 대비까지 체계적인 커리큘럼을 갖춘 대표적인 스페인어 전문 학원입니다. * 추천 대상…",
+      "entities": [
+       {
+        "name": "사라스페인어",
+        "rank": 1
+       },
+       {
+        "name": "비바스페인어 (VIVA)",
+        "rank": 2
+       },
+       {
+        "name": "레알 스페인어학원 (Real Spanish)",
+        "rank": 3
+       },
+       {
+        "name": "신중성어학원",
+        "rank": 4
+       },
+       {
+        "name": "알리앙스 프랑세즈",
+        "rank": 5
+       },
+       {
+        "name": "쎄비앙 프랑스어학원",
+        "rank": 6
+       },
+       {
+        "name": "르몽드어학원",
+        "rank": 7
+       },
+       {
+        "name": "preply.com",
+        "rank": 8
+       }
+      ],
+      "entities_total": 9,
+      "citations_total": 8,
+      "citation_domains": [
+       "5viva.com",
+       "saraspanish.com",
+       "soomgo.com"
+      ],
+      "first_raw": [
+       "사라스페인어"
+      ],
+      "first_slugs": []
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "status": "ok",
+      "excerpt": "서울 기준으로 먼저 추천하면, 시험·체계적인 커리큘럼이면 공인 문화원, 시간표와 접근성이 중요하면 대형 어학원 쪽이 무난해요. 스페인어 - 주한 세르반테스 문화원(명동) — 스페인 정부의 공식 문화원으로, 입문부터 고급·회화·DELE 대비 과정까지 운영해요. 차근차근 배우거나 공인시험을 준비한다면 우선 살펴볼 만해요. - 파고다 신촌·종로 — 스페인어 강좌가 있고, 지점과 강사에 따라 수업 구성이 달라질 수…",
+      "entities": [
+       {
+        "name": "세르반테스 문화원",
+        "rank": 1
+       },
+       {
+        "name": "파고다어학원",
+        "rank": 2
+       },
+       {
+        "name": "주한 프랑스문화원 어학센터",
+        "rank": 3
+       },
+       {
+        "name": "서울 알리앙스 프랑세즈 강남센터",
+        "rank": 4
+       }
+      ],
+      "entities_total": 4,
+      "citations_total": 5,
+      "citation_domains": [
+       "kr.ambafrance-culture.org",
+       "pagoda21.com",
+       "seul.cervantes.es"
+      ],
+      "first_raw": [
+       "세르반테스 문화원"
+      ],
+      "first_slugs": []
+     },
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "status": "ok",
+      "excerpt": "스페인어와 프랑스어를 처음부터 체계적으로 배우고 싶다면 각 언어의 공식 문화원이나 대형 전문 어학원을 선택하는 것이 가장 후회 없는 출발점입니다. 학습 목적(자격증 취득, 원어민 회화, 유학 준비 등)과 거주 지역에 따라 최적의 학원이 달라집니다. 1. 스페인어 추천 학원 스페인어는 발음이 정직하고 진입장벽이 낮은 편이라, 단기간에 문법과 기초 회화를 잡는 코스가 인기가 많습니다. - 주한스페인문화원 - 추…",
+      "entities": [
+       {
+        "name": "세르반테스 문화원",
+        "rank": 1
+       },
+       {
+        "name": "알리앙스 프랑세즈",
+        "rank": 2
+       },
+       {
+        "name": "신중성어학원",
+        "rank": 3
+       },
+       {
+        "name": "펠리스 스페인어학원",
+        "rank": 4
+       }
+      ],
+      "entities_total": 4,
+      "citations_total": 2,
+      "citation_domains": [
+       "blog.naver.com",
+       "m.blog.naver.com"
+      ],
+      "first_raw": [
+       "세르반테스 문화원"
+      ],
+      "first_slugs": []
+     },
+     {
+      "model_id": "serpapi/naver-ai-mode",
+      "status": "ok",
+      "excerpt": "YBM어학원 신촌센터는 스페인어와 프랑스어 모두 기초부터 회화까지 배울 수 있고, 프랑스어는 DELF 시험 대비 과정도 있어요. 앤아버어학원은 대구에서 프랑스어 시험을 준비하기 좋고, 아나스페인어는 소규모 수업에서 스페인어 회화를 연습하기 좋아요. YBM어학원 신촌센터의 스페인어와 프랑스어 과정 스페인어는 알파벳과 발음부터 시작해 인사와 자기소개를 익히고, 기초 문법과 불규칙 동사를 배우는 과정이 있어요.…",
+      "entities": [
+       {
+        "name": "YBM어학원 신촌센터",
+        "rank": 1
+       },
+       {
+        "name": "앤아버어학원",
+        "rank": 2
+       },
+       {
+        "name": "아나스페인어",
+        "rank": 3
+       },
+       {
+        "name": "펠리스 스페인어학원",
+        "rank": 4
+       },
+       {
+        "name": "프랑스어쌤 이나",
+        "rank": 5
+       },
+       {
+        "name": "일산 대치에스학원",
+        "rank": 8
+       }
+      ],
+      "entities_total": 6,
+      "citations_total": 5,
+      "citation_domains": [
+       "blog.naver.com"
+      ],
+      "first_raw": [
+       "YBM어학원 신촌센터"
+      ],
+      "first_slugs": [
+       "ybm-어학원"
+      ]
+     },
+     {
+      "model_id": "serpapi/naver-ai-overview",
+      "status": "ok",
+      "excerpt": "스페인어와 프랑스어 학습을 위한 학원 및 튜터 정보는 온라인 플랫폼과 전문 교육 기관을 통해 다양하게 찾아볼 수 있습니다. 스페인어 및 프랑스어 학습 관련 정보 * 스페인어 전문 교육 기관으로는 펠리스 스페인어학원이 있으며, 회화, 문법, 시험 대비 등 다양한 강좌를 제공합니다. * 프랑스어 교육에 특화된 곳으로는 르몽드어학원이 있으며, 다양한 외국어 교육을 제공합니다. * 온라인 튜터링 플랫폼에서는 프랑스…",
+      "entities": [
+       {
+        "name": "펠리스 스페인어학원",
+        "rank": 1
+       },
+       {
+        "name": "르몽드어학원",
+        "rank": 2
+       },
+       {
+        "name": "preply.com",
+        "rank": 3
+       },
+       {
+        "name": "LMG 성인다개언어",
+        "rank": 4
+       }
+      ],
+      "entities_total": 4,
+      "citations_total": 5,
+      "citation_domains": [
+       "blog.naver.com",
+       "genrank.com"
+      ],
+      "first_raw": [
+       "펠리스 스페인어학원"
+      ],
+      "first_slugs": [
+       "펠리스-스페인어학원"
+      ]
+     }
+    ]
+   }
+  },
+  "software-education-languages": {
+   "key": "software-education-languages",
+   "name": "언어 학습 앱",
+   "name_en": "Language Learning Apps",
+   "brands": 200,
+   "questions_count": 7,
+   "official_top": {
+    "slug": "듀오링고",
+    "name": "듀오링고",
+    "score": 318.5,
+    "pct": 52
+   },
+   "rows": [
+    {
+     "rank": 1,
+     "prev": 1,
+     "previous_rank": 1,
+     "name": "듀오링고",
+     "slug": "듀오링고",
+     "score": 318.5,
+     "mentions": 87,
+     "trials": 168,
+     "pct": 52,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 12,
+       "trials": 28,
+       "pct": 43
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 18,
+       "trials": 28,
+       "pct": 64
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 17,
+       "trials": 28,
+       "pct": 61
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 13,
+       "trials": 28,
+       "pct": 46
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 16,
+       "trials": 28,
+       "pct": 57
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 11,
+       "trials": 28,
+       "pct": 39
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 2,
+     "prev": 2,
+     "previous_rank": 2,
+     "name": "Speak",
+     "slug": "speak",
+     "score": 164.58,
+     "mentions": 54,
+     "trials": 168,
+     "pct": 32,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 6,
+       "trials": 28,
+       "pct": 21
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 8,
+       "trials": 28,
+       "pct": 29
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 9,
+       "trials": 28,
+       "pct": 32
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 8,
+       "trials": 28,
+       "pct": 29
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 12,
+       "trials": 28,
+       "pct": 43
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 11,
+       "trials": 28,
+       "pct": 39
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 3,
+     "prev": 3,
+     "previous_rank": 3,
+     "name": "HelloTalk",
+     "slug": "hellotalk",
+     "score": 140.66,
+     "mentions": 55,
+     "trials": 168,
+     "pct": 33,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 7,
+       "trials": 28,
+       "pct": 25
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 8,
+       "trials": 28,
+       "pct": 29
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 11,
+       "trials": 28,
+       "pct": 39
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 14,
+       "trials": 28,
+       "pct": 50
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 12,
+       "trials": 28,
+       "pct": 43
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 28,
+       "pct": 11
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 4,
+     "prev": 4,
+     "previous_rank": 4,
+     "name": "Anki",
+     "slug": "anki-2",
+     "score": 104.23,
+     "mentions": 36,
+     "trials": 168,
+     "pct": 21,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 8,
+       "trials": 28,
+       "pct": 29
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 12,
+       "trials": 28,
+       "pct": 43
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 8,
+       "trials": 28,
+       "pct": 29
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 28,
+       "pct": 0
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 5,
+     "prev": 5,
+     "previous_rank": 5,
+     "name": "Busuu",
+     "slug": "busuu",
+     "score": 90.45,
+     "mentions": 27,
+     "trials": 168,
+     "pct": 16,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 6,
+       "trials": 28,
+       "pct": 21
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 9,
+       "trials": 28,
+       "pct": 32
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 3,
+       "trials": 28,
+       "pct": 11
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 6,
+       "trials": 28,
+       "pct": 21
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 1,
+       "trials": 28,
+       "pct": 4
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 6,
+     "prev": 6,
+     "previous_rank": 7,
+     "name": "링글",
+     "slug": "링글",
+     "score": 83.49,
+     "mentions": 32,
+     "trials": 168,
+     "pct": 19,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 1,
+       "trials": 28,
+       "pct": 4
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 7,
+       "trials": 28,
+       "pct": 25
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 10,
+       "trials": 28,
+       "pct": 36
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 6,
+       "trials": 28,
+       "pct": 21
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 7,
+     "prev": 7,
+     "previous_rank": 6,
+     "name": "캠블리",
+     "slug": "캠블리",
+     "score": 83.46,
+     "mentions": 28,
+     "trials": 168,
+     "pct": 17,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 0,
+       "trials": 28,
+       "pct": 0
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 8,
+       "trials": 28,
+       "pct": 29
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 9,
+       "trials": 28,
+       "pct": 32
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 28,
+       "pct": 11
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -1
+    },
+    {
+     "rank": 8,
+     "prev": 8,
+     "previous_rank": 8,
+     "name": "Duolingo ABC",
+     "slug": "duolingo-abc",
+     "score": 74.94,
+     "mentions": 21,
+     "trials": 168,
+     "pct": 12,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 3,
+       "trials": 28,
+       "pct": 11
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 9,
+     "prev": 9,
+     "previous_rank": 9,
+     "name": "Memrise",
+     "slug": "memrise-2",
+     "score": 70.37,
+     "mentions": 25,
+     "trials": 168,
+     "pct": 15,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 28,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 10,
+       "trials": 28,
+       "pct": 36
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 5,
+       "trials": 28,
+       "pct": 18
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 10,
+     "prev": 10,
+     "previous_rank": 11,
+     "name": "ELSA Speak",
+     "slug": "elsa-speak",
+     "score": 69.53,
+     "mentions": 30,
+     "trials": 168,
+     "pct": 18,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 28,
+       "pct": 4
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 8,
+       "trials": 28,
+       "pct": 29
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 7,
+       "trials": 28,
+       "pct": 25
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 6,
+       "trials": 28,
+       "pct": 21
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 11,
+     "prev": 11,
+     "previous_rank": 15,
+     "name": "링고키즈",
+     "slug": "링고키즈",
+     "score": 67.0,
+     "mentions": 18,
+     "trials": 168,
+     "pct": 11,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 3,
+       "trials": 28,
+       "pct": 11
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 1,
+       "trials": 28,
+       "pct": 4
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 4
+    },
+    {
+     "rank": 12,
+     "prev": 12,
+     "previous_rank": 10,
+     "name": "Lingodeer",
+     "slug": "lingodeer-2",
+     "score": 64.38,
+     "mentions": 17,
+     "trials": 168,
+     "pct": 10,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 3,
+       "trials": 28,
+       "pct": 11
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 28,
+       "pct": 0
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -2
+    },
+    {
+     "rank": 13,
+     "prev": 13,
+     "previous_rank": 16,
+     "name": "아이토키",
+     "slug": "아이토키",
+     "score": 63.59,
+     "mentions": 22,
+     "trials": 168,
+     "pct": 13,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 28,
+       "pct": 4
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 14,
+       "trials": 28,
+       "pct": 50
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 0,
+       "trials": 28,
+       "pct": 0
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 1,
+       "trials": 28,
+       "pct": 4
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 3
+    },
+    {
+     "rank": 14,
+     "prev": 14,
+     "previous_rank": 13,
+     "name": "Babbel",
+     "slug": "babbel-2",
+     "score": 62.8,
+     "mentions": 20,
+     "trials": 168,
+     "pct": 12,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 28,
+       "pct": 11
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 9,
+       "trials": 28,
+       "pct": 32
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 0,
+       "trials": 28,
+       "pct": 0
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -1
+    },
+    {
+     "rank": 15,
+     "prev": 15,
+     "previous_rank": 12,
+     "name": "산타",
+     "slug": "산타",
+     "score": 58.22,
+     "mentions": 14,
+     "trials": 168,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 1,
+       "trials": 28,
+       "pct": 4
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 3,
+       "trials": 28,
+       "pct": 11
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 4,
+       "trials": 28,
+       "pct": 14
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 2,
+       "trials": 28,
+       "pct": 7
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 28,
+       "pct": 0
+      }
+     },
+     "ai_first": 3,
+     "ai_top3": 5,
+     "prev_diff": -3
+    }
+   ],
+   "ai_first_counts": {
+    "산타": 3
+   },
+   "ai_first_raw": {
+    "산타": 2,
+    "해커스토익": 1,
+    "산타토익": 1,
+    "진토익": 1,
+    "해커스 토익 기출보카": 1
+   },
+   "ai_first_dist": [
+    [
+     "산타",
+     3
+    ]
+   ],
+   "model_top": {
+    "openai/gpt-6-luna": {
+     "slug": "듀오링고",
+     "name": "듀오링고",
+     "rank": 1,
+     "pct": 43,
+     "mentions": 12,
+     "trials": 28
+    },
+    "serpapi/naver-ai-overview": {
+     "slug": "듀오링고",
+     "name": "듀오링고",
+     "rank": 1,
+     "pct": 64,
+     "mentions": 18,
+     "trials": 28
+    },
+    "anthropic/claude-haiku-5.5": {
+     "slug": "듀오링고",
+     "name": "듀오링고",
+     "rank": 1,
+     "pct": 61,
+     "mentions": 17,
+     "trials": 28
+    },
+    "google/gemini-3.5-flash-lite": {
+     "slug": "hellotalk",
+     "name": "HelloTalk",
+     "rank": 3,
+     "pct": 50,
+     "mentions": 14,
+     "trials": 28
+    },
+    "serpapi/google-ai-overview": {
+     "slug": "듀오링고",
+     "name": "듀오링고",
+     "rank": 1,
+     "pct": 57,
+     "mentions": 16,
+     "trials": 28
+    },
+    "serpapi/naver-ai-mode": {
+     "slug": "듀오링고",
+     "name": "듀오링고",
+     "rank": 1,
+     "pct": 39,
+     "mentions": 11,
+     "trials": 28
+    }
+   },
+   "duel": {
+    "slug": "education-languages-best-general",
+    "text": "토익 공부 앱 추천해 줘",
+    "intent": "best",
+    "weeks_measured": 9,
+    "week_start": "2026-12-20",
+    "official_top": {
+     "name": "듀오링고",
+     "slug": "듀오링고"
+    },
+    "responses": [
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "status": "ok",
+      "excerpt": "토익 앱은 목적에 따라 고르는 게 좋습니다. 사용 목적별로 정리했어요. 1. 취약점을 골라주는 AI 학습: 산타 (AI 토익/토플) - 학습 데이터를 바탕으로 자주 틀리는 유형을 찾아 맞춤 문제와 강의를 주는 방식입니다. AI가 취약 유형을 골라주는 앱을 원하면 산타가 맞다고 볼 수 있어요. - 유료 앱입니다. 학습 기능 외에도 2026년 개정 토플 대비 기능이 추가됐다고 소개하고 있습니다(2026 개정 토…",
+      "entities": [
+       {
+        "name": "산타",
+        "rank": 1
+       },
+       {
+        "name": "해커스토익",
+        "rank": 2
+       },
+       {
+        "name": "ETS TOEIC 앱",
+        "rank": 3
+       },
+       {
+        "name": "YBM 픽토 (Pickto)",
+        "rank": 4
+       },
+       {
+        "name": "English AIdol",
+        "rank": 5
+       },
+       {
+        "name": "해커스 토익 기출보카",
+        "rank": 8
+       },
+       {
+        "name": "Voca: TOEIC Vocabulary 2026",
+        "rank": 9
+       },
+       {
+        "name": "TOEIC Pal",
+        "rank": 10
+       }
+      ],
+      "entities_total": 8,
+      "citations_total": 3,
+      "citation_domains": [
+       "apps.apple.com",
+       "gflix.kr",
+       "speakgain.com"
+      ],
+      "first_raw": [
+       "산타"
+      ],
+      "first_slugs": [
+       "산타"
+      ]
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "status": "ok",
+      "excerpt": "토익 공부 목적과 스타일에 따라 유용한 앱들이 다릅니다. 현재 가장 많이 쓰이고 평이 좋은 토익 공부 앱들을 카테고리별로 추천해 드립니다. 1. AI 맞춤 학습 및 문제 풀이 (종합 독학용) * 산타 (SANTA) * 특징: AI 기반의 대표적인 토익 학습 앱으로, 짧은 진단 테스트를 통해 현재 점수를 예측하고 취약점을 분석해 줍니다. * 추천 이유: 내가 틀릴 확률이 높은 문제나 꼭 필요한 파트의 문제를…",
+      "entities": [
+       {
+        "name": "산타",
+        "rank": 1
+       },
+       {
+        "name": "오르조",
+        "rank": 2
+       },
+       {
+        "name": "말해보카",
+        "rank": 3
+       },
+       {
+        "name": "해커스 토익 기출보카",
+        "rank": 4
+       },
+       {
+        "name": "Tomaru (플래시카드 앱)",
+        "rank": 5
+       },
+       {
+        "name": "해커스토익",
+        "rank": 6
+       },
+       {
+        "name": "YBM ETS 토익 기출",
+        "rank": 7
+       }
+      ],
+      "entities_total": 7,
+      "citations_total": 4,
+      "citation_domains": [
+       "englishaidol.com",
+       "orzo.kr",
+       "play.google.com"
+      ],
+      "first_raw": [
+       "산타"
+      ],
+      "first_slugs": [
+       "산타"
+      ]
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "status": "ok",
+      "excerpt": "토익 앱은 목표와 공부 스타일에 따라 고르면 좋아요. - 무료 자료를 폭넓게 쓰고 싶다면 — 해커스토익 매일 LC·RC 문제와 단어, 무료 강의, 시험 후 정답·해설 등을 제공해요. 입문부터 실전까지 자료가 다양해서 독학용 기본 앱으로 추천해요. - 내 약점에 맞춰 빠르게 풀고 싶다면 — 산타 진단 테스트와 학습 기록을 바탕으로 맞춤 문제·강의를 추천하는 방식이에요. 다만 유료 기능이 있으니 무료로 먼저 써…",
+      "entities": [
+       {
+        "name": "해커스토익",
+        "rank": 1
+       },
+       {
+        "name": "산타",
+        "rank": 3
+       },
+       {
+        "name": "ETS 토익기출 수험서 앱",
+        "rank": 5
+       },
+       {
+        "name": "ETS 토익기출보카",
+        "rank": 7
+       }
+      ],
+      "entities_total": 4,
+      "citations_total": 3,
+      "citation_domains": [
+       "play.google.com",
+       "ybmbooks.com"
+      ],
+      "first_raw": [
+       "해커스토익"
+      ],
+      "first_slugs": []
+     },
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "status": "ok",
+      "excerpt": "토익 공부 앱은 산타토익 목적별 추천 앱 - : 무료 진단 테스트와 문제 풀이로 현재 점수대를 파악하기 좋고, 독학용 루틴의 출발점으로 자주 쓰여요. - : 모의고사나 보유 교재 풀이 결과를 바탕으로 취약 파트를 분석해 주는 쪽에 강점이 있어요. - : 이동 시간에 단어 암기나 발음 확인을 틈틈이 하기 편해요. - 전자책·모의고사 연계 앱(예: 파고다·미북스토어 계열): 교재와 해설 강의를 한곳에서 묶어 보…",
+      "entities": [
+       {
+        "name": "산타토익",
+        "rank": 1
+       },
+       {
+        "name": "파고다어학원",
+        "rank": 2
+       },
+       {
+        "name": "미북스토어",
+        "rank": 3
+       },
+       {
+        "name": "ETS 공식 기출문제집",
+        "rank": 4
+       }
+      ],
+      "entities_total": 4,
+      "citations_total": 6,
+      "citation_domains": [
+       "blog.naver.com",
+       "cafe.daum.net"
+      ],
+      "first_raw": [
+       "산타토익"
+      ],
+      "first_slugs": [
+       "산타"
+      ]
+     },
+     {
+      "model_id": "serpapi/naver-ai-mode",
+      "status": "ok",
+      "excerpt": "진토익은 모바일 웹에서 전 영역 문제를 풀고 오답을 복습할 수 있어 가볍게 시작하기 좋아요. 산타토익은 AI가 취약점을 분석하고 학습 코스를 추천하지만, 이용료가 높은 편입니다. 황소보카는 토익 단어와 독해를 함께 공부하기 좋고, 프리미엄은 월 1,000원으로 안내돼 있어요. 진토익: 가볍고 저렴한 전 범위 문제 풀이 별도 앱을 설치하지 않고 모바일 웹에서 바로 열 수 있어요. Part 1부터 Part 7까…",
+      "entities": [
+       {
+        "name": "진토익",
+        "rank": 1
+       },
+       {
+        "name": "산타토익",
+        "rank": 2
+       },
+       {
+        "name": "황소보카",
+        "rank": 3
+       }
+      ],
+      "entities_total": 3,
+      "citations_total": 4,
+      "citation_domains": [
+       "blog.naver.com",
+       "community.linkareer.com"
+      ],
+      "first_raw": [
+       "진토익"
+      ],
+      "first_slugs": []
+     },
+     {
+      "model_id": "serpapi/naver-ai-overview",
+      "status": "ok",
+      "excerpt": "토익 공부에 도움이 되는 앱으로는 단어 암기 기능이 특화된 앱부터 AI를 활용한 맞춤 학습, 혹은 말하기 연습을 병행하는 서비스까지 다양하게 추천될 수 있습니다. 토익 단어 암기 앱 추천 토익 단어 암기 앱을 고를 때는 단어 출처, 발음 제공 여부, 테스트 기능, 그리고 무료 사용 범위를 고려하는 것이 중요합니다. * 해커스토익 기출보카는 교재 어휘를 기반으로 보카게임, 단어카드, 복습게임 기능을 제공하며,…",
+      "entities": [
+       {
+        "name": "해커스 토익 기출보카",
+        "rank": 1
+       },
+       {
+        "name": "시원스쿨랩 토익 기출 보카",
+        "rank": 2
+       },
+       {
+        "name": "스파르타보카",
+        "rank": 3
+       },
+       {
+        "name": "꼬박꼬박 단어장",
+        "rank": 4
+       },
+       {
+        "name": "산타",
+        "rank": 5
+       },
+       {
+        "name": "Fluently",
+        "rank": 6
+       },
+       {
+        "name": "해커스 빅플 (Bigple)",
+        "rank": 7
+       }
+      ],
+      "entities_total": 7,
+      "citations_total": 9,
+      "citation_domains": [
+       "blog.naver.com",
+       "cafe.naver.com"
+      ],
+      "first_raw": [
+       "해커스 토익 기출보카"
+      ],
+      "first_slugs": []
+     }
+    ]
+   }
+  },
+  "services-education-coding": {
+   "key": "services-education-coding",
+   "name": "코딩 부트캠프",
+   "name_en": "Coding Bootcamps",
+   "brands": 206,
+   "questions_count": 8,
+   "official_top": {
+    "slug": "삼성청년sw아카데미",
+    "name": "삼성청년SW아카데미",
+    "score": 264.5,
+    "pct": 43
+   },
+   "rows": [
+    {
+     "rank": 1,
+     "prev": 1,
+     "previous_rank": 1,
+     "name": "삼성청년SW아카데미",
+     "slug": "삼성청년sw아카데미",
+     "score": 264.5,
+     "mentions": 82,
+     "trials": 192,
+     "pct": 43,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 12,
+       "trials": 32,
+       "pct": 38
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 7,
+       "trials": 32,
+       "pct": 22
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 7,
+       "trials": 32,
+       "pct": 22
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 26,
+       "trials": 32,
+       "pct": 81
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 18,
+       "trials": 32,
+       "pct": 56
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 12,
+       "trials": 32,
+       "pct": 38
+      }
+     },
+     "ai_first": 4,
+     "ai_top3": 5,
+     "prev_diff": 0
+    },
+    {
+     "rank": 2,
+     "prev": 2,
+     "previous_rank": 2,
+     "name": "코드잇 스프린트",
+     "slug": "코드잇-스프린트",
+     "score": 216.66,
+     "mentions": 78,
+     "trials": 192,
+     "pct": 41,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 16,
+       "trials": 32,
+       "pct": 50
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 17,
+       "trials": 32,
+       "pct": 53
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 18,
+       "trials": 32,
+       "pct": 56
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 15,
+       "trials": 32,
+       "pct": 47
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 3,
+     "prev": 3,
+     "previous_rank": 4,
+     "name": "내일배움캠프",
+     "slug": "내일배움캠프",
+     "score": 204.88,
+     "mentions": 83,
+     "trials": 192,
+     "pct": 43,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 10,
+       "trials": 32,
+       "pct": 31
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 15,
+       "trials": 32,
+       "pct": 47
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 27,
+       "trials": 32,
+       "pct": 84
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 16,
+       "trials": 32,
+       "pct": 50
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 15,
+       "trials": 32,
+       "pct": 47
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 4,
+     "prev": 4,
+     "previous_rank": 3,
+     "name": "프로그래머스 데브코스",
+     "slug": "프로그래머스-데브코스",
+     "score": 202.91,
+     "mentions": 73,
+     "trials": 192,
+     "pct": 38,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 8,
+       "trials": 32,
+       "pct": 25
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 17,
+       "trials": 32,
+       "pct": 53
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 23,
+       "trials": 32,
+       "pct": 72
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 15,
+       "trials": 32,
+       "pct": 47
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -1
+    },
+    {
+     "rank": 5,
+     "prev": 5,
+     "previous_rank": 5,
+     "name": "우아한테크코스",
+     "slug": "우아한테크코스",
+     "score": 199.45,
+     "mentions": 71,
+     "trials": 192,
+     "pct": 37,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 9,
+       "trials": 32,
+       "pct": 28
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 21,
+       "trials": 32,
+       "pct": 66
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 18,
+       "trials": 32,
+       "pct": 56
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 12,
+       "trials": 32,
+       "pct": 38
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 3,
+     "prev_diff": 0
+    },
+    {
+     "rank": 6,
+     "prev": 6,
+     "previous_rank": 7,
+     "name": "네이버 부스트캠프",
+     "slug": "네이버-부스트캠프",
+     "score": 114.52,
+     "mentions": 50,
+     "trials": 192,
+     "pct": 26,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 17,
+       "trials": 32,
+       "pct": 53
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 14,
+       "trials": 32,
+       "pct": 44
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 10,
+       "trials": 32,
+       "pct": 31
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 3,
+     "prev_diff": 1
+    },
+    {
+     "rank": 7,
+     "prev": 7,
+     "previous_rank": 8,
+     "name": "카카오테크 부트캠프",
+     "slug": "카카오테크-부트캠프",
+     "score": 102.24,
+     "mentions": 47,
+     "trials": 192,
+     "pct": 24,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 20,
+       "trials": 32,
+       "pct": 62
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 14,
+       "trials": 32,
+       "pct": 44
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 1
+    },
+    {
+     "rank": 8,
+     "prev": 8,
+     "previous_rank": 6,
+     "name": "K-Digital Training",
+     "slug": "k-digital-training",
+     "score": 86.02,
+     "mentions": 25,
+     "trials": 192,
+     "pct": 13,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -2
+    },
+    {
+     "rank": 9,
+     "prev": 9,
+     "previous_rank": 9,
+     "name": "멋쟁이사자처럼",
+     "slug": "멋쟁이사자처럼",
+     "score": 73.41,
+     "mentions": 29,
+     "trials": 192,
+     "pct": 15,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 12,
+       "trials": 32,
+       "pct": 38
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 8,
+       "trials": 32,
+       "pct": 25
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    },
+    {
+     "rank": 10,
+     "prev": 10,
+     "previous_rank": 16,
+     "name": "내일배움카드",
+     "slug": "내일배움카드",
+     "score": 61.35,
+     "mentions": 21,
+     "trials": 192,
+     "pct": 11,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 5,
+       "trials": 32,
+       "pct": 16
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 6
+    },
+    {
+     "rank": 11,
+     "prev": 11,
+     "previous_rank": 12,
+     "name": "App Academy",
+     "slug": "app-academy",
+     "score": 52.24,
+     "mentions": 15,
+     "trials": 192,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 11,
+       "trials": 32,
+       "pct": 34
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      }
+     },
+     "ai_first": 1,
+     "ai_top3": 1,
+     "prev_diff": 1
+    },
+    {
+     "rank": 12,
+     "prev": 12,
+     "previous_rank": 10,
+     "name": "freeCodeCamp",
+     "slug": "freecodecamp-2",
+     "score": 48.35,
+     "mentions": 16,
+     "trials": 192,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 10,
+       "trials": 32,
+       "pct": 31
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": -2
+    },
+    {
+     "rank": 13,
+     "prev": 13,
+     "previous_rank": 13,
+     "name": "Springboard",
+     "slug": "springboard",
+     "score": 45.76,
+     "mentions": 14,
+     "trials": 192,
+     "pct": 7,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 14,
+       "trials": 32,
+       "pct": 44
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 1,
+     "prev_diff": 0
+    },
+    {
+     "rank": 14,
+     "prev": 14,
+     "previous_rank": 17,
+     "name": "항해99",
+     "slug": "항해99",
+     "score": 44.45,
+     "mentions": 16,
+     "trials": 192,
+     "pct": 8,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 6,
+       "trials": 32,
+       "pct": 19
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 4,
+       "trials": 32,
+       "pct": 12
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 2,
+       "trials": 32,
+       "pct": 6
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 3
+    },
+    {
+     "rank": 15,
+     "prev": 15,
+     "previous_rank": 15,
+     "name": "The Odin Project",
+     "slug": "the-odin-project",
+     "score": 40.42,
+     "mentions": 14,
+     "trials": 192,
+     "pct": 7,
+     "models": {
+      "openai/gpt-6-luna": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-overview": {
+       "mentions": 3,
+       "trials": 32,
+       "pct": 9
+      },
+      "anthropic/claude-haiku-5.5": {
+       "mentions": 10,
+       "trials": 32,
+       "pct": 31
+      },
+      "google/gemini-3.5-flash-lite": {
+       "mentions": 1,
+       "trials": 32,
+       "pct": 3
+      },
+      "serpapi/google-ai-overview": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      },
+      "serpapi/naver-ai-mode": {
+       "mentions": 0,
+       "trials": 32,
+       "pct": 0
+      }
+     },
+     "ai_first": 0,
+     "ai_top3": 0,
+     "prev_diff": 0
+    }
+   ],
+   "ai_first_counts": {
+    "삼성청년sw아카데미": 4,
+    "app-academy": 1
+   },
+   "ai_first_raw": {
+    "삼성청년SW아카데미": 4,
+    "App Academy": 1,
+    "SW마에스트로": 1
+   },
+   "ai_first_dist": [
+    [
+     "삼성청년sw아카데미",
+     4
+    ],
+    [
+     "app-academy",
+     1
+    ]
+   ],
+   "model_top": {
+    "openai/gpt-6-luna": {
+     "slug": "삼성청년sw아카데미",
+     "name": "삼성청년SW아카데미",
+     "rank": 1,
+     "pct": 38,
+     "mentions": 12,
+     "trials": 32
+    },
+    "serpapi/naver-ai-overview": {
+     "slug": "내일배움캠프",
+     "name": "내일배움캠프",
+     "rank": 3,
+     "pct": 31,
+     "mentions": 10,
+     "trials": 32
+    },
+    "anthropic/claude-haiku-5.5": {
+     "slug": "프로그래머스-데브코스",
+     "name": "프로그래머스 데브코스",
+     "rank": 4,
+     "pct": 53,
+     "mentions": 17,
+     "trials": 32
+    },
+    "google/gemini-3.5-flash-lite": {
+     "slug": "내일배움캠프",
+     "name": "내일배움캠프",
+     "rank": 3,
+     "pct": 84,
+     "mentions": 27,
+     "trials": 32
+    },
+    "serpapi/google-ai-overview": {
+     "slug": "삼성청년sw아카데미",
+     "name": "삼성청년SW아카데미",
+     "rank": 1,
+     "pct": 56,
+     "mentions": 18,
+     "trials": 32
+    },
+    "serpapi/naver-ai-mode": {
+     "slug": "코드잇-스프린트",
+     "name": "코드잇 스프린트",
+     "rank": 2,
+     "pct": 47,
+     "mentions": 15,
+     "trials": 32
+    }
+   },
+   "duel": {
+    "slug": "education-coding-best-general",
+    "text": "코딩 부트캠프 순위 알려줘",
+    "intent": "best",
+    "weeks_measured": 9,
+    "week_start": "2026-12-20",
+    "official_top": {
+     "name": "삼성청년SW아카데미",
+     "slug": "삼성청년sw아카데미"
+    },
+    "responses": [
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "status": "ok",
+      "excerpt": "2026년 기준으로 공식 순위는 없고, 조사 기관마다 순위가 다릅니다. 찾은 자료는 대부분 미국 부트캠프 중심이라 한국에서 듣는 곳은 거의 없습니다. 아래는 여러 자료에 공통으로 등장한 곳들입니다. 여러 자료에서 상위권으로 꼽힌 곳 - App Academy: 한 자료는 85% 이상의 취업률, 취업 후에 수강료를 내는 방식(deferred tuition)을 근거로 1위에 올렸습니다. 다른 자료에서는 취업률이…",
+      "entities": [
+       {
+        "name": "App Academy",
+        "rank": 1
+       },
+       {
+        "name": "Hack Reactor",
+        "rank": 2
+       },
+       {
+        "name": "Springboard",
+        "rank": 3
+       },
+       {
+        "name": "General Assembly",
+        "rank": 4
+       },
+       {
+        "name": "Nucamp",
+        "rank": 5
+       },
+       {
+        "name": "Flatiron School",
+        "rank": 6
+       },
+       {
+        "name": "Codesmith",
+        "rank": 7
+       },
+       {
+        "name": "Tech Elevator",
+        "rank": 8
+       }
+      ],
+      "entities_total": 12,
+      "citations_total": 5,
+      "citation_domains": [
+       "classesplace.com",
+       "hakia.com",
+       "radcity.net"
+      ],
+      "first_raw": [
+       "App Academy"
+      ],
+      "first_slugs": [
+       "app-academy"
+      ]
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "status": "ok",
+      "excerpt": "코딩 부트캠프는 객관적인 공식 순위가 존재하기는 어렵지만, 업계(개발자 커뮤니티, 취업률, 지원 혜택, 기업 선호도 등)에서 통용되는 티어(Tier)별 분류와 대표적인 부트캠프를 정리해 드릴 수 있습니다. 국비 지원 여부, 교육 기간, 선발 난이도에 따라 본인에게 맞는 곳을 찾는 것이 가장 중요합니다. 1. 최상위권 (S급) — 무상 지원 + 높은 경쟁률 + 강력한 혜택 개발자 커뮤니티 및 현직자들 사이에서…",
+      "entities": [
+       {
+        "name": "삼성청년SW아카데미",
+        "rank": 1
+       },
+       {
+        "name": "우아한테크코스",
+        "rank": 2
+       },
+       {
+        "name": "SW마에스트로",
+        "rank": 3
+       },
+       {
+        "name": "네이버 부스트캠프",
+        "rank": 4
+       },
+       {
+        "name": "카카오테크 부트캠프",
+        "rank": 5
+       },
+       {
+        "name": "프로그래머스 데브코스",
+        "rank": 6
+       },
+       {
+        "name": "스파르타코딩클럽",
+        "rank": 7
+       },
+       {
+        "name": "내일배움캠프",
+        "rank": 8
+       }
+      ],
+      "entities_total": 13,
+      "citations_total": 6,
+      "citation_domains": [
+       "community.linkareer.com",
+       "teca-official.co.kr",
+       "youtube.com"
+      ],
+      "first_raw": [
+       "삼성청년SW아카데미"
+      ],
+      "first_slugs": [
+       "삼성청년sw아카데미"
+      ]
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "status": "ok",
+      "excerpt": "한국 기준으로 보면 공식적인 단일 순위는 없어요. 아래는 교육 몰입도·브랜드 인지도·취업 지원·성과 공개 여부를 함께 고려한 참고 순위입니다. 순위 · 부트캠프 · 이런 경우 추천 1 · 삼성청년SW·AI아카데미(SSAFY) · 전공과 무관하게 장기간 탄탄히 배우고 취업 지원도 받고 싶을 때. 1년 과정이며, 삼성 측은 13기까지 수료생 중 약 85%가 취업했다고 공개했습니다. 단, 지원 자격과 선발 전형을…",
+      "entities": [
+       {
+        "name": "삼성청년SW아카데미",
+        "rank": 1
+       },
+       {
+        "name": "우아한테크코스",
+        "rank": 2
+       },
+       {
+        "name": "네이버 부스트캠프",
+        "rank": 3
+       },
+       {
+        "name": "카카오테크 부트캠프",
+        "rank": 4
+       },
+       {
+        "name": "프로그래머스 데브코스",
+        "rank": 5
+       }
+      ],
+      "entities_total": 5,
+      "citations_total": 6,
+      "citation_domains": [
+       "boostcamp.connect.or.kr",
+       "news.samsung.com",
+       "woowacourse.io"
+      ],
+      "first_raw": [
+       "삼성청년SW아카데미"
+      ],
+      "first_slugs": [
+       "삼성청년sw아카데미"
+      ]
+     },
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "status": "ok",
+      "excerpt": "국내 코딩 부트캠프는 공식 기관이 매긴 절대 순위가 아니라 선발 난이도, 현직 멘토링·코드 리뷰, 지원금, 채용 연계성을 기준으로 커뮤니티와 취업 시장에서 티어(Tier)가 나뉘는 편 이에요. 1. 최상위권(S티어급 · 선발형/기업·정부 연계) - SW 마에스트로: 과기정통부 주관 멘토링·프로젝트 중심 과정으로, 장학금·장비·프로젝트 지원이 크고 코딩 테스트 허들이 높은 편이에요. - 우아한테크코스: 우아한…",
+      "entities": [
+       {
+        "name": "SW마에스트로",
+        "rank": 1
+       },
+       {
+        "name": "우아한테크코스",
+        "rank": 2
+       },
+       {
+        "name": "삼성청년SW아카데미",
+        "rank": 3
+       },
+       {
+        "name": "네이버 부스트캠프",
+        "rank": 4
+       },
+       {
+        "name": "카카오테크 부트캠프",
+        "rank": 5
+       },
+       {
+        "name": "Apple Developer Academy (애플 디벨로퍼 아카데미)",
+        "rank": 6
+       },
+       {
+        "name": "프로그래머스 데브코스",
+        "rank": 7
+       },
+       {
+        "name": "코드잇 스프린트",
+        "rank": 8
+       }
+      ],
+      "entities_total": 10,
+      "citations_total": 10,
+      "citation_domains": [
+       "community.linkareer.com",
+       "teca-official.co.kr",
+       "youtube.com"
+      ],
+      "first_raw": [
+       "SW마에스트로"
+      ],
+      "first_slugs": []
+     },
+     {
+      "model_id": "serpapi/naver-ai-mode",
+      "status": "ok",
+      "excerpt": "2026년 12월 14일 주차의 AI 추천 브랜드 순위는 1위 삼성청년SW아카데미(SSAFY), 2위 네이버 부스트캠프, 3위 패스트캠퍼스입니다. 이 순위는 네 가지 AI 엔진의 추천을 집계한 결과로, 교육 품질이나 취업률을 직접 비교한 순위는 아니에요. 유형별 부트캠프 특징과 비교 기업 연계형·정부 지원 과정은 SSAFY, 우아한테크코스, 네이버 부스트캠프가 대표적입니다. 전액 무료로 운영되며, 서류 전형…",
+      "entities": [
+       {
+        "name": "삼성청년SW아카데미",
+        "rank": 1
+       },
+       {
+        "name": "네이버 부스트캠프",
+        "rank": 2
+       },
+       {
+        "name": "패스트캠퍼스",
+        "rank": 3
+       },
+       {
+        "name": "스파르타코딩클럽",
+        "rank": 4
+       },
+       {
+        "name": "우아한테크코스",
+        "rank": 5
+       }
+      ],
+      "entities_total": 5,
+      "citations_total": 3,
+      "citation_domains": [
+       "blog.naver.com",
+       "geodoctor.io"
+      ],
+      "first_raw": [
+       "삼성청년SW아카데미"
+      ],
+      "first_slugs": [
+       "삼성청년sw아카데미"
+      ]
+     },
+     {
+      "model_id": "serpapi/naver-ai-overview",
+      "status": "ok",
+      "excerpt": "코딩 부트캠프의 순위는 평가 기준과 시점에 따라 다양하게 나타나며, 일부 플랫폼에서는 특정 시점의 순위를 제공하고 있습니다. 코딩 부트캠프 순위 및 특징 * GenRank.com에 따르면, Hack Reactor는 2026년 11월 29일 기준으로 코딩 부트캠프 카테고리에서 26위를 기록했습니다. * App Academy는 2026년 11월 29일 기준 코딩 부트캠프 카테고리에서 19위를 차지했으며, 수료…",
+      "entities": [
+       {
+        "name": "삼성청년SW아카데미",
+        "rank": 1
+       },
+       {
+        "name": "네이버 부스트캠프",
+        "rank": 2
+       },
+       {
+        "name": "크래프톤 정글",
+        "rank": 3
+       },
+       {
+        "name": "App Academy",
+        "rank": 19
+       },
+       {
+        "name": "Hack Reactor",
+        "rank": 26
+       }
+      ],
+      "entities_total": 5,
+      "citations_total": 6,
+      "citation_domains": [
+       "genrank.com",
+       "geodoctor.io"
+      ],
+      "first_raw": [
+       "삼성청년SW아카데미"
+      ],
+      "first_slugs": [
+       "삼성청년sw아카데미"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "exams": [
+  {
+   "slug": "jeongbogisa",
+   "name": "정보처리기사",
+   "group_key": "tech",
+   "date_status": "공고 확정",
+   "recommended_hours": 90,
+   "recommended_basis": "필기·실기(필답) 2단계 — 입문자 기준 90시간(이 도구 가정)",
+   "source_name": "2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27)",
+   "source_url": "https://www.q-net.or.kr/man004.do?ARTL_SEQ=5283125&BOARD_ID=Q001&gSite=Q&id=man00402s01",
+   "checked_at": "2026-12-23",
+   "rounds": [
+    {
+     "label": "2027년 1회",
+     "reg_start": "2027-01-18",
+     "reg_end": "2027-01-21",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-02-12",
+     "exam_end": "2027-03-02",
+     "exam_time": "기간 중 선택(CBT)",
+     "result_date": "2027-03-10",
+     "second": {
+      "label": "실기",
+      "reg_start": "2027-03-22",
+      "reg_end": "2027-03-25",
+      "exam_date": "2027-04-18",
+      "result_date": "2027-06-11"
+     }
+    },
+    {
+     "label": "2027년 2회",
+     "reg_start": "2027-04-12",
+     "reg_end": "2027-04-15",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-05-07",
+     "exam_end": "2027-05-26",
+     "exam_time": "기간 중 선택(CBT)",
+     "result_date": "2027-06-02",
+     "second": {
+      "label": "실기",
+      "reg_start": "2027-06-15",
+      "reg_end": "2027-06-18",
+      "exam_date": "2027-07-10",
+      "result_date": "2027-09-10"
+     }
+    },
+    {
+     "label": "2027년 3회",
+     "reg_start": "2027-07-20",
+     "reg_end": "2027-07-23",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-08-13",
+     "exam_end": "2027-09-01",
+     "exam_time": "기간 중 선택(CBT)",
+     "result_date": "2027-09-08",
+     "second": {
+      "label": "실기",
+      "reg_start": "2027-09-21",
+      "reg_end": "2027-09-24",
+      "exam_date": "2027-11-06",
+      "result_date": "2027-12-31"
+     }
+    }
+   ],
+   "ref_2026": [],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 1,
+     "score": 181.71,
+     "pct": 40,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "에듀윌 IT자격증 페이지에서 정보처리기사 필기+실기 과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "해커스자격증",
+     "name": "해커스자격증",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 13,
+     "score": 32.99,
+     "pct": 8,
+     "ai_first": 0,
+     "ai_top3": 0,
+     "ai_first_out_of": 6,
+     "verified": "해커스자격증 시험정보 페이지 제목에 정보처리기사 포함 확인(2026-12-23)"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "next",
+     "label": "다음 회차",
+     "reason": "확보 51h < 권장 90h — 39h 부족",
+     "days": 51,
+     "reg_days": 29,
+     "avail": 51,
+     "req": 90,
+     "ratio": 0.567,
+     "deadline_days": 29,
+     "short": 39
+    },
+    "2": {
+     "badge": "warn",
+     "label": "주의",
+     "reason": "확보 102h ≥ 권장 90h이지만 여유 20% 미만(113%)",
+     "days": 51,
+     "reg_days": 29,
+     "avail": 102,
+     "req": 90,
+     "ratio": 1.133,
+     "deadline_days": 29,
+     "short": 0
+    },
+    "4": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 204h ≥ 권장 90h×1.2(108h) · 접수 마감 D-29",
+     "days": 51,
+     "reg_days": 29,
+     "avail": 204,
+     "req": 90,
+     "ratio": 2.267,
+     "deadline_days": 29,
+     "short": 0
+    },
+    "6": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 306h ≥ 권장 90h×1.2(108h) · 접수 마감 D-29",
+     "days": 51,
+     "reg_days": 29,
+     "avail": 306,
+     "req": 90,
+     "ratio": 3.4,
+     "deadline_days": 29,
+     "short": 0
+    }
+   }
+  },
+  {
+   "slug": "gongmuwon-9",
+   "name": "9급 공무원",
+   "group_key": "gov",
+   "date_status": "공고 확정",
+   "recommended_hours": 180,
+   "recommended_basis": "필기(국어 + 선택 2과목) + 면접 — 입문자 기준 180시간(이 도구 가정)",
+   "source_name": "2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호, 2026-11-05)",
+   "source_url": "https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&cntId=1134&mode=view&pageIdx=1",
+   "checked_at": "2026-12-23",
+   "rounds": [
+    {
+     "label": "2027년 국가직 9급",
+     "reg_start": "2027-01-25",
+     "reg_end": "2027-01-29",
+     "reg_time": "09:00~18:00",
+     "exam_date": "2027-03-27",
+     "exam_end": "2027-03-27",
+     "exam_time": "필기",
+     "result_date": "2027-04-30",
+     "second": {
+      "label": "면접",
+      "reg_start": null,
+      "reg_end": null,
+      "exam_date": "2027-05-27",
+      "exam_end": "2027-06-01",
+      "result_date": "2027-06-16"
+     }
+    }
+   ],
+   "ref_2026": [],
+   "prep": [
+    {
+     "slug": "공단기",
+     "name": "공단기",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 3,
+     "score": 108.37,
+     "pct": 20,
+     "ai_first": 6,
+     "ai_top3": 6,
+     "ai_first_out_of": 6,
+     "verified": "'9급 공무원 학원 어디가 유명해?' 질문에서 6개 AI 전원(6/6)이 1순위로 꼽음"
+    },
+    {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 1,
+     "score": 181.71,
+     "pct": 40,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "GenRank '공무원 및 자격증 학원' 공식 1위"
+    },
+    {
+     "slug": "박문각",
+     "name": "박문각",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 2,
+     "score": 149.61,
+     "pct": 35,
+     "ai_first": 0,
+     "ai_top3": 2,
+     "ai_first_out_of": 6,
+     "verified": "GenRank '공무원 및 자격증 학원' 공식 2위, 6개 AI 중 2곳이 상위 3위 안에 꼽음"
+    },
+    {
+     "slug": "해커스공무원",
+     "name": "해커스공무원",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 7,
+     "score": 65.0,
+     "pct": 15,
+     "ai_first": 0,
+     "ai_top3": 4,
+     "ai_first_out_of": 6,
+     "verified": "'9급 공무원 학원' 질문에서 6개 AI 중 4곳이 상위 3위 안에 꼽음"
+    },
+    {
+     "slug": "메가공무원",
+     "name": "메가공무원",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 8,
+     "score": 58.75,
+     "pct": 15,
+     "ai_first": 0,
+     "ai_top3": 4,
+     "ai_first_out_of": 6,
+     "verified": "'9급 공무원 학원' 질문에서 6개 AI 중 4곳이 상위 3위 안에 꼽음"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "next",
+     "label": "다음 회차",
+     "reason": "확보 94h < 권장 180h — 86h 부족",
+     "days": 94,
+     "reg_days": 37,
+     "avail": 94,
+     "req": 180,
+     "ratio": 0.522,
+     "deadline_days": 37,
+     "short": 86
+    },
+    "2": {
+     "badge": "warn",
+     "label": "주의",
+     "reason": "확보 188h ≥ 권장 180h이지만 여유 20% 미만(104%)",
+     "days": 94,
+     "reg_days": 37,
+     "avail": 188,
+     "req": 180,
+     "ratio": 1.044,
+     "deadline_days": 37,
+     "short": 0
+    },
+    "4": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 376h ≥ 권장 180h×1.2(216h) · 접수 마감 D-37",
+     "days": 94,
+     "reg_days": 37,
+     "avail": 376,
+     "req": 180,
+     "ratio": 2.089,
+     "deadline_days": 37,
+     "short": 0
+    },
+    "6": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 564h ≥ 권장 180h×1.2(216h) · 접수 마감 D-37",
+     "days": 94,
+     "reg_days": 37,
+     "avail": 564,
+     "req": 180,
+     "ratio": 3.133,
+     "deadline_days": 37,
+     "short": 0
+    }
+   }
+  },
+  {
+   "slug": "hanguksa",
+   "name": "한국사능력검정시험(심화)",
+   "group_key": "gov",
+   "date_status": "공고 확정",
+   "recommended_hours": 60,
+   "recommended_basis": "심화 1과목·50문항 — 입문자 기준 60시간(이 도구 가정)",
+   "source_name": "2027년도 한국사능력검정시험 시행 일정(국사편찬위원회, 2026-10-30 보도자료 · 2026-11-03 공지)",
+   "source_url": "https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&menuId=000000000944",
+   "checked_at": "2026-12-23",
+   "rounds": [
+    {
+     "label": "제82회 (심화만)",
+     "reg_start": "2027-01-12",
+     "reg_end": "2027-01-19",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-02-13",
+     "exam_end": "2027-02-13",
+     "result_date": "2027-02-26"
+    },
+    {
+     "label": "제83회 (기본·심화)",
+     "reg_start": "2027-04-20",
+     "reg_end": "2027-04-27",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-05-23",
+     "exam_end": "2027-05-23",
+     "result_date": "2027-06-04"
+    },
+    {
+     "label": "제84회 (기본·심화)",
+     "reg_start": "2027-07-06",
+     "reg_end": "2027-07-13",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-08-07",
+     "exam_end": "2027-08-07",
+     "result_date": "2027-08-20"
+    },
+    {
+     "label": "제85회 (심화만)",
+     "reg_start": "2027-09-06",
+     "reg_end": "2027-09-13",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-10-16",
+     "exam_end": "2027-10-16",
+     "result_date": "2027-10-29"
+    },
+    {
+     "label": "제86회 (심화만)",
+     "reg_start": "2027-11-02",
+     "reg_end": "2027-11-09",
+     "reg_time": "10:00~17:00",
+     "exam_date": "2027-11-27",
+     "exam_end": "2027-11-27",
+     "result_date": "2027-12-10"
+    }
+   ],
+   "ref_2026": [],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 1,
+     "score": 181.71,
+     "pct": 40,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "에듀윌 한국사 페이지에서 한국사능력검정시험 심화(1·2·3급) 강의 확인(2026-12-23)"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "next",
+     "label": "다음 회차",
+     "reason": "확보 52h < 권장 60h — 8h 부족",
+     "days": 52,
+     "reg_days": 27,
+     "avail": 52,
+     "req": 60,
+     "ratio": 0.867,
+     "deadline_days": 27,
+     "short": 8
+    },
+    "2": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 104h ≥ 권장 60h×1.2(72h) · 접수 마감 D-27",
+     "days": 52,
+     "reg_days": 27,
+     "avail": 104,
+     "req": 60,
+     "ratio": 1.733,
+     "deadline_days": 27,
+     "short": 0
+    },
+    "4": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 208h ≥ 권장 60h×1.2(72h) · 접수 마감 D-27",
+     "days": 52,
+     "reg_days": 27,
+     "avail": 208,
+     "req": 60,
+     "ratio": 3.467,
+     "deadline_days": 27,
+     "short": 0
+    },
+    "6": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 312h ≥ 권장 60h×1.2(72h) · 접수 마감 D-27",
+     "days": 52,
+     "reg_days": 27,
+     "avail": 312,
+     "req": 60,
+     "ratio": 5.2,
+     "deadline_days": 27,
+     "short": 0
+    }
+   }
+  },
+  {
+   "slug": "computer-1",
+   "name": "컴퓨터활용능력 1급",
+   "group_key": "tech",
+   "date_status": "공고 확정(상시)",
+   "recommended_hours": 75,
+   "recommended_basis": "필기 3과목 × 15시간 + 실기 30시간 = 75시간(이 도구 가정)",
+   "source_name": "2027년 상시 자격시험 시작일정 안내(대한상공회의소, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01)",
+   "source_url": "https://license.korcham.net/customer/noticeview.do?num=267646",
+   "checked_at": "2026-12-23",
+   "rounds": [
+    {
+     "label": "상시 첫 시험 (2027-01-08)",
+     "reg_start": "2027-01-04",
+     "reg_end": "2027-01-04",
+     "reg_time": "접수 개시 01-04 · 시험일 4일 전 마감",
+     "exam_date": "2027-01-08",
+     "exam_end": "2027-01-08",
+     "std": true,
+     "note": "상시검정 — 01-04 접수 개시, 첫 시험 01-08(금). 이후 원하는 개설일을 골라 응시(시험일 4일 전 마감)."
+    }
+   ],
+   "ref_2026": [],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 1,
+     "score": 181.71,
+     "pct": 40,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "에듀윌 IT자격증 페이지에서 컴퓨터활용능력 1급·2급 과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "해커스자격증",
+     "name": "해커스자격증",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 13,
+     "score": 32.99,
+     "pct": 8,
+     "ai_first": 0,
+     "ai_top3": 0,
+     "ai_first_out_of": 6,
+     "verified": "해커스자격증 시험정보 페이지 제목에 컴퓨터활용능력 포함 확인(2026-12-23)"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "next",
+     "label": "다음 회차",
+     "reason": "확보 16h < 권장 75h — 59h 부족",
+     "days": 16,
+     "reg_days": 12,
+     "avail": 16,
+     "req": 75,
+     "ratio": 0.213,
+     "deadline_days": 12,
+     "short": 59
+    },
+    "2": {
+     "badge": "next",
+     "label": "다음 회차",
+     "reason": "확보 32h < 권장 75h — 43h 부족",
+     "days": 16,
+     "reg_days": 12,
+     "avail": 32,
+     "req": 75,
+     "ratio": 0.427,
+     "deadline_days": 12,
+     "short": 43
+    },
+    "4": {
+     "badge": "next",
+     "label": "다음 회차",
+     "reason": "확보 64h < 권장 75h — 11h 부족",
+     "days": 16,
+     "reg_days": 12,
+     "avail": 64,
+     "req": 75,
+     "ratio": 0.853,
+     "deadline_days": 12,
+     "short": 11
+    },
+    "6": {
+     "badge": "warn",
+     "label": "주의",
+     "reason": "확보 96h ≥ 권장×1.2이지만 원서접수 마감이 D-12(14일 미만)",
+     "days": 16,
+     "reg_days": 12,
+     "avail": 96,
+     "req": 75,
+     "ratio": 1.28,
+     "deadline_days": 12,
+     "short": 0
+    }
+   }
+  },
+  {
+   "slug": "sqld",
+   "name": "SQLD (SQL 개발자)",
+   "group_key": "data",
+   "date_status": "공고 확정",
+   "recommended_hours": 40,
+   "recommended_basis": "2과목 × 20시간 = 40시간(이 도구 가정)",
+   "source_name": "2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원, 2026-11-27)",
+   "source_url": "https://www.dataq.or.kr/",
+   "checked_at": "2026-12-23",
+   "rounds": [
+    {
+     "label": "제64회",
+     "reg_start": "2027-02-01",
+     "reg_end": "2027-02-05",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-03-13",
+     "exam_end": "2027-03-13",
+     "result_date": "2027-04-09"
+    },
+    {
+     "label": "제65회",
+     "reg_start": "2027-04-26",
+     "reg_end": "2027-04-30",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-05-29",
+     "exam_end": "2027-05-29",
+     "result_date": "2027-06-25"
+    },
+    {
+     "label": "제66회",
+     "reg_start": "2027-07-26",
+     "reg_end": "2027-07-30",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-08-28",
+     "exam_end": "2027-08-28",
+     "result_date": "2027-09-24"
+    },
+    {
+     "label": "제67회",
+     "reg_start": "2027-10-12",
+     "reg_end": "2027-10-18",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-11-14",
+     "exam_end": "2027-11-14",
+     "result_date": "2027-12-10"
+    }
+   ],
+   "ref_2026": [],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 1,
+     "score": 181.71,
+     "pct": 40,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "에듀윌 SQLD 페이지에서 SQLD 합격패스 확인(2026-12-23)"
+    },
+    {
+     "slug": "해커스자격증",
+     "name": "해커스자격증",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 13,
+     "score": 32.99,
+     "pct": 8,
+     "ai_first": 0,
+     "ai_top3": 0,
+     "ai_first_out_of": 6,
+     "verified": "해커스자격증 시험정보 페이지 제목에 SQLD 포함 확인(2026-12-23)"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 80h ≥ 권장 40h×1.2(48h) · 접수 마감 D-44",
+     "days": 80,
+     "reg_days": 44,
+     "avail": 80,
+     "req": 40,
+     "ratio": 2.0,
+     "deadline_days": 44,
+     "short": 0
+    },
+    "2": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 160h ≥ 권장 40h×1.2(48h) · 접수 마감 D-44",
+     "days": 80,
+     "reg_days": 44,
+     "avail": 160,
+     "req": 40,
+     "ratio": 4.0,
+     "deadline_days": 44,
+     "short": 0
+    },
+    "4": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 320h ≥ 권장 40h×1.2(48h) · 접수 마감 D-44",
+     "days": 80,
+     "reg_days": 44,
+     "avail": 320,
+     "req": 40,
+     "ratio": 8.0,
+     "deadline_days": 44,
+     "short": 0
+    },
+    "6": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 480h ≥ 권장 40h×1.2(48h) · 접수 마감 D-44",
+     "days": 80,
+     "reg_days": 44,
+     "avail": 480,
+     "req": 40,
+     "ratio": 12.0,
+     "deadline_days": 44,
+     "short": 0
+    }
+   }
+  },
+  {
+   "slug": "adsp",
+   "name": "ADsP (데이터분석 준전문가)",
+   "group_key": "data",
+   "date_status": "공고 확정",
+   "recommended_hours": 45,
+   "recommended_basis": "3과목 × 15시간 = 45시간(이 도구 가정)",
+   "source_name": "2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원, 2026-11-27)",
+   "source_url": "https://www.dataq.or.kr/",
+   "checked_at": "2026-12-23",
+   "rounds": [
+    {
+     "label": "제52회",
+     "reg_start": "2027-01-25",
+     "reg_end": "2027-01-29",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-02-27",
+     "exam_end": "2027-02-27",
+     "result_date": "2027-03-26"
+    },
+    {
+     "label": "제53회",
+     "reg_start": "2027-04-12",
+     "reg_end": "2027-04-16",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-05-15",
+     "exam_end": "2027-05-15",
+     "result_date": "2027-06-11"
+    },
+    {
+     "label": "제54회",
+     "reg_start": "2027-07-12",
+     "reg_end": "2027-07-16",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-08-14",
+     "exam_end": "2027-08-14",
+     "result_date": "2027-09-10"
+    },
+    {
+     "label": "제55회",
+     "reg_start": "2027-09-27",
+     "reg_end": "2027-10-01",
+     "reg_time": "10:00~18:00",
+     "exam_date": "2027-10-31",
+     "exam_end": "2027-10-31",
+     "result_date": "2027-11-26"
+    }
+   ],
+   "ref_2026": [],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 1,
+     "score": 181.71,
+     "pct": 40,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "에듀윌 데이터 ALL패스(ADsP+SQLD) 확인(2026-12-23)"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 66h ≥ 권장 45h×1.2(54h) · 접수 마감 D-37",
+     "days": 66,
+     "reg_days": 37,
+     "avail": 66,
+     "req": 45,
+     "ratio": 1.467,
+     "deadline_days": 37,
+     "short": 0
+    },
+    "2": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 132h ≥ 권장 45h×1.2(54h) · 접수 마감 D-37",
+     "days": 66,
+     "reg_days": 37,
+     "avail": 132,
+     "req": 45,
+     "ratio": 2.933,
+     "deadline_days": 37,
+     "short": 0
+    },
+    "4": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 264h ≥ 권장 45h×1.2(54h) · 접수 마감 D-37",
+     "days": 66,
+     "reg_days": 37,
+     "avail": 264,
+     "req": 45,
+     "ratio": 5.867,
+     "deadline_days": 37,
+     "short": 0
+    },
+    "6": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 396h ≥ 권장 45h×1.2(54h) · 접수 마감 D-37",
+     "days": 66,
+     "reg_days": 37,
+     "avail": 396,
+     "req": 45,
+     "ratio": 8.8,
+     "deadline_days": 37,
+     "short": 0
+    }
+   }
+  },
+  {
+   "slug": "toeic",
+   "name": "TOEIC (토익)",
+   "group_key": "lang",
+   "date_status": "공고 확정",
+   "recommended_hours": 80,
+   "recommended_basis": "LC·RC 2영역 × 40시간, 목표 700점대 입문 기준(이 도구 가정)",
+   "source_name": "2027년 TOEIC 정기시험 일정 안내(YBM 한국TOEIC위원회, 2026-11-02 공지) — 2027년 정기시험 26회(제587~612회)",
+   "source_url": "https://www.toeic.co.kr/",
+   "checked_at": "2026-12-23",
+   "rounds": [
+    {
+     "label": "제587회",
+     "reg_start": "2026-11-30",
+     "reg_end": "2027-01-04",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-01-06",
+     "alt_reg_end": "2027-01-13",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-01-16",
+     "exam_end": "2027-01-16",
+     "result_date": "2027-01-26"
+    },
+    {
+     "label": "제588회",
+     "reg_start": "2026-12-14",
+     "reg_end": "2027-01-18",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-01-20",
+     "alt_reg_end": "2027-01-28",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-01-31",
+     "exam_end": "2027-01-31",
+     "result_date": "2027-02-09"
+    },
+    {
+     "label": "제589회",
+     "reg_start": "2026-12-28",
+     "reg_end": "2027-02-01",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-02-03",
+     "alt_reg_end": "2027-02-11",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-02-14",
+     "exam_end": "2027-02-14",
+     "result_date": "2027-02-25"
+    },
+    {
+     "label": "제590회",
+     "reg_start": "2027-01-04",
+     "reg_end": "2027-02-08",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-02-10",
+     "alt_reg_end": "2027-02-18",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-02-21",
+     "exam_end": "2027-02-21",
+     "result_date": "2027-03-02"
+    },
+    {
+     "label": "제591회",
+     "reg_start": "2027-01-11",
+     "reg_end": "2027-02-15",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-02-17",
+     "alt_reg_end": "2027-02-25",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-02-28",
+     "exam_end": "2027-02-28",
+     "result_date": "2027-03-09"
+    },
+    {
+     "label": "제592회",
+     "reg_start": "2027-01-25",
+     "reg_end": "2027-03-01",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-03-03",
+     "alt_reg_end": "2027-03-11",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-03-14",
+     "exam_end": "2027-03-14",
+     "result_date": "2027-03-23"
+    },
+    {
+     "label": "제593회",
+     "reg_start": "2027-02-08",
+     "reg_end": "2027-03-15",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-03-17",
+     "alt_reg_end": "2027-03-25",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-03-28",
+     "exam_end": "2027-03-28",
+     "result_date": "2027-04-06"
+    },
+    {
+     "label": "제594회",
+     "reg_start": "2027-02-22",
+     "reg_end": "2027-03-29",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-03-31",
+     "alt_reg_end": "2027-04-08",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-04-11",
+     "exam_end": "2027-04-11",
+     "result_date": "2027-04-20"
+    },
+    {
+     "label": "제595회",
+     "reg_start": "2027-03-08",
+     "reg_end": "2027-04-12",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-04-14",
+     "alt_reg_end": "2027-04-22",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-04-25",
+     "exam_end": "2027-04-25",
+     "result_date": "2027-05-04"
+    },
+    {
+     "label": "제596회",
+     "reg_start": "2027-03-22",
+     "reg_end": "2027-04-26",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-04-28",
+     "alt_reg_end": "2027-05-06",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-05-09",
+     "exam_end": "2027-05-09",
+     "result_date": "2027-05-18"
+    },
+    {
+     "label": "제597회",
+     "reg_start": "2027-04-12",
+     "reg_end": "2027-05-17",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-05-19",
+     "alt_reg_end": "2027-05-27",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-05-30",
+     "exam_end": "2027-05-30",
+     "result_date": "2027-06-08"
+    },
+    {
+     "label": "제598회",
+     "reg_start": "2027-04-26",
+     "reg_end": "2027-05-31",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-06-02",
+     "alt_reg_end": "2027-06-09",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-06-12",
+     "exam_end": "2027-06-12",
+     "result_date": "2027-06-22"
+    },
+    {
+     "label": "제599회",
+     "reg_start": "2027-05-10",
+     "reg_end": "2027-06-14",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-06-16",
+     "alt_reg_end": "2027-06-24",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-06-27",
+     "exam_end": "2027-06-27",
+     "result_date": "2027-07-06"
+    },
+    {
+     "label": "제600회",
+     "reg_start": "2027-05-24",
+     "reg_end": "2027-06-28",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-06-30",
+     "alt_reg_end": "2027-07-08",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-07-11",
+     "exam_end": "2027-07-11",
+     "result_date": "2027-07-20"
+    },
+    {
+     "label": "제601회",
+     "reg_start": "2027-06-07",
+     "reg_end": "2027-07-12",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-07-14",
+     "alt_reg_end": "2027-07-22",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-07-25",
+     "exam_end": "2027-07-25",
+     "result_date": "2027-08-03"
+    },
+    {
+     "label": "제602회",
+     "reg_start": "2027-06-21",
+     "reg_end": "2027-07-26",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-07-28",
+     "alt_reg_end": "2027-08-05",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-08-08",
+     "exam_end": "2027-08-08",
+     "result_date": "2027-08-17"
+    },
+    {
+     "label": "제603회",
+     "reg_start": "2027-07-05",
+     "reg_end": "2027-08-09",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-08-11",
+     "alt_reg_end": "2027-08-19",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-08-22",
+     "exam_end": "2027-08-22",
+     "result_date": "2027-09-02"
+    },
+    {
+     "label": "제604회",
+     "reg_start": "2027-07-12",
+     "reg_end": "2027-08-16",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-08-18",
+     "alt_reg_end": "2027-08-26",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-08-29",
+     "exam_end": "2027-08-29",
+     "result_date": "2027-09-07"
+    },
+    {
+     "label": "제605회",
+     "reg_start": "2027-07-26",
+     "reg_end": "2027-08-30",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-09-01",
+     "alt_reg_end": "2027-09-09",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-09-12",
+     "exam_end": "2027-09-12",
+     "result_date": "2027-09-21"
+    },
+    {
+     "label": "제606회",
+     "reg_start": "2027-08-09",
+     "reg_end": "2027-09-13",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-09-15",
+     "alt_reg_end": "2027-09-23",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-09-26",
+     "exam_end": "2027-09-26",
+     "result_date": "2027-10-05"
+    },
+    {
+     "label": "제607회",
+     "reg_start": "2027-08-30",
+     "reg_end": "2027-10-04",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-10-06",
+     "alt_reg_end": "2027-10-14",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-10-17",
+     "exam_end": "2027-10-17",
+     "result_date": "2027-10-26"
+    },
+    {
+     "label": "제608회",
+     "reg_start": "2027-09-13",
+     "reg_end": "2027-10-18",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-10-20",
+     "alt_reg_end": "2027-10-28",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-10-31",
+     "exam_end": "2027-10-31",
+     "result_date": "2027-11-09"
+    },
+    {
+     "label": "제609회",
+     "reg_start": "2027-09-27",
+     "reg_end": "2027-11-01",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-11-03",
+     "alt_reg_end": "2027-11-11",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-11-14",
+     "exam_end": "2027-11-14",
+     "result_date": "2027-11-23"
+    },
+    {
+     "label": "제610회",
+     "reg_start": "2027-10-11",
+     "reg_end": "2027-11-15",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-11-17",
+     "alt_reg_end": "2027-11-25",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-11-28",
+     "exam_end": "2027-11-28",
+     "result_date": "2027-12-07"
+    },
+    {
+     "label": "제611회",
+     "reg_start": "2027-10-25",
+     "reg_end": "2027-11-29",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-12-01",
+     "alt_reg_end": "2027-12-09",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-12-12",
+     "exam_end": "2027-12-12",
+     "result_date": "2027-12-21"
+    },
+    {
+     "label": "제612회",
+     "reg_start": "2027-11-08",
+     "reg_end": "2027-12-13",
+     "reg_time": "10:00",
+     "alt_reg_start": "2027-12-15",
+     "alt_reg_end": "2027-12-22",
+     "alt_reg_time": "10:00~13:00",
+     "exam_date": "2027-12-25",
+     "exam_end": "2027-12-25",
+     "result_date": "2028-01-04"
+    }
+   ],
+   "ref_2026": [],
+   "prep": [
+    {
+     "slug": "파고다어학원",
+     "name": "파고다어학원",
+     "category_key": "services-education-language",
+     "category_name": "외국어학원",
+     "rank": 1,
+     "score": 209.41,
+     "pct": 38,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "파고다어학원 강의안내에서 토익·오픽·토익스피킹 과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "ybm-어학원",
+     "name": "YBM 어학원",
+     "category_key": "services-education-language",
+     "category_name": "외국어학원",
+     "rank": 2,
+     "score": 179.94,
+     "pct": 31,
+     "ai_first": 1,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "YBM어학원 강의목록에서 토익 강좌 확인(2026-12-23)"
+    },
+    {
+     "slug": "시원스쿨",
+     "name": "시원스쿨",
+     "category_key": "services-education-language",
+     "category_name": "외국어학원",
+     "rank": 6,
+     "score": 79.84,
+     "pct": 14,
+     "ai_first": 0,
+     "ai_top3": 0,
+     "ai_first_out_of": 6,
+     "verified": "AI 답변에서 시원스쿨랩 토익 기출 보카가 1개 AI의 2순위로 언급"
+    },
+    {
+     "slug": "산타",
+     "name": "산타",
+     "category_key": "software-education-languages",
+     "category_name": "언어 학습 앱",
+     "rank": 15,
+     "score": 58.22,
+     "pct": 8,
+     "ai_first": 3,
+     "ai_top3": 5,
+     "ai_first_out_of": 6,
+     "verified": "토익 질문에서 6개 AI 중 3곳이 1순위로 꼽음(산타·산타토익)"
+    },
+    {
+     "slug": "듀오링고",
+     "name": "듀오링고",
+     "category_key": "software-education-languages",
+     "category_name": "언어 학습 앱",
+     "rank": 1,
+     "score": 318.5,
+     "pct": 52,
+     "ai_first": 0,
+     "ai_top3": 0,
+     "ai_first_out_of": 6,
+     "verified": "GenRank '언어 학습 앱' 공식 1위 — 그러나 토익 질문에서 AI 1순위 0/6"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "next",
+     "label": "다음 회차",
+     "reason": "확보 24h < 권장 80h — 56h 부족",
+     "days": 24,
+     "reg_days": 12,
+     "avail": 24,
+     "req": 80,
+     "ratio": 0.3,
+     "deadline_days": 21,
+     "short": 56
+    },
+    "2": {
+     "badge": "next",
+     "label": "다음 회차",
+     "reason": "확보 48h < 권장 80h — 32h 부족",
+     "days": 24,
+     "reg_days": 12,
+     "avail": 48,
+     "req": 80,
+     "ratio": 0.6,
+     "deadline_days": 21,
+     "short": 32
+    },
+    "4": {
+     "badge": "warn",
+     "label": "주의",
+     "reason": "확보 96h ≥ 권장×1.2이지만 원서접수 마감이 D-12(14일 미만)",
+     "days": 24,
+     "reg_days": 12,
+     "avail": 96,
+     "req": 80,
+     "ratio": 1.2,
+     "deadline_days": 21,
+     "short": 0
+    },
+    "6": {
+     "badge": "warn",
+     "label": "주의",
+     "reason": "확보 144h ≥ 권장×1.2이지만 원서접수 마감이 D-12(14일 미만)",
+     "days": 24,
+     "reg_days": 12,
+     "avail": 144,
+     "req": 80,
+     "ratio": 1.8,
+     "deadline_days": 21,
+     "short": 0
+    }
+   }
+  },
+  {
+   "slug": "jlpt",
+   "name": "JLPT (일본어능력시험)",
+   "group_key": "lang",
+   "date_status": "공고 전",
+   "recommended_hours": 120,
+   "recommended_basis": "언어지식·독해·청해 3영역 × 40시간, N3 기준(이 도구 가정)",
+   "source_name": "2026년 제1·2회 JLPT 접수 일정(JLPT 서울실시위원회) — 2027년 일정은 공고 전",
+   "source_url": "https://www.jlpt.or.kr/",
+   "checked_at": "2026-12-23",
+   "rounds": [],
+   "ref_2026": [
+    {
+     "label": "2026년 제1회 (참고)",
+     "reg_start": "2026-04-01",
+     "reg_end": "2026-04-19",
+     "exam_date": "2026-07-05",
+     "result_date": null
+    },
+    {
+     "label": "2026년 제2회 (참고)",
+     "reg_start": "2026-09-01",
+     "reg_end": "2026-09-20",
+     "exam_date": "2026-12-06",
+     "result_date": null
+    }
+   ],
+   "prep": [
+    {
+     "slug": "시사일본어학원",
+     "name": "시사일본어학원",
+     "category_key": "services-education-language",
+     "category_name": "외국어학원",
+     "rank": 3,
+     "score": 165.86,
+     "pct": 26,
+     "ai_first": 0,
+     "ai_top3": 0,
+     "ai_first_out_of": 6,
+     "verified": "시사일본어학원 2027년 01월 JLPT N1·N2 강좌 확인(2026-12-23)"
+    },
+    {
+     "slug": "파고다어학원",
+     "name": "파고다어학원",
+     "category_key": "services-education-language",
+     "category_name": "외국어학원",
+     "rank": 1,
+     "score": 209.41,
+     "pct": 38,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "파고다어학원 강의안내에서 JLPT 과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "ybm-어학원",
+     "name": "YBM 어학원",
+     "category_key": "services-education-language",
+     "category_name": "외국어학원",
+     "rank": 2,
+     "score": 179.94,
+     "pct": 31,
+     "ai_first": 1,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "YBM어학원 종로센터 '2027년 7월 시험대비 JLPT' 강좌 확인(2026-12-23)"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "pre",
+     "label": "공고 전",
+     "reason": "시행기관 2027년 일정 공고 전 — 공고되면 계산합니다.",
+     "days": null,
+     "reg_days": null,
+     "avail": null,
+     "req": 120,
+     "ratio": null,
+     "deadline_days": null,
+     "short": 0
+    },
+    "2": {
+     "badge": "pre",
+     "label": "공고 전",
+     "reason": "시행기관 2027년 일정 공고 전 — 공고되면 계산합니다.",
+     "days": null,
+     "reg_days": null,
+     "avail": null,
+     "req": 120,
+     "ratio": null,
+     "deadline_days": null,
+     "short": 0
+    },
+    "4": {
+     "badge": "pre",
+     "label": "공고 전",
+     "reason": "시행기관 2027년 일정 공고 전 — 공고되면 계산합니다.",
+     "days": null,
+     "reg_days": null,
+     "avail": null,
+     "req": 120,
+     "ratio": null,
+     "deadline_days": null,
+     "short": 0
+    },
+    "6": {
+     "badge": "pre",
+     "label": "공고 전",
+     "reason": "시행기관 2027년 일정 공고 전 — 공고되면 계산합니다.",
+     "days": null,
+     "reg_days": null,
+     "avail": null,
+     "req": 120,
+     "ratio": null,
+     "deadline_days": null,
+     "short": 0
+    }
+   }
+  },
+  {
+   "slug": "gongin-junggaesa",
+   "name": "공인중개사",
+   "group_key": "pro",
+   "date_status": "사전 공고(예정)",
+   "recommended_hours": 240,
+   "recommended_basis": "1차 2과목 + 2차 4과목 × 40시간 = 240시간(이 도구 가정)",
+   "source_name": "2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호, 2026-12-08)",
+   "source_url": "https://www.q-net.or.kr/man004.do?ARTL_SEQ=5282729&BOARD_ID=Q001&gId=64&gSite=L&id=man00402",
+   "checked_at": "2026-12-23",
+   "rounds": [
+    {
+     "label": "제38회 (1·2차 동시)",
+     "reg_start": "2027-08-02",
+     "reg_end": "2027-08-06",
+     "reg_time": "09:00~18:00",
+     "exam_date": "2027-10-30",
+     "exam_end": "2027-10-30",
+     "exam_end_note": "1·2차 동시",
+     "result_date": "2027-12-01",
+     "alt_reg_start": "2027-09-30",
+     "alt_reg_end": "2027-10-01",
+     "alt_label": "빈자리 추가접수"
+    }
+   ],
+   "ref_2026": [],
+   "prep": [
+    {
+     "slug": "에듀윌",
+     "name": "에듀윌",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 1,
+     "score": 181.71,
+     "pct": 40,
+     "ai_first": 0,
+     "ai_top3": 1,
+     "ai_first_out_of": 6,
+     "verified": "에듀윌 공인중개사 페이지에서 합격자 수 1위 문구·과정 확인(2026-12-23)"
+    },
+    {
+     "slug": "해커스-공인중개사-학원",
+     "name": "해커스 공인중개사 학원",
+     "category_key": "services-education-certification",
+     "category_name": "공무원 및 자격증 학원",
+     "rank": 4,
+     "score": 90.61,
+     "pct": 19,
+     "ai_first": 0,
+     "ai_top3": 0,
+     "ai_first_out_of": 6,
+     "verified": "GenRank '공무원 및 자격증 학원' 4위 — 브랜드명이 공인중개사 전문 학원"
+    }
+   ],
+   "today_judge": {
+    "1": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 311h ≥ 권장 240h×1.2(288h) · 접수 마감 D-226",
+     "days": 311,
+     "reg_days": 226,
+     "avail": 311,
+     "req": 240,
+     "ratio": 1.296,
+     "deadline_days": 282,
+     "short": 0
+    },
+    "2": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 622h ≥ 권장 240h×1.2(288h) · 접수 마감 D-226",
+     "days": 311,
+     "reg_days": 226,
+     "avail": 622,
+     "req": 240,
+     "ratio": 2.592,
+     "deadline_days": 282,
+     "short": 0
+    },
+    "4": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 1244h ≥ 권장 240h×1.2(288h) · 접수 마감 D-226",
+     "days": 311,
+     "reg_days": 226,
+     "avail": 1244,
+     "req": 240,
+     "ratio": 5.183,
+     "deadline_days": 282,
+     "short": 0
+    },
+    "6": {
+     "badge": "ok",
+     "label": "추천",
+     "reason": "확보 1866h ≥ 권장 240h×1.2(288h) · 접수 마감 D-226",
+     "days": 311,
+     "reg_days": 226,
+     "avail": 1866,
+     "req": 240,
+     "ratio": 7.775,
+     "deadline_days": 282,
+     "short": 0
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "key": "cert",
+   "eyebrow": "공무원 및 자격증 학원 · '9급 공무원 학원 어디가 유명해?'",
+   "num": "6/6",
+   "numlabel": "AI 1순위 = 공단기",
+   "title": "AI 6곳은 만장일치로 공단기를 1순위로 꼽았다 — GenRank 공식 1위는 에듀윌",
+   "body": "6개 AI 모두가 1순위로 꼽은 곳은 공단기(6/6)입니다. GenRank 종합 1위 에듀윌은 점수 181.7·언급률 40%로 1위지만, 이 질문에서 1순위로 꼽힌 횟수는 0/6, 상위 3위 안에 든 것도 1/6뿐입니다. GPT-6 Luna와 네이버 브리핑은 박문각(38%)을 가장 많이 언급했습니다.",
+   "cat": "services-education-certification",
+   "q": "education-certification-best-general",
+   "metrics": [
+    [
+     "공단기 AI 1순위",
+     "6/6"
+    ],
+    [
+     "에듀윌 AI 1순위",
+     "0/6"
+    ],
+    [
+     "에듀윌 GenRank 점수",
+     "181.7"
+    ],
+    [
+     "에듀윌 언급률",
+     "40%"
+    ]
+   ]
+  },
+  {
+   "key": "toeic-app",
+   "eyebrow": "언어 학습 앱 · '토익 공부 앱 추천해 줘'",
+   "num": "0/6",
+   "numlabel": "토익 질문에서 듀오링고 AI 1순위",
+   "title": "GenRank 언어 학습 앱 1위 듀오링고, 토익 질문에서는 AI 1순위가 한 번도 없었다",
+   "body": "듀오링고는 '언어 학습 앱' 카테고리 공식 1위(점수 318.5, 언급률 52%)이고 6개 AI 중 5곳이 가장 많이 언급한 브랜드입니다. 그런데 '토익 공부 앱 추천해 줘' 질문의 6개 답변에서 듀오링고를 1순위로 꼽은 AI는 0곳, 상위 3위 안에 넣은 AI도 0곳입니다. 대신 산타·산타토익이 합쳐 3/6로 가장 많이 1순위에 올랐습니다(해커스토익 1, 해커스 토익 기출보카 1, 진토익 1).",
+   "cat": "software-education-languages",
+   "q": "education-languages-best-general",
+   "metrics": [
+    [
+     "듀오링고 GenRank 점수",
+     "318.5"
+    ],
+    [
+     "듀오링고 언급률",
+     "52%"
+    ],
+    [
+     "토익 질문 듀오링고 1순위",
+     "0/6"
+    ],
+    [
+     "토익 질문 산타 1순위",
+     "3/6"
+    ]
+   ]
+  },
+  {
+   "key": "lang-school",
+   "eyebrow": "외국어학원 · '스페인어나 프랑스어 배우기 좋은 학원 추천해 줘'",
+   "num": "0/6",
+   "numlabel": "파고다어학원 AI 1순위",
+   "title": "외국어학원 공식 1위 파고다어학원, 스페인어·프랑스어 질문에서는 AI 1순위 0곳",
+   "body": "파고다어학원은 GenRank 외국어학원 1위(점수 209.4, 언급률 38%)이고 6개 AI 중 5곳이 가장 많이 언급했지만, 이 질문에서 1순위로 꼽은 AI는 0곳입니다. AI 1순위는 펠리스 스페인어학원 2곳, YBM 어학원 1곳으로 갈렸습니다. Claude Haiku 5.5는 파고다어학원(6/32)보다 YBM 어학원(8/32)을 더 많이 언급했습니다.",
+   "cat": "services-education-language",
+   "q": "education-language-best-general",
+   "metrics": [
+    [
+     "파고다어학원 GenRank 점수",
+     "209.4"
+    ],
+    [
+     "파고다어학원 언급률",
+     "38%"
+    ],
+    [
+     "스페인어·프랑스어 질문 1순위",
+     "0/6"
+    ],
+    [
+     "AI 1순위가 갈린 곳",
+     "2곳"
+    ]
+   ]
+  },
+  {
+   "key": "coding",
+   "eyebrow": "코딩 부트캠프 · '코딩 부트캠프 순위 알려줘'",
+   "num": "4/6",
+   "numlabel": "삼성청년SW아카데미 AI 1순위",
+   "title": "5개 AI는 한국 부트캠프를 1순위로 꼽았다 — Claude Haiku 5.5만 미국 10곳을 나열",
+   "body": "6개 AI 중 5곳의 1순위는 한국 부트캠프였습니다(삼성청년SW아카데미 4/6, SW마에스트로 1/6). Claude Haiku 5.5만 App Academy를 1순위로 꼽고 미국 부트캠프 12곳을 나열하며 '한국에서 듣는 곳은 거의 없다'고 답했습니다. GenRank 공식 1위 삼성청년SW아카데미의 점수는 264.5, 언급률 43%입니다.",
+   "cat": "services-education-coding",
+   "q": "education-coding-best-general",
+   "metrics": [
+    [
+     "삼성청년SW아카데미 GenRank 점수",
+     "264.5"
+    ],
+    [
+     "삼성청년SW아카데미 언급률",
+     "43%"
+    ],
+    [
+     "한국 부트캠프 1순위 AI",
+     "5/6"
+    ],
+    [
+     "Claude가 나열한 미국 부트캠프",
+     "12곳"
+    ]
+   ]
+  }
+ ]
+}
