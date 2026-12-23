@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OG 이미지(1200×630) 생성 — 「📅 접수 마감 전에」 v8
+"""OG 이미지(1200×630) 생성 — 「접수 마감 전에」 v9
 
 실행:
     python3 scripts/make_og.py

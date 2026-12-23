@@ -1,10 +1,11 @@
-/* 📅 접수 마감 전에 — v8 계산기 (바닐라 JS, 외부 요청 없음)
-   데이터: index.html 안의 <script type="application/json" id="v8-data">
-   판별 규칙은 index.html·e/ 페이지에 적힌 것과 동일하게 계산합니다. */
+/* 접수 마감 전에 — v9 계산기 (바닐라 JS, 같은 출처의 스냅샷 메타 data/week_meta.json만 확인)
+   데이터: index.html 안의 <script type="application/json" id="site-data">
+   판별 규칙은 index.html·e/ 페이지에 적힌 것과 동일하게 계산합니다.
+   상태 처리: 5초 타임아웃(fetchWithTimeout) · API/네트워크 오류 + 재시도 · 빈 결과 + 초기화 · 8일 경과 스냅샷 만료 배너 */
 (function () {
   "use strict";
 
-  var DATA_EL = document.getElementById("v8-data");
+  var DATA_EL = document.getElementById("site-data");
   if (!DATA_EL) return;
   var DATA;
   try { DATA = JSON.parse(DATA_EL.textContent); } catch (e) { DATA = null; }
@@ -37,6 +38,8 @@
   if (!DATA) {
     var fb = document.getElementById("calcSummary");
     if (fb) fb.textContent = "계산기 데이터를 읽지 못했습니다. 위의 정적 판별표(2026-12-23 기준)를 이용해 주세요.";
+    var st0 = document.getElementById("dataStatus");
+    if (st0) { st0.hidden = false; st0.className = "data-status ds-error"; st0.dataset.state = "error"; st0.innerHTML = '<span class="ds-dot" aria-hidden="true"></span><div class="ds-body"><b class="ds-title">계산기 데이터를 읽지 못했습니다</b><span class="ds-detail">위의 정적 판별표(2026-12-23 기준)는 그대로 사용할 수 있습니다. 페이지를 새로 고쳐 다시 시도해 주세요.</span></div>'; }
     return;
   }
 
@@ -49,11 +52,12 @@
     today: todayKST(),
     hours: 2,
     group: "all",
+    query: "",
     selected: null,
     roundIdx: {}
   };
   try {
-    var saved = parseFloat(localStorage.getItem("v8_hours"));
+    var saved = parseFloat(localStorage.getItem("v9_hours"));
     if (!isNaN(saved) && saved >= 0.5 && saved <= 6) state.hours = saved;
   } catch (e) { /* 저장소 접근 불가 시 기본값 */ }
 
@@ -100,6 +104,21 @@
 
   function badgeHtml(kind, text) { return '<span class="badge badge-' + kind + '">' + esc(text || BADGE_LABEL[kind]) + "</span>"; }
 
+  // ── 검색·필터 매칭 (빈 결과 상태까지)
+  function matchesQuery(exam, q) {
+    if (!q) return true;
+    var hay = [exam.short, exam.name, exam.group, exam.issuer].concat((exam.prep || []).map(function (p) { return p.name; })).join(" ").toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(function (tok) { return hay.indexOf(tok) !== -1; });
+  }
+
+  function resetFilters() {
+    state.group = "all";
+    state.query = "";
+    var input = document.getElementById("examSearch");
+    if (input) input.value = "";
+    renderAll();
+  }
+
   // ── 현재 회차
   function currentRoundIdx(exam) {
     if (state.roundIdx[exam.slug] != null) return state.roundIdx[exam.slug];
@@ -114,11 +133,16 @@
     var shown = 0;
     EXAMS.forEach(function (e) {
       if (state.group !== "all" && e.group_key !== state.group) return;
+      if (!matchesQuery(e, state.query)) return;
       shown++;
       var idx = nextRoundIndex(e, state.today);
       var j = judge(e, idx == null ? null : e.rounds[idx], state.today, state.hours);
       c[j.badge]++;
     });
+    if (!shown) {
+      el.textContent = "조건에 맞는 시험 0개 — 검색어·시험군 필터를 초기화해 보세요.";
+      return;
+    }
     el.textContent = "하루 " + Number(state.hours).toFixed(1) + "시간 기준 · 오늘 " + state.today + " · " + shown + "개 시험: 추천 " + c.ok + " · 주의 " + c.warn + " · 다음 회차 " + c.next + " · 공고 전 " + c.pre;
   }
 
@@ -129,6 +153,7 @@
     var rows = [];
     EXAMS.forEach(function (e) {
       if (state.group !== "all" && e.group_key !== state.group) return;
+      if (!matchesQuery(e, state.query)) return;
       var idx = nextRoundIndex(e, state.today);
       var rnd = idx == null ? null : e.rounds[idx];
       var j = judge(e, rnd, state.today, state.hours);
@@ -153,7 +178,15 @@
         '<td class="t-prep">' + prep + "</td>" +
         '<td><button type="button" class="row-btn" data-pick="' + e.slug + '">상세</button></td></tr>');
     });
-    tbody.innerHTML = rows.join("");
+    if (!rows.length) renderEmptyState(tbody);
+    else tbody.innerHTML = rows.join("");
+  }
+
+  function renderEmptyState(tbody) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="8"><div class="empty-state" id="emptyState">' +
+      '<b>조건에 맞는 시험이 없습니다</b>' +
+      '<span>' + (state.query ? '검색어 “' + esc(state.query) + '”' : '선택한 시험군') + '에 해당하는 시험이 0건입니다. 검색어를 지우거나 필터를 초기화해 보세요.</span>' +
+      '<button type="button" class="btn btn-ghost btn-small empty-reset" id="emptyReset" data-reset-filters>필터·검색 초기화</button></div></td></tr>';
   }
 
   // ── 체크리스트 생성
@@ -383,7 +416,7 @@
       "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(summary), "END:VALARM", "END:VEVENT"].join("\r\n");
   }
   function buildRoundIcs(e, rnd) {
-    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//genrank-ai-jury//v8//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + icsEsc("접수 마감 전에 · " + e.name + " " + rnd.label), "X-WR-TIMEZONE:Asia/Seoul"];
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//genrank-ai-jury//v9//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + icsEsc("접수 마감 전에 · " + e.name + " " + rnd.label), "X-WR-TIMEZONE:Asia/Seoul"];
     var lab = e.name + " " + rnd.label;
     var link = DATA.site + "/e/" + e.slug + "/";
     var src = "출처: " + e.source_name + " · 확인일 " + e.checked_at + " · GenRank.com(측정 주 2026-12-20)";
@@ -419,25 +452,123 @@
     toast("선택 회차 .ics를 내려받았습니다");
   }
 
+  // ── 데이터 상태: 스냅샷 메타 확인 (5초 타임아웃 · API 오류 · 오래된 스냅샷 만료)
+  var FETCH_TIMEOUT_MS = 5000;
+  var STALE_AFTER_DAYS = DATA.stale_after_days || 8;
+  var WEEK_META_URL = DATA.week_meta_url || "data/week_meta.json";
+  var statusBusy = false;
+
+  function fetchWithTimeout(url, ms) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = null;
+    return new Promise(function (resolve, reject) {
+      function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+      if (ctrl) {
+        timer = setTimeout(function () {
+          try { ctrl.abort(); } catch (e) {}
+          var terr = new Error("timeout"); terr.kind = "timeout"; reject(terr);
+        }, ms);
+      }
+      fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+        .then(function (res) {
+          clearTimer();
+          if (!res.ok) { var herr = new Error("HTTP " + res.status); herr.kind = "http"; herr.status = res.status; throw herr; }
+          return res.json().catch(function () { var perr = new Error("malformed json"); perr.kind = "parse"; throw perr; });
+        })
+        .then(function (json) { resolve(json); })
+        .catch(function (err) {
+          clearTimer();
+          if (err && err.kind) { reject(err); return; }
+          var nerr = new Error(String(err && err.message || err)); nerr.kind = "network"; reject(nerr);
+        });
+    });
+  }
+
+  function setDataStatus(kind, title, detail, opts) {
+    var el = document.getElementById("dataStatus");
+    if (!el) return;
+    opts = opts || {};
+    el.hidden = false;
+    el.className = "data-status ds-" + kind;
+    el.dataset.state = kind;
+    var html = '<span class="ds-dot" aria-hidden="true"></span><div class="ds-body"><b class="ds-title">' + esc(title) + '</b>';
+    if (detail) html += '<span class="ds-detail">' + esc(detail) + '</span>';
+    if (opts.retry) html += '<button type="button" class="btn btn-small ds-retry" id="dataStatusRetry">재시도</button>';
+    if (opts.reload) html += '<button type="button" class="btn btn-small ds-retry" id="dataStatusReload">새로 고침</button>';
+    html += '</div>';
+    el.innerHTML = html;
+    var rb = document.getElementById("dataStatusRetry");
+    if (rb) rb.addEventListener("click", checkSnapshot);
+    var rl = document.getElementById("dataStatusReload");
+    if (rl) rl.addEventListener("click", function () { location.reload(); });
+  }
+
+  function checkSnapshot() {
+    if (statusBusy) return;
+    statusBusy = true;
+    setDataStatus("loading", "최신 스냅샷 확인 중…", "data/week_meta.json 확인 (5초 타임아웃)");
+    fetchWithTimeout(WEEK_META_URL, FETCH_TIMEOUT_MS)
+      .then(function (meta) {
+        statusBusy = false;
+        var ws = meta && meta.week_start ? meta.week_start : DATA.week_start;
+        var age = diffDays(state.today, ws);
+        var nextRefresh = meta && meta.next_refresh ? meta.next_refresh : DATA.next_refresh;
+        if (age >= STALE_AFTER_DAYS) {
+          setDataStatus("stale", "오래된 스냅샷 — 측정 주 " + ws + " (오늘로부터 " + age + "일 경과 · 만료 기준 " + STALE_AFTER_DAYS + "일)", "마지막 수집 2026-12-19 UTC · 다음 갱신 " + nextRefresh + " · 화면은 내장 스냅샷으로 계속 계산합니다.", { retry: true });
+        } else if (meta && meta.week_start && meta.week_start !== DATA.week_start) {
+          setDataStatus("stale", "새 측정 주 데이터가 있습니다 — " + meta.week_start, "내장 스냅샷은 " + DATA.week_start + "입니다. 새로 고침하면 최신 스냅샷으로 계산합니다.", { reload: true });
+        } else {
+          setDataStatus("ok", "최신 스냅샷 확인됨 · 측정 주 " + ws + " · 오늘로부터 " + age + "일 경과", "출처 GenRank.com API v2 · 마지막 수집 2026-12-19 UTC · 다음 갱신 " + nextRefresh + " · 만료 기준 " + STALE_AFTER_DAYS + "일");
+        }
+      })
+      .catch(function (err) {
+        statusBusy = false;
+        if (err && err.kind === "timeout") {
+          setDataStatus("timeout", "응답이 느립니다 — 5초 안에 최신 스냅샷을 확인하지 못했습니다", "화면에는 내장 스냅샷(측정 주 " + DATA.week_start + ")으로 계속 계산합니다.", { retry: true });
+        } else if (err && err.kind === "http") {
+          setDataStatus("error", "API 오류(HTTP " + err.status + ") — 최신 스냅샷 메타를 불러오지 못했습니다", "HTTP " + err.status + " · 화면에는 내장 스냅샷(측정 주 " + DATA.week_start + ")으로 계속 계산합니다.", { retry: true });
+        } else {
+          setDataStatus("error", "네트워크 오류 — 최신 스냅샷 메타를 불러오지 못했습니다", (err && err.message ? err.message + " · " : "") + "화면에는 내장 스냅샷(측정 주 " + DATA.week_start + ")으로 계속 계산합니다.", { retry: true });
+        }
+      });
+  }
+
+  function initDataStatus() {
+    var el = document.getElementById("dataStatus");
+    if (!el) return;
+    if (location.protocol === "file:") {
+      setDataStatus("local", "내장 스냅샷(측정 주 " + DATA.week_start + ")으로 계산 중", "로컬 파일(file://)에서는 최신 스냅샷 확인을 건너뜁니다. 서버(https)로 열면 5초 타임아웃으로 확인합니다.");
+      return;
+    }
+    checkSnapshot();
+  }
+
   // ── 이벤트 연결
   var range = document.getElementById("hoursRange");
   if (range) range.addEventListener("input", function () {
     state.hours = parseFloat(range.value);
-    try { localStorage.setItem("v8_hours", String(state.hours)); } catch (e) {}
+    try { localStorage.setItem("v9_hours", String(state.hours)); } catch (e) {}
     renderAll();
   });
   Array.prototype.forEach.call(document.querySelectorAll(".chip.preset"), function (b) {
     b.addEventListener("click", function () {
       state.hours = parseFloat(b.dataset.hours);
-      try { localStorage.setItem("v8_hours", String(state.hours)); } catch (e) {}
+      try { localStorage.setItem("v9_hours", String(state.hours)); } catch (e) {}
       renderAll();
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll(".chip.filter"), function (b) {
     b.addEventListener("click", function () { state.group = b.dataset.group; renderAll(); });
   });
+  var searchInput = document.getElementById("examSearch");
+  if (searchInput) searchInput.addEventListener("input", function () {
+    state.query = searchInput.value.trim();
+    renderSummary();
+    renderTable();
+  });
   var tbody = document.getElementById("calcRows");
   if (tbody) tbody.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest("[data-reset-filters]")) { resetFilters(); return; }
     var tr = ev.target.closest ? ev.target.closest("tr[data-exam]") : null;
     if (!tr) return;
     if (ev.target.closest && ev.target.closest("a")) return; // 시험 페이지·준비처 링크는 그대로 따라간다
@@ -462,4 +593,5 @@
 
   renderAll();
   pickFromHash();
+  initDataStatus();
 })();

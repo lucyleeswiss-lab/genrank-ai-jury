@@ -1,4 +1,4 @@
-name: 주간 GenRank 데이터 자동 갱신 (접수 마감 전에 v8)
+name: 주간 GenRank 데이터 자동 갱신 (접수 마감 전에 v9)
 
 # 매주 일요일 00:30 KST(토요일 15:30 UTC)에 GenRank API v2에서 새 측정 주 데이터를 받아
 # data/jury_data.json(duels[] 포함) · 정적 페이지(e/ c/ q/ m/ b/ · ics/) · index.html 을 다시 만들고 main·gh-pages에 푸시합니다.
@@ -53,13 +53,13 @@ jobs:
           python3 scripts/fetch_genrank.py fetch-duels --start 30 --count 30
           python3 scripts/fetch_genrank.py build
           python3 scripts/fetch_genrank.py build-duels
-          python3 scripts/build_v8.py
+          python3 scripts/build.py
 
       - name: 변경분 커밋 · main/gh-pages 푸시
         run: |
           git config user.name "genrank-weekly-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/jury_data.json data/v8_data.json index.html e c q m b ics sitemap.xml robots.txt
+          git add data/jury_data.json data/site_data.json data/week_meta.json index.html e c q m b ics sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "갱신할 변경이 없습니다."
             exit 0

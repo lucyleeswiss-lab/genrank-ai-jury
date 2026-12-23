@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""📅 접수 마감 전에 (v8) — 로컬 서버 + 헤드리스 Chromium(Playwright) UI·정적 검증
+"""접수 마감 전에 (v9) — 로컬 서버 + 헤드리스 Chromium(Playwright) UI·상태·정적 검증
 
 검증 범위
-  · 첫 HTML 정적 본문: 판별표 9행·수치(D-Day, 확보 vs 권장)·판별·GenRank 링크(q/c/e) 10개 이상·출처·기준일, 로딩/오류 문구 없음
-  · 계산기(JS): 슬라이더 0.5~6h·프리셋·시험군 필터·회차 선택 → 판별 즉시 재계산, 상세 패널
+  · 첫 HTML 정적 본문: 판별표 9행·수치·판별·GenRank 링크·출처·기준일, 이모지 없는 제목,
+    히어로 한 줄 + CTA + 갱신 배지, 상태 컨테이너는 처음엔 hidden (로딩 문구가 본문을 덮지 않음)
+  · 데이터 상태(JS): loading → ok, 5초 타임아웃(slow), API 오류(HTTP 500), 스냅샷 만료(8일 경과), 빈 결과 + 초기화
+  · 계산기(JS): 슬라이더 0.5~6h·프리셋·시험군 필터·검색 → 판별 즉시 재계산, 상세 패널
   · 상세: 주차별 체크리스트 복사·결제 전 체크 질문 3개 복사·클립보드 실패 시 직접 복사 모달·선택 회차 .ics 다운로드
   · 해시 #exam=slug 로 시험 열기, 닫기(×) 동작
-  · JS 비활성(no-JS): 정적 판별표·달력·색인이 그대로 보이고 로딩 문구 없음
+  · JS 비활성(no-JS): 정적 판별표·색인이 그대로 보이고 상태 문구 없음
   · 정적 .ics: 전 회차 파일 HTTP 200 · VCALENDAR/VEVENT 포함 · next-registrations.ics
   · 정적 페이지: e/ 9 · c/ 4 · q/ 4 · m/ 6 · b/ 60 — title·description·og:image·canonical·측정 주·출처·GenRank 링크
   · 모바일 390×844: 가로 넘침 0, 버튼 40px 이상, 상세 패널 조작
-  · 정적 검사: sitemap 84 URL, API 키 비노출, 데이터 품질(날짜 파싱·2027년·중복 없음), README 항목
+  · 정적 검사: sitemap 84 URL, API 키 비노출, 개인정보 비노출, 데이터 품질, README 상단(API 경로·실행·갱신·만료·증빙 이미지)
 
 실행:
     python3 scripts/test_ui.py
 결과:
-    shots/*.png  +  shots/test_report.json
+    shots/*.png  +  shots/test_report.json  (모든 검사 PASS 시 exit 0)
 """
 import functools
 import http.server
@@ -65,16 +67,29 @@ def main():
     SHOTS.mkdir(exist_ok=True)
     httpd = serve()
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    app_js = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
     sched = json.loads((ROOT / "data" / "exam_schedule.json").read_text(encoding="utf-8"))
-    v8 = json.loads((ROOT / "data" / "v8_data.json").read_text(encoding="utf-8"))
+    site = json.loads((ROOT / "data" / "site_data.json").read_text(encoding="utf-8"))
+    week_meta = json.loads((ROOT / "data" / "week_meta.json").read_text(encoding="utf-8"))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 
     # ───────────── 정적 검사 ─────────────
     check("정적: title에 서비스명 포함", "접수 마감 전에" in re.search(r"<title>(.*?)</title>", index_html, re.S).group(1))
-    check("정적: h1에 접수 마감 전에", "접수 마감 전에" in re.search(r"<h1>(.*?)</h1>", index_html, re.S).group(1))
-    check("정적: 특정 사용자·순간 문장 포함", "결제 전날 밤" in index_html and "직장인·취준생" in index_html)
-    check("정적: 로딩/오류 문구 없음", all(s not in index_html for s in ["불러오는 중", "다시 불러오기", "잠시만 기다려", "타임아웃", "데이터를 불러오지"]))
+    check("정적: 제목·본문에 이모지/그림문자 없음", "📅" not in index_html and "📅" not in readme and "h1-cal" not in index_html)
+    check("정적: h1은 '접수 마감 전에' 글자만", re.sub(r"\s+", " ", re.search(r"<h1>(.*?)</h1>", index_html, re.S).group(1)).strip() == "접수 마감 전에",
+          re.search(r"<h1>(.*?)</h1>", index_html, re.S).group(1)[:80])
+    check("정적: 히어로 한 줄 핵심 가치", "학원 결제 전날 밤" in index_html.split('id="judge-table"')[0] and "내 하루 공부시간" in index_html.split('id="judge-table"')[0])
+    check("정적: 히어로 CTA 버튼", 'href="#calculator"' in index_html and 'href="#judge-table"' in index_html)
+    check("정적: 갱신 배지 문구", all(s in index_html for s in ["매주 일요일 측정 주 갱신", "마지막 수집", "2026-12-19 UTC", "다음 갱신", "2026-12-27", "8일 경과 시 만료 경고"]))
+    check("정적: 상태 컨테이너 존재·첫 HTML은 hidden", 'id="dataStatus"' in index_html and re.search(r'class="data-status" id="dataStatus"[^>]*hidden', index_html) is not None)
+    first_screen = index_html.split('<section class="wrap section" id="method">')[0]
+    check("정적: 첫 HTML 본문(첫 화면)에 로딩 문구 없음", all(s not in first_screen for s in ["불러오는 중", "최신 스냅샷 확인 중", "잠시만 기다려", "응답이 느립니다"]))
+    check("정적: 상태 처리 스크립트(5초 타임아웃·재시도·빈 결과·만료)", all(s in app_js for s in ["fetchWithTimeout", "AbortController", "5000", "재시도", "emptyState", "data-reset-filters", "STALE_AFTER_DAYS", "오래된 스냅샷", "응답이 느립니다", "API 오류", "네트워크 오류"]))
+    check("정적: fetch 대상은 같은 출처 스냅샷 메타뿐", "data/week_meta.json" in app_js and "genrank.com/api" not in app_js and "GENRANK_API_KEY" not in app_js)
+    check("정적: 검색창·빈 결과 초기화 요소", 'id="examSearch"' in index_html and 'data-reset-filters' in app_js)
+    check("정적: 총량 헤드라인(4개 중 3곳 AI 1순위 0/6)", "교육 4개 카테고리 공식 1위 중 <b>3곳</b>이 해당 세부 질문에서 <b>AI 1순위 0/6</b>" in index_html)
+    check("정적:요약 스트립(반복 KPI 카드 제거)", 'id="summaryStrip"' in index_html and 'class="kpis"' not in index_html)
     n_q = len(re.findall(r"https://www\.genrank\.com/ko-kr/q/", index_html))
     n_c = len(re.findall(r"https://www\.genrank\.com/ko-kr/c/", index_html))
     n_e = len(re.findall(r"https://www\.genrank\.com/ko-kr/e/", index_html))
@@ -86,22 +101,37 @@ def main():
         check(f"정적: 수치·문구 '{token}'", token in index_html)
     check("정적: 측정 주·출처 표기", "측정 주" in index_html and "출처: GenRank.com" in index_html.replace("출처: GenRank.com ↗", "출처: GenRank.com"))
     check("정적: 2027 공식 출처 표", all(s in index_html for s in ["국가기술자격검정 시행공고", "인사혁신처", "국사편찬위원회", "대한상공회의소", "YBM 한국TOEIC위원회", "JLPT 한국실시위원회"]))
-    check("정적: 출처 확인일 2026-12-23", index_html.count("확인일 2026-12-23") >= 3 or "확인일 <td" in index_html or "확인일" in index_html)
+    check("정적: 출처 확인일 2026-12-23", "확인일 2026-12-23" in index_html or "확인일" in index_html)
     check("정적: 기준일 2026-12-23 표기", "기준일 <b>2026-12-23</b>" in index_html)
-    check("정적: 계산기 데이터 포함(fetch 없음)", 'id="v8-data"' in index_html and "fetch(" not in (ROOT / "assets" / "app.js").read_text(encoding="utf-8"))
+    check("정적: 계산기 데이터 포함(내장)", 'id="site-data"' in index_html)
+    check("정적: noindex 없음·robots index", "noindex" not in index_html and 'content="index,follow"' in index_html)
     check("정적: sitemap 84 URL", len(re.findall(r"<url>", sitemap)) == 84, len(re.findall(r"<url>", sitemap)))
     check("정적: robots·.nojekyll", (ROOT / "robots.txt").exists() and (ROOT / ".nojekyll").exists())
     check("정적: JSON-LD 포함", index_html.count('application/ld+json') >= 2)
-    # API 키 비노출
-    key_hits = []
-    for p in list(ROOT.glob("**/*.py")) + list(ROOT.glob("*.html")) + list(ROOT.glob("assets/*.js")) + [ROOT / "README.md"]:
-        if ".git" in str(p):
+    check("정적: 주간 갱신 스크립트·템플릿", (ROOT / "scripts" / "weekly-refresh.sh").exists() and (ROOT / "scripts" / "weekly-refresh.workflow.yml").exists())
+    check("정적: week_meta.json 값", week_meta.get("week_start") == "2026-12-20" and week_meta.get("next_refresh") == "2026-12-27" and week_meta.get("stale_after_days") == 8, week_meta)
+    # API 키·개인정보 비노출
+    key_hits, priv_hits = [], []
+    for p in list(ROOT.glob("**/*.py")) + list(ROOT.glob("*.html")) + list(ROOT.glob("assets/*.js")) + [ROOT / "README.md"] + list(ROOT.glob("data/*.json")):
+        if ".git" in str(p) or "_cache" in str(p) or p.name == "test_ui.py":
             continue
         t = p.read_text(encoding="utf-8", errors="ignore")
         if re.search(r"(sk-[A-Za-z0-9]{20,}|GENRANK_API_KEY\s*=\s*['\"][^'\"]+['\"])", t):
             key_hits.append(str(p.relative_to(ROOT)))
+        if re.search(r"(김연주|무궁|rytnrla|010-2157)", t):
+            priv_hits.append(str(p.relative_to(ROOT)))
     check("정적: API 키 비노출", not key_hits, key_hits)
-    check("정적: README 스크린샷·실행 방법·API 경로·.ics", all(s in readme for s in ["shots/01_desktop_home.png", "shots/11_mobile_home.png", "실행 방법", "/api/v2/categories/{key}/rankings", ".ics", "확인일 2026-12-23"]))
+    check("정적: 개인정보 비노출", not priv_hits, priv_hits)
+    # README 상단(1절) 배치 검사 — 전체 텍스트에서 확인하되, 앞부분(6,000자)에 반드시 있어야 함
+    top = readme[:6000]
+    check("README: 제목 이모지 없음", readme.lstrip().startswith("# 접수 마감 전에"))
+    check("README 상단: 서비스 한 줄 요약", "한 줄 요약" in top)
+    check("README 상단: 로컬 실행·빌드 방법", "로컬 실행" in top and "python3 -m http.server" in top and "python3 scripts/build.py" in top)
+    check("README 상단: GenRank API v2 경로 코드블록", "GET /api/v2/categories/{key}/rankings" in top and "GET /api/v2/questions/{slug}/results" in top and "Authorization: Bearer $GENRANK_API_KEY" in top)
+    check("README 상단: 자동 갱신 주기·만료 기준", all(s in top for s in ["매주 일요일", "2026-12-19 UTC", "2026-12-27", "8일", "weekly-refresh.sh", "weekly-refresh.workflow.yml"]))
+    check("README 상단: 데스크톱·모바일 스크린샷", "shots/01_desktop_home.png" in top and "shots/11_mobile_home.png" in top)
+    check("README 상단: 상태 증빙 5종 이미지", all(f"shots/{n}" in top for n in ["20_state_loading.png", "21_state_timeout.png", "22_state_error.png", "23_state_expired.png", "24_state_empty_result.png"]))
+    check("README: 스크린샷·실행 방법·API 경로·.ics·확인일", all(s in readme for s in ["shots/01_desktop_home.png", "shots/11_mobile_home.png", "실행 방법", "/api/v2/categories/{key}/rankings", ".ics", "확인일 2026-12-23"]))
 
     # 데이터 품질
     ex = sched["exams"]
@@ -128,15 +158,18 @@ def main():
             bad.append((e["slug"], "no rounds"))
     check("데이터: 날짜 파싱·순서·출처 완결", not bad, bad[:5])
     check("데이터: JLPT 공고 전(2027 날짜 미사용)", next(e for e in ex if e["slug"] == "jlpt")["date_status"] == "공고 전" and not next(e for e in ex if e["slug"] == "jlpt")["rounds"])
-    check("데이터: 추천 준비처 전부 확인 메모 포함", all(p.get("verified") for e in v8["exams"] for p in e["prep"]))
-    check("데이터: 숨은 사실 4개", len(v8["facts"]) == 4)
-    check("데이터: 측정 주 2026-12-20", v8["meta"]["week_start"] == "2026-12-20")
+    check("데이터: 추천 준비처 전부 확인 메모 포함", all(p.get("verified") for e in site["exams"] for p in e["prep"]))
+    check("데이터: 숨은 사실 4개", len(site["facts"]) == 4)
+    check("데이터: 측정 주 2026-12-20", site["meta"]["week_start"] == "2026-12-20")
     # 2026-12-23 기준 계산 검증 (하루 2시간)
-    j2 = {e["slug"]: e["today_judge"]["2"] for e in v8["exams"]}
+    j2 = {e["slug"]: e["today_judge"]["2"] for e in site["exams"]}
     check("계산: 2h 정보처리기사 주의(102h)", j2["jeongbogisa"]["avail"] == 102 and j2["jeongbogisa"]["badge"] == "warn")
     check("계산: 2h TOEIC 다음 회차(48h)", j2["toeic"]["avail"] == 48 and j2["toeic"]["badge"] == "next")
     check("계산: 2h 한능검 추천(104h)", j2["hanguksa"]["avail"] == 104 and j2["hanguksa"]["badge"] == "ok")
     check("계산: JLPT 공고 전", j2["jlpt"]["badge"] == "pre")
+    # 총량 헤드라인 숫자를 데이터에서 재검증 (공식 1위의 AI 1순위 0/6 카테고리 수)
+    zero_n = sum(1 for k, c in site["categories"].items() if c["rows"][0]["ai_first"] == 0)
+    check("계산: 공식 1위 AI 1순위 0/6 = 3곳", zero_n == 3 and len(site["categories"]) == 4, zero_n)
 
     # ics 정적 파일
     ics_files = sorted((ROOT / "ics").glob("*.ics"))
@@ -152,7 +185,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
 
-        # 1) 데스크톱
+        # 1) 데스크톱 — 정상(스냅샷 확인 성공)
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
         ctx.grant_permissions(["clipboard-read", "clipboard-write"])
         page = ctx.new_page()
@@ -161,10 +194,12 @@ def main():
         page.on("pageerror", lambda e: perrs.append(str(e)))
         page.on("requestfailed", lambda r: reqfail.append(r.url))
         page.goto(BASE + "/index.html", wait_until="networkidle")
-        page.wait_for_timeout(500)
+        page.wait_for_selector('#dataStatus[data-state="ok"]', timeout=5000)
+        page.wait_for_timeout(200)
         check("브라우저: 콘솔 에러 0", not errs, errs[:2])
         check("브라우저: JS 에러 0", not perrs, perrs[:2])
         check("브라우저: 로컬 요청 실패 0", not [u for u in reqfail if "127.0.0.1" in u], reqfail[:2])
+        check("상태: 정상 — 최신 스냅샷 확인됨", "최신 스냅샷 확인됨" in page.inner_text("#dataStatus") and "측정 주 2026-12-20" in page.inner_text("#dataStatus"), page.inner_text("#dataStatus"))
         check("브라우저: 페이지 가로 넘침 0", page.evaluate("document.documentElement.scrollWidth") <= 1280)
         page.screenshot(path=str(SHOTS / "01_desktop_home.png"))
         page.screenshot(path=str(SHOTS / "01b_desktop_full.png"), full_page=True)
@@ -176,22 +211,36 @@ def main():
         rows = page.eval_on_selector_all(".judge-table tbody tr", "els=>els.length")
         check("브라우저: 정적 판별표 9행", rows == 9, rows)
         check("브라우저: 정적 판별표에 배지", page.eval_on_selector_all(".judge-table .badge", "els=>els.length") >= 18)
-        # 계산기 표(JS) 와 정적 표의 2h 값 일치
+        check("브라우저: 요약 스트립", "추천 4" in page.inner_text("#summaryStrip") and "추천 6" in page.inner_text("#summaryStrip"))
+        # 계산기 섹션으로 이동
+        page.evaluate("document.getElementById('calculator').scrollIntoView()")
+        page.wait_for_timeout(200)
         calc_text = page.inner_text("#calcRows")
-        check("브라우저: 계산기 표 9행", page.eval_on_selector_all("#calcRows tr", "els=>els.length") == 9)
+        check("브라우저: 계산기 표 9행", page.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length") == 9)
         check("브라우저: 계산기 요약(2h)", page.inner_text("#calcSummary").endswith("추천 4 · 주의 2 · 다음 회차 2 · 공고 전 1"), page.inner_text("#calcSummary"))
+        page.screenshot(path=str(SHOTS / "07_desktop_calculator.png"))
 
-        # 섹션 스크린샷
-        for sec, fn in [("discovery-sec", "03_desktop_discovery.png"), ("calendar-2027", "04_desktop_calendar.png"),
-                        ("hidden-facts", "05_desktop_facts.png"), ("ai-ranking", "06_desktop_ai_matrix.png")]:
+        # 영역 스크린샷
+        for sec, fn in [("hidden-facts", "05_desktop_facts.png"), ("ai-ranking", "06_desktop_ai_matrix.png"),
+                        ("discovery-sec", "03_desktop_discovery.png")]:
             page.evaluate(f"document.getElementById('{sec}').scrollIntoView()")
             page.wait_for_timeout(150)
             page.screenshot(path=str(SHOTS / fn))
+        # 총량 헤드라인
+        page.evaluate("document.getElementById('wow-headline').scrollIntoView()")
+        page.wait_for_timeout(150)
+        page.screenshot(path=str(SHOTS / "05b_desktop_wow_headline.png"))
+        check("브라우저: 총량 헤드라인 문구", "3곳" in page.inner_text("#wow-headline") and "AI 1순위 0/6" in page.inner_text("#wow-headline"))
+        # 연간 일정표(details) 열기
+        page.evaluate("document.getElementById('calendar-2027').scrollIntoView()")
+        page.click("#calendar-2027 details summary")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(SHOTS / "04_desktop_calendar.png"))
+        check("브라우저: 일정표는 접힌 보조 details", page.eval_on_selector("#calendar-2027 details", "e=>e.open===true"))
 
         # 슬라이더
         page.evaluate("document.getElementById('calculator').scrollIntoView()")
         page.wait_for_timeout(150)
-        page.screenshot(path=str(SHOTS / "07_desktop_calculator.png"))
         page.fill("#hoursRange", "4")
         page.dispatch_event("#hoursRange", "input")
         page.wait_for_timeout(200)
@@ -208,9 +257,28 @@ def main():
         # 필터
         page.click('.chip.filter[data-group="gov"]')
         page.wait_for_timeout(150)
-        check("계산기: 시험군 필터(공무원·한국사 2행)", page.eval_on_selector_all("#calcRows tr", "els=>els.length") == 2, page.eval_on_selector_all("#calcRows tr", "els=>els.length"))
+        check("계산기: 시험군 필터(공무원·한국사 2행)", page.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length") == 2, page.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length"))
         page.click('.chip.filter[data-group="all"]')
         page.wait_for_timeout(150)
+
+        # 검색
+        page.fill("#examSearch", "토익")
+        page.wait_for_timeout(200)
+        check("검색: '토익' 1행", page.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length") == 1 and "TOEIC" in page.inner_text("#calcRows"))
+        page.fill("#examSearch", "에듀윌")
+        page.wait_for_timeout(200)
+        check("검색: 준비처 이름 '에듀윌' 매칭", page.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length") >= 5, page.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length"))
+        # 빈 결과 + 초기화 버튼
+        page.fill("#examSearch", "존재하지않는시험xyz")
+        page.wait_for_timeout(250)
+        check("빈 결과: 0행 + 안내 + 초기화 버튼", page.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length") == 0 and page.eval_on_selector("#emptyState", "e=>!!e") and "조건에 맞는 시험이 없습니다" in page.inner_text("#emptyState") and page.eval_on_selector("#emptyReset", "e=>!!e"))
+        check("빈 결과: 요약도 0개 안내", "조건에 맞는 시험 0개" in page.inner_text("#calcSummary"), page.inner_text("#calcSummary"))
+        page.evaluate("document.getElementById('calculator').scrollIntoView()")
+        page.wait_for_timeout(150)
+        page.screenshot(path=str(SHOTS / "24_state_empty_result.png"))
+        page.click("#emptyReset")
+        page.wait_for_timeout(250)
+        check("빈 결과: 초기화 후 9행 복귀·검색어 비움", page.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length") == 9 and page.input_value("#examSearch") == "")
 
         # 상세 패널
         page.click('#calcRows tr[data-exam="jeongbogisa"] .row-btn')
@@ -238,8 +306,7 @@ def main():
         # 회차 변경
         page.select_option("#roundSelect", "2")
         page.wait_for_timeout(300)
-        dtext2 = page.inner_text("#examDetail")
-        check("상세: 회차 변경(3회 → 11/6 시험)", "11/6" in dtext2 or "11/06" in page.inner_text("#roundDetail"), page.inner_text("#roundDetail")[:80])
+        check("상세: 회차 변경(3회 → 11/6 시험)", "11/6" in page.inner_text("#examDetail") or "11/06" in page.inner_text("#roundDetail"), page.inner_text("#roundDetail")[:80])
         page.select_option("#roundSelect", "0")
         page.wait_for_timeout(300)
 
@@ -273,7 +340,6 @@ def main():
         page.goto(BASE + "/index.html#exam=toeic", wait_until="networkidle")
         page.wait_for_timeout(500)
         check("해시: #exam=toeic 상세 열림", page.eval_on_selector("#examDetail", "e=>!e.hidden") and "TOEIC" in page.inner_text("#detailTitle"))
-        # JLPT(공고 전) 상세
         page.click("#detailClose")
         page.wait_for_timeout(100)
         page.click('#calcRows tr[data-exam="jlpt"] .row-btn')
@@ -283,18 +349,79 @@ def main():
         page.click("#detailClose")
         ctx.close()
 
-        # 2) no-JS
+        # 2) 상태: 로딩 → 정상 (응답을 잠시 붙잡아 로딩 상태를 실제로 캡처)
+        sctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        sp = sctx.new_page()
+        held = []
+        sp.route("**/data/week_meta.json", lambda route: held.append(route))
+        sp.goto(BASE + "/index.html", wait_until="domcontentloaded")
+        sp.wait_for_selector('#dataStatus[data-state="loading"]', timeout=4000)
+        sp.wait_for_timeout(150)
+        check("상태: 로딩 표시", "최신 스냅샷 확인 중" in sp.inner_text("#dataStatus"), sp.inner_text("#dataStatus"))
+        sp.screenshot(path=str(SHOTS / "20_state_loading.png"))
+        held[0].fulfill(status=200, content_type="application/json", body=json.dumps(week_meta, ensure_ascii=False))
+        sp.wait_for_selector('#dataStatus[data-state="ok"]', timeout=4000)
+        check("상태: 로딩 후 정상 전환", "최신 스냅샷 확인됨" in sp.inner_text("#dataStatus"))
+        sctx.close()
+
+        # 3) 상태: 느린 응답 — 5초 타임아웃
+        tctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        tp = tctx.new_page()
+        tp.route("**/data/week_meta.json", lambda route: None)  # 응답을 주지 않아 5초 타임아웃을 발생시킴
+        tp.goto(BASE + "/index.html", wait_until="domcontentloaded")
+        tp.wait_for_selector('#dataStatus[data-state="timeout"]', timeout=9000)
+        ttext = tp.inner_text("#dataStatus")
+        check("상태: 느린 응답 5초 타임아웃 안내", "응답이 느립니다" in ttext and "5초" in ttext, ttext)
+        check("상태: 타임아웃 후에도 정적 판별표 유지", tp.eval_on_selector_all(".judge-table tbody tr", "els=>els.length") == 9 and tp.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length") == 9)
+        check("상태: 재시도 버튼 존재", tp.eval_on_selector("#dataStatusRetry", "e=>!!e"))
+        tp.screenshot(path=str(SHOTS / "21_state_timeout.png"))
+        tp.unroute("**/data/week_meta.json")
+        tp.click("#dataStatusRetry")
+        tp.wait_for_selector('#dataStatus[data-state="ok"]', timeout=5000)
+        check("상태: 재시도 후 정상 복귀", "최신 스냅샷 확인됨" in tp.inner_text("#dataStatus"))
+        tctx.close()
+
+        # 4) 상태: API 오류(HTTP 500)
+        ectx = browser.new_context(viewport={"width": 1280, "height": 900})
+        ep = ectx.new_page()
+        ep.route("**/data/week_meta.json", lambda route: route.fulfill(status=500, content_type="application/json", body='{"error":"upstream"}'))
+        ep.goto(BASE + "/index.html", wait_until="domcontentloaded")
+        ep.wait_for_selector('#dataStatus[data-state="error"]', timeout=4000)
+        etext = ep.inner_text("#dataStatus")
+        check("상태: API 오류(HTTP 500) 안내", "API 오류" in etext and "HTTP 500" in etext and "내장 스냅샷" in etext, etext)
+        check("상태: 오류 시에도 계산기 9행", ep.eval_on_selector_all("#calcRows tr[data-exam]", "els=>els.length") == 9)
+        ep.screenshot(path=str(SHOTS / "22_state_error.png"))
+        ep.unroute("**/data/week_meta.json")
+        ep.click("#dataStatusRetry")
+        ep.wait_for_selector('#dataStatus[data-state="ok"]', timeout=5000)
+        check("상태: 오류 후 재시도 정상 복귀", "최신 스냅샷 확인됨" in ep.inner_text("#dataStatus"))
+        ectx.close()
+
+        # 5) 상태: 스냅샷 만료(측정 주로부터 8일 이상 경과)
+        xctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        xp = xctx.new_page()
+        old_meta = {"source": "GenRank.com API v2", "week_start": "2026-12-10", "next_refresh": "2026-12-13", "stale_after_days": 8}
+        xp.route("**/data/week_meta.json", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(old_meta, ensure_ascii=False)))
+        xp.goto(BASE + "/index.html", wait_until="domcontentloaded")
+        xp.wait_for_selector('#dataStatus[data-state="stale"]', timeout=4000)
+        xtext = xp.inner_text("#dataStatus")
+        check("상태: 스냅샷 만료(8일 경과) 배너", "오래된 스냅샷" in xtext and "2026-12-10" in xtext and "13일 경과" in xtext and "만료 기준 8일" in xtext, xtext)
+        xp.screenshot(path=str(SHOTS / "23_state_expired.png"))
+        check("상태: 만료 배너에 재시도 버튼", xp.eval_on_selector("#dataStatusRetry", "e=>!!e"))
+        xctx.close()
+
+        # 6) no-JS
         nctx = browser.new_context(viewport={"width": 1280, "height": 900}, java_script_enabled=False)
         npage = nctx.new_page()
         npage.goto(BASE + "/index.html", wait_until="load")
         check("no-JS: 판별표 9행 보임", npage.eval_on_selector_all(".judge-table tbody tr", "els=>els.length") == 9)
         check("no-JS: 정적 수치 보임", "102h" in npage.inner_text("#judge-table") and "D-12" in npage.inner_text("#judge-table"))
         check("no-JS: GenRank 링크", npage.eval_on_selector_all('a[href^="https://www.genrank.com/ko-kr/q/"]', "els=>els.length") >= 10)
-        check("no-JS: 로딩 문구 없음", "불러오는" not in npage.inner_text("body"))
+        check("no-JS: 로딩/상태 문구 없음", "확인 중" not in npage.inner_text("body") and "불러오는" not in npage.inner_text("body"))
         npage.screenshot(path=str(SHOTS / "10_desktop_nojs.png"))
         nctx.close()
 
-        # 3) 모바일
+        # 7) 모바일 390×844
         mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
         mctx.grant_permissions(["clipboard-read", "clipboard-write"])
         mp = mctx.new_page()
@@ -302,9 +429,11 @@ def main():
         mp.on("console", lambda m: merrs.append(m.text) if m.type == "error" else None)
         mp.on("pageerror", lambda e: merrs.append(str(e)))
         mp.goto(BASE + "/index.html", wait_until="networkidle")
-        mp.wait_for_timeout(500)
+        mp.wait_for_selector('#dataStatus[data-state="ok"]', timeout=5000)
+        mp.wait_for_timeout(300)
         check("모바일: 가로 넘침 0", mp.evaluate("document.documentElement.scrollWidth") <= 390, mp.evaluate("document.documentElement.scrollWidth"))
         check("모바일: 콘솔 에러 0", not merrs, merrs[:2])
+        check("모바일: 이 상태 확인 배지 보임", "최신 스냅샷 확인됨" in mp.inner_text("#dataStatus"))
         mp.screenshot(path=str(SHOTS / "11_mobile_home.png"))
         small = mp.evaluate("Array.from(document.querySelectorAll('.btn,.chip')).filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().height)).filter(h=>h<40)")
         check("모바일: 버튼·칩 40px 이상", len(small) == 0, small[:5])
@@ -314,6 +443,14 @@ def main():
         mp.evaluate("document.getElementById('calculator').scrollIntoView()")
         mp.wait_for_timeout(200)
         mp.screenshot(path=str(SHOTS / "12_mobile_calc.png"))
+        # 모바일 빈 결과
+        mp.fill("#examSearch", "없는시험")
+        mp.wait_for_timeout(250)
+        mp.evaluate("document.getElementById('examSearch').scrollIntoView()")
+        mp.wait_for_timeout(150)
+        mp.screenshot(path=str(SHOTS / "25_mobile_empty_result.png"))
+        mp.click("#emptyReset")
+        mp.wait_for_timeout(200)
         mp.tap('#calcRows tr[data-exam="hanguksa"] .row-btn')
         mp.wait_for_timeout(500)
         mp.evaluate("document.getElementById('examDetail').scrollIntoView()")
@@ -325,49 +462,47 @@ def main():
         mp.screenshot(path=str(SHOTS / "14_mobile_calendar.png"))
         mctx.close()
 
-        # 4) 정적 하위 페이지
+        # 8) 정적 하위 페이지
         sub_pages = ["e/jeongbogisa/", "e/gongmuwon-9/", "e/toeic/", "e/jlpt/", "e/computer-1/", "e/sqld/", "e/adsp/", "e/hanguksa/", "e/gongin-junggaesa/",
                      "c/services-education-certification/", "c/services-education-language/", "c/software-education-languages/", "c/services-education-coding/",
                      "q/education-certification-best-general/", "q/education-language-best-general/", "q/education-languages-best-general/", "q/education-coding-best-general/",
                      "m/gpt-6-luna/", "m/claude-haiku-5.5/", "m/gemini-3.5-flash-lite/", "m/google-ai-overview/", "m/naver-ai-overview/", "m/naver-ai-mode/"]
-        # 브랜드 페이지 60곳 전부 URL 생성
-        for k in v8["categories"]:
-            for r in v8["categories"][k]["rows"]:
+        for k in site["categories"]:
+            for r in site["categories"][k]["rows"]:
                 sub_pages.append(f"b/{k}/{quote(r['slug'])}/")
-        sctx = browser.new_context(viewport={"width": 1280, "height": 900})
-        sp = sctx.new_page()
+        sctx2 = browser.new_context(viewport={"width": 1280, "height": 900})
+        sp2 = sctx2.new_page()
         serrs = []
-        sp.on("console", lambda m: serrs.append(m.text) if m.type == "error" else None)
-        sp.on("pageerror", lambda e: serrs.append(str(e)))
+        sp2.on("console", lambda m: serrs.append(m.text) if m.type == "error" else None)
+        sp2.on("pageerror", lambda e: serrs.append(str(e)))
         bad_pages = []
         for i, u in enumerate(sub_pages):
-            resp = sp.goto(BASE + "/" + u, wait_until="load")
+            resp = sp2.goto(BASE + "/" + u, wait_until="load")
             if resp.status != 200:
                 bad_pages.append((u, resp.status))
                 continue
-            html = sp.content()
+            html = sp2.content()
             if i < 23 or i == len(sub_pages) - 1:
-                if not ("genrank.com/ko-kr/" in html and "측정 주" in sp.inner_text("body") and "2026-12-20" in sp.inner_text("body")):
+                if not ("genrank.com/ko-kr/" in html and "측정 주" in sp2.inner_text("body") and "2026-12-20" in sp2.inner_text("body")):
                     bad_pages.append((u, "missing-genrank-or-week"))
                 if "og:image" not in html or "rel=\"canonical\"" not in html:
                     bad_pages.append((u, "missing-meta"))
         check("정적 페이지: 전부 200·GenRank·측정 주·meta", not bad_pages, bad_pages[:4])
         check("정적 페이지: JS 에러 0", not serrs, serrs[:2])
-        sp.goto(BASE + "/e/jeongbogisa/", wait_until="load")
-        sp.screenshot(path=str(SHOTS / "15_sub_exam.png"))
-        sp.goto(BASE + "/c/services-education-certification/", wait_until="load")
-        sp.screenshot(path=str(SHOTS / "16_sub_category.png"))
-        sp.goto(BASE + "/q/education-certification-best-general/", wait_until="load")
-        sp.screenshot(path=str(SHOTS / "17_sub_question.png"))
-        sp.goto(BASE + "/m/claude-haiku-5.5/", wait_until="load")
-        sp.screenshot(path=str(SHOTS / "18_sub_model.png"))
-        sp.goto(BASE + "/b/services-education-certification/" + quote("에듀윌") + "/", wait_until="load")
-        sp.screenshot(path=str(SHOTS / "19_sub_brand.png"))
-        # e/ 페이지에 .ics 링크 동작
-        sp.goto(BASE + "/e/jeongbogisa/", wait_until="load")
-        href = sp.eval_on_selector("a.ics-link, a[href$='.ics']", "e=>e.getAttribute('href')")
+        sp2.goto(BASE + "/e/jeongbogisa/", wait_until="load")
+        sp2.screenshot(path=str(SHOTS / "15_sub_exam.png"))
+        sp2.goto(BASE + "/c/services-education-certification/", wait_until="load")
+        sp2.screenshot(path=str(SHOTS / "16_sub_category.png"))
+        sp2.goto(BASE + "/q/education-certification-best-general/", wait_until="load")
+        sp2.screenshot(path=str(SHOTS / "17_sub_question.png"))
+        sp2.goto(BASE + "/m/claude-haiku-5.5/", wait_until="load")
+        sp2.screenshot(path=str(SHOTS / "18_sub_model.png"))
+        sp2.goto(BASE + "/b/services-education-certification/" + quote("에듀윌") + "/", wait_until="load")
+        sp2.screenshot(path=str(SHOTS / "19_sub_brand.png"))
+        sp2.goto(BASE + "/e/jeongbogisa/", wait_until="load")
+        href = sp2.eval_on_selector("a.ics-link, a[href$='.ics']", "e=>e.getAttribute('href')")
         check("e/: .ics 링크 존재", bool(href) and "ics/" in href, href)
-        sctx.close()
+        sctx2.close()
         browser.close()
 
     # ───────────── 리포트 ─────────────

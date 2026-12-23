@@ -1,0 +1,14 @@
+{
+ "source": "GenRank.com API v2",
+ "week_start": "2026-12-20",
+ "previous_week": "2026-12-13",
+ "methodology_version": "7.2",
+ "generated_at": "2026-12-21T02:48:21+00:00",
+ "collection_completed_utc": "2026-12-19T16:32:51.590323+00:00",
+ "build_as_of": "2026-12-23",
+ "next_refresh": "2026-12-27",
+ "refresh_schedule": "매주 일요일 00:30 KST (토요일 15:30 UTC)",
+ "stale_after_days": 8,
+ "site": "https://lucyleeswiss-lab.github.io/genrank-ai-jury",
+ "attribution": "Source: GenRank.com"
+}

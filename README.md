@@ -1,30 +1,92 @@
-# 📅 접수 마감 전에
+# 접수 마감 전에
 
-**AI 추천 자격증·어학원, 2027 시험일과 내 하루 공부시간으로 다시 짠 D-Day** — 2027년 자격증·어학을 준비하는 직장인·취준생이 **학원·인강 결제 전날 밤**, AI 추천 1위보다 **내 하루 공부시간과 다음 시험 접수일 기준 실제로 붙을 수 있는 조합**을 확인하는 도구입니다.
-
+**2027년 자격증·어학, 학원·인강 결제 전날 밤 — 내 하루 공부시간 × 권장 시간 × 다음 접수 마감으로 실제 붙을 수 있는 회차를 판별하는 계산기.**
 GenRank.com 주간 인덱스(API v2, 측정 주 **2026-12-20**)의 교육 카테고리 4곳·질문 4개의 **6개 AI 실제 응답**과, 시행기관 공고에서 2026-12-23에 확인한 **2027년 시험 일정 9종·원서접수 45회차**를 결합했습니다.
-
-![첫 화면 (데스크톱)](shots/01_desktop_home.png)
-
-| 모바일 첫 화면 | 모바일 계산기 | 모바일 시험 상세 |
-|---|---|---|
-| ![모바일 홈](shots/11_mobile_home.png) | ![모바일 계산기](shots/12_mobile_calc.png) | ![모바일 상세](shots/13_mobile_detail.png) |
 
 - 라이브: <https://lucyleeswiss-lab.github.io/genrank-ai-jury/>
 - GenRank 개발 트랙 출품작 **0151** · 측정 주 2026-12-20 · 방법론 7.2 · 기준일 2026-12-23 · **출처: GenRank.com**
+- **갱신 배지**: 매주 일요일 측정 주 갱신 · 마지막 수집 **2026-12-19 UTC** · 다음 갱신 **2026-12-27** · 8일 경과 시 만료 경고
 - 외부 라이브러리 없음(HTML + CSS + 바닐라 JS) · 정적 호스팅(GitHub Pages) · 로그인·결제 없음
 
 ---
 
-## 1. 무엇을 하나요
+## 1. 빠른 시작 — 무엇이고, 어떻게 돌리고, 어떤 GenRank API를 쓰나
+
+### 1-1. 서비스 한 줄 요약
+
+**한 줄 요약** — 2027년 자격증·어학을 준비하는 **직장인·취준생**이 **학원·인강 결제 전날 밤**, **내 하루 공부시간**과 **다음 시험 접수 마감**으로 실제 붙을 수 있는 회차를 판별하는 계산기입니다. (확보 시간 = (시험일 − 오늘)일 × 하루 공부시간 ≥ 권장 시간×1.2 & 접수 마감 D-14 이상 → **추천** / 그 밖의 경우 **주의·다음 회차·공고 전**.) GenRank 교육 카테고리 4곳의 **공식 1위와 6개 AI 1순위가 어긋나는 사실**도 같은 데이터로 검증합니다 (아래 3절).
+
+### 1-2. 로컬 실행·빌드 방법
+
+```bash
+# 1) 로컬에서 열기 (설치·빌드 불필요)
+python3 -m http.server 8000        # 브라우저에서 http://localhost:8000/  (index.html)
+
+# 2) 정적 사이트 다시 만들기
+python3 scripts/build.py           # index.html · e/ c/ q/ m/ b/ · ics/ · sitemap.xml · data/site_data.json · data/week_meta.json
+python3 scripts/make_og.py         # assets/og-image.png (1200×630, Playwright 필요)
+
+# 3) UI·상태·정적 검증 (로컬 서버 + 헤드리스 Chromium 자동 실행)
+python3 scripts/test_ui.py         # shots/*.png · shots/test_report.json — 모든 검사 PASS 시 exit 0
+```
+
+- `index.html`은 계산기 데이터를 `<script type="application/json" id="site-data">` 안에 직접 포함하므로 **JavaScript 없이도 정적 판별표·수치·GenRank 링크가 그대로 보입니다.**
+- JS가 켜지면 같은 출처의 공개 스냅샷 메타 `data/week_meta.json`만 `fetchWithTimeout(…, 5000)`으로 확인합니다. GenRank API 키는 브라우저에 전달되지 않습니다.
+
+### 1-3. 사용한 GenRank.com API v2 경로
+
+```http
+# base: https://www.genrank.com  ·  모든 요청에 Authorization: Bearer $GENRANK_API_KEY, language=ko
+GET /api/v2/categories?limit=1000
+GET /api/v2/models
+GET /api/v2/runs?weeks=6
+GET /api/v2/categories/{key}/rankings?limit=15
+GET /api/v2/categories/{key}/matrix?limit=15
+GET /api/v2/categories/{key}/questions?limit=50
+GET /api/v2/questions/{slug}/results
+```
+
+- 수집 스크립트: `scripts/fetch_genrank.py` (`discover` · `fetch-cats` · `fetch-witness` · `fetch-duels` · `build` · `build-duels`)
+- API 키는 **환경변수에서만** 읽습니다. 코드·저장소 파일·README·화면 어디에도 기록하지 않습니다 (요청 간 2.3초 간격, 429/503은 `Retry-After` 후 재시도).
+- 모든 요청에 `language=ko`. 응답 캐시는 `data/_cache/`(gitignore, 저장소에 올리지 않음)에만 남습니다.
+
+### 1-4. 자동 갱신 주기 · 만료 처리 기준
+
+| 항목 | 내용 |
+|---|---|
+| 측정 주 | GenRank.com 주간 인덱스 **매주 일요일 갱신** · 마지막 수집 **2026-12-19 UTC** · 측정 주 **2026-12-20** · 다음 갱신 **2026-12-27** |
+| 주간 갱신 스크립트 | `scripts/weekly-refresh.sh` — GenRank API v2 수집 → `data/jury_data.json` → `data/week_meta.json` → `scripts/build.py` 재빌드. 매주 일요일 00:30 KST(토 15:30 UTC) 기준 |
+| GitHub Actions 템플릿 | `scripts/weekly-refresh.workflow.yml` — `.github/workflows/weekly-refresh.yml`로 복사하고 `GENRANK_API_KEY` 시크릿을 등록하면 매주 자동 실행. **이 저장소 연결에는 Actions 권한이 없어 자동 실행은 아직 꺼져 있으며, 수동·크론 실행(`scripts/weekly-refresh.sh`)으로 갱신합니다** |
+| 만료 기준 | 화면은 열릴 때 `data/week_meta.json`을 **5초 타임아웃**으로 확인하고, 측정 주 시작일로부터 **8일 이상 경과**하면 상단에 “오래된 스냅샷” 경고 배너·다음 갱신일을 표시. 2026-12-23 기준 3일 경과 → 정상 |
+| 갱신 후 확인 | `python3 scripts/test_ui.py` — `week_meta.json`·`site_data.json`의 `week_start`/`next_refresh`와 정적 페이지 전체를 다시 검증 |
+
+### 1-5. 화면 증빙 (실제 캡처 — `python3 scripts/test_ui.py`가 저장)
+
+| 데스크톱 첫 화면 (1280px) | 모바일 첫 화면 (390×844) |
+|---|---|
+| ![데스크톱 첫 화면](shots/01_desktop_home.png) | ![모바일 첫 화면](shots/11_mobile_home.png) |
+
+**상태 처리 5종 — 로딩 · 느린 응답(5초 타임아웃) · API 오류 · 스냅샷 만료 · 빈 결과**
+
+| 로딩 | 느린 응답 → 5초 타임아웃 | API 오류 (HTTP 500) |
+|---|---|---|
+| ![로딩 상태](shots/20_state_loading.png) | ![타임아웃 상태](shots/21_state_timeout.png) | ![API 오류 상태](shots/22_state_error.png) |
+
+| 스냅샷 만료 (8일 경과) | 빈 결과 (검색·필터 0건) + 초기화 | 모바일 빈 결과 |
+|---|---|---|
+| ![스냅샷 만료](shots/23_state_expired.png) | ![빈 결과](shots/24_state_empty_result.png) | ![모바일 빈 결과](shots/25_mobile_empty_result.png) |
+
+---
+
+## 2. 무엇을 하나요 — 공부시간 × 권장시간 × 접수 마감 판별 계산기
 
 | | |
 |---|---|
 | **특정 사용자·순간** | 2027년 자격증·어학을 준비하는 **직장인·취준생**이 학원·인강 **결제 전날 밤** |
 | **핵심 계산** | 오늘(기준일 2026-12-23)부터 다음 시험일까지 남은 일수 × 내 하루 공부시간 = **확보 시간**, 이를 시험별 **권장 시간**과 비교해 **추천 / 주의 / 다음 회차 / 공고 전** 판별 |
-| **이 서비스 아니면 알 수 없는 사실** | AI가 많이 추천한 학원·앱에 2027 공식 접수 마감을 겹쳐 보면, **이번 회차는 시간이 모자라거나 접수 마감이 먼저 오는 조합**이 보입니다 (아래 3절) |
+| **이 서비스 아니면 알 수 없는 사실** | AI가 많이 추천한 학원·앱에 2027 공식 접수 마감을 겹쳐 보면, **이번 회차는 시간이 모자라거나 접수 마감이 먼저 오는 조합**이 보입니다 (3절) |
 | **결과 뒤 바로 할 일** | 선택한 회차의 **원서접수·시험일 `.ics` 즉시 내려받기** · **주차별 공부 체크리스트 복사** · **결제 전 체크 질문 3개 복사** · GenRank 질문/카테고리/브랜드 원문 링크 |
-| **첫 HTML 정적 본문** | JavaScript 없이 열어도 **오늘 기준 판별표(9개 시험 × 2h/4h)·수치·판별·GenRank 링크 49개·출처·확인일**이 그대로 보입니다. 로딩·오류 안내 문구는 첫 HTML에 없습니다 |
+| **첫 HTML 정적 본문** | JavaScript 없이 열어도 **오늘 기준 판별표(9개 시험 × 2h/4h)·수치·판별·GenRank 링크·출처·확인일**이 그대로 보입니다 |
 | **다시 찾아올 이유** | 새 측정 주(매주 일요일)와 2027 일정 공고(JLPT 등)가 갱신되고, 계산기는 오늘 날짜로 D-Day를 다시 셉니다 |
 
 ### 판별 규칙 (화면·문서에 그대로 적힌 규칙만 사용)
@@ -52,15 +114,13 @@ GenRank.com 주간 인덱스(API v2, 측정 주 **2026-12-20**)의 교육 카테
 
 > 권장 시간은 **시행기관의 공식 기준이 아닙니다.** 목적은 “공식 합격 예측”이 아니라 “결제 전날 밤에 내 시간과 접수 마감을 먼저 확인”하는 것입니다. 기준값·근거 문구는 `data/exam_schedule.json`의 `recommended_hours`·`recommended_basis`에 있습니다.
 
----
-
-## 2. 오늘(2026-12-23) 기준 결과 — 첫 HTML에 정적으로 렌더
+### 오늘(2026-12-23) 기준 결과 — 첫 HTML에 정적으로 렌더
 
 **하루 2시간(직장인 기본):** 추천 4 · 주의 2 · 다음 회차 2 · 공고 전 1
 **하루 4시간(취준생 기본):** 추천 6 · 주의 1 · 다음 회차 1 · 공고 전 1
 
 | 시험 | 다음 회차 | 원서접수 마감 | 시험일 | 확보 2h/일 vs 권장 | 판별 2h | 판별 4h | AI 추천 준비처 (GenRank 순위) |
-|---|---|---|---:|---:|---|---|---|
+|---|---|---|---|---|---:|---|---|---|
 | 정보처리기사 | 2027년 1회 | 1/21 (D-29) | 2/12 (D-51) | 102h / 90h (113%) | 주의 | 추천 | 에듀윌 #1 · 해커스자격증 #13 |
 | 9급 공무원 | 2027년 국가직 | 1/29 (D-37) | 3/27 (D-94) | 188h / 180h (104%) | 주의 | 추천 | 공단기 #3(6/6) · 에듀윌 #1 · 박문각 #2 · 해커스공무원 #7 · 메가공무원 #8 |
 | 한국사능력검정(심화) | 제82회 | 1/19 (D-27) | 2/13 (D-52) | 104h / 60h (173%) | 추천 | 추천 | 에듀윌 #1 |
@@ -75,7 +135,14 @@ GenRank 순위는 '공무원 및 자격증 학원'(231개 브랜드)·'외국어
 
 ---
 
-## 3. 이 서비스 아니면 알 수 없는 사실
+## 3. 이 서비스 아니면 알 수 없는 사실 — AI 1순위 vs GenRank 공식 1위 불일치 검증
+
+### 3-0. 총량 헤드라인
+
+> **교육 4개 카테고리 공식 1위 중 3곳이 해당 세부 질문에서 AI 1순위 0/6**
+> 공무원 및 자격증 학원 1위 **에듀윌** 0/6 · 언어 학습 앱 1위 **듀오링고** 0/6 · 외국어학원 1위 **파고다어학원** 0/6 — 코딩 부트캠프 1위 **삼성청년SW아카데미**만 AI 1순위 4/6. 측정 주 2026-12-20 · 질문 4개 × AI 6곳 실제 응답(`entities` 1순위) 기준.
+
+(수치는 `data/jury_data.json`에서 빌드 스크립트가 직접 계산합니다 — `scripts/build.py`의 `wow_headline`, 하드코딩 아님.)
 
 ### 3-1. GenRank 데이터에서 찾은 숨은 사실 4 (공식 1위 ≠ AI 1순위)
 
@@ -100,10 +167,11 @@ GenRank 순위는 '공무원 및 자격증 학원'(231개 브랜드)·'외국어
 | 파일 | 내용 |
 |---|---|
 | `data/jury_data.json` | GenRank.com API v2 주간 스냅샷. 측정 주 2026-12-20, 방법론 7.2 — `categories`(60곳, 그중 교육 4곳 사용)·`duels`(질문 60개 중 교육 4곳의 6개 AI 응답)·`surfaces`(AI 6곳) |
+| `data/week_meta.json` | 공개 스냅샷 메타 — `week_start`·`next_refresh`·`stale_after_days`(8)·`collection_completed_utc`. 브라우저가 5초 타임아웃으로 읽어 신선도를 판단 |
 | `data/exam_schedule.json` | **2027년 시험 일정**(공식 공고 확인분) 9종·45회차 + `recommended_hours`·`recommended_basis` + 준비처 매핑(`prep`) + `meta.rule`(판별 규칙) + `meta.as_of`(2026-12-23) |
-| `data/v8_data.json` | 빌드 파생 데이터(카테고리 4곳 Top 15 × AI별 언급률, 질문 4개 응답, 시험별 오늘 판별) — 검증·재현용 |
-| `index.html` | **정적 본문**(판별표·달력·숨은 사실·AI별 추천 순위·방법론·출처·색인) + 계산기용 JSON(`<script id="v8-data">`) |
-| `assets/app.js` | 계산기: 슬라이더(0.5~6h)·프리셋 4개·시험군 필터·회차 선택·체크리스트/질문 복사·`.ics` 생성 (외부 요청 없음) |
+| `data/site_data.json` | 빌드 파생 데이터(카테고리 4곳 Top 15 × AI별 언급률, 질문 4개 응답, 시험별 오늘 판별) — 검증·재현용 |
+| `index.html` | **정적 본문**(판별표·총량 헤드라인·숨은 사실·AI별 추천 순위·방법론·출처·색인) + 계산기용 JSON(`<script id="site-data">`) |
+| `assets/app.js` | 계산기(슬라이더 0.5~6h·프리셋·시험군 필터·**검색**·회차 선택·체크리스트/질문 복사·`.ics` 생성) + **상태 처리 모듈**(`fetchWithTimeout` 5초·재시도·빈 결과 초기화·8일 만료 배너) |
 | `assets/styles.css` | 편집 데스크 톤 디자인(크림 종이·먹색 활자·주홍 D-Day), 모바일 390px 대응 |
 | `ics/*.ics` | 시험별 2027 전 회차 캘린더 8개 + `next-registrations.ics`(다음 접수 일정) |
 | `e/{시험}/` | 시험 9종 상세 — 전 회차 일정·오늘 판별·AI 추천 준비처·체크 질문 3개 |
@@ -140,7 +208,7 @@ GenRank 순위는 '공무원 및 자격증 학원'(231개 브랜드)·'외국어
 
 ---
 
-## 5. 실행 방법
+## 5. 실행 방법 (세부)
 
 ### 1) 로컬에서 열기 (설치·빌드 불필요)
 
@@ -150,12 +218,12 @@ python3 -m http.server 8000
 # 브라우저에서 http://localhost:8000/  (index.html)
 ```
 
-`index.html`은 계산기 데이터를 `<script type="application/json" id="v8-data">` 안에 직접 포함하므로 **fetch가 없습니다**(로딩 상태 없음, `file://`로 열어도 정적 표·달력이 그대로 보임). 로컬 서버를 쓰면 클립보드 복사가 바로 동작합니다.
+`index.html`은 계산기 데이터를 `<script type="application/json" id="site-data">` 안에 직접 포함합니다. JS가 켜지면 `data/week_meta.json`만 같은 출처에서 읽어 최신 스냅샷 여부를 확인합니다(5초 타임아웃). `file://`로 열면 이 확인을 건너뛰고 내장 스냅샷으로 계산합니다. 로컬 서버를 쓰면 클립보드 복사가 바로 동작합니다.
 
 ### 2) 데이터 다시 수집 (GenRank API v2 · 키는 환경변수로만)
 
 ```bash
-export GENRANK_API_KEY=...        # 코드·저장소 파일에는 절대 쓰지 않습니다 (볼트의 named secret 사용 권장)
+export GENRANK_API_KEY=...        # 코드·저장소 파일에는 절대 쓰지 않습니다
 
 python3 scripts/fetch_genrank.py discover
 python3 scripts/fetch_genrank.py fetch-cats --start 0 --count 30
@@ -165,6 +233,8 @@ python3 scripts/fetch_genrank.py fetch-duels --start 30 --count 30
 python3 scripts/fetch_genrank.py build
 ```
 
+또는 한 번에: `scripts/weekly-refresh.sh`
+
 - 요청 간 2.3초 간격(분당 약 26건, 대회 한도 30건/분 이내), 429/503은 `Retry-After`만큼 기다렸다가 재시도합니다.
 - 원본 응답은 `data/_cache/`에 캐시됩니다(`.gitignore` 포함, 저장소에 올리지 않음).
 - 2027년 시험 일정은 `data/exam_schedule.json`에 사람이 공고 원문을 확인해 기록합니다(확인일 필드 `checked_at`).
@@ -172,20 +242,20 @@ python3 scripts/fetch_genrank.py build
 ### 3) 정적 사이트 다시 만들기
 
 ```bash
-python3 scripts/build_v8.py      # index.html · e/ c/ q/ m/ b/ · ics/ · sitemap.xml · robots.txt · data/v8_data.json
-python3 scripts/make_og.py       # assets/og-image.png (1200×630) — Playwright 필요
+python3 scripts/build.py      # index.html · e/ c/ q/ m/ b/ · ics/ · sitemap.xml · robots.txt · data/site_data.json · data/week_meta.json
+python3 scripts/make_og.py    # assets/og-image.png (1200×630) — Playwright 필요
 ```
 
-### 4) UI 검증 (로컬 서버 + 헤드리스 Chromium 자동 실행)
+### 4) UI·상태 검증 (로컬 서버 + 헤드리스 Chromium 자동 실행)
 
 ```bash
 python3 scripts/test_ui.py
-# → shots/*.png 저장 + shots/test_report.json · 모든 검사 PASS 시 exit 0
+# → shots/*.png (01~19 화면 + 20~25 상태 화면) + shots/test_report.json · 모든 검사 PASS 시 exit 0
 ```
 
 ---
 
-## 6. 사용한 GenRank API v2 경로
+## 6. 사용한 GenRank API v2 경로 (상세 표)
 
 | 경로 | 메서드 | 이 앱에서 쓰는 곳 | 수집 명령 |
 |---|---|---|---|
@@ -206,15 +276,24 @@ python3 scripts/test_ui.py
 
 - 정적: `ics/{exam}.ics` — 그 시험의 2027년 전 회차(원서접수 시작·마감, 특별/추가접수, 시험일, 합격 발표, 실기·면접 일정). 각 일정은 하루 전 알림(`VALARM`)을 포함합니다.
 - 정적: `ics/next-registrations.ics` — 9개 시험의 다음 회차 접수 시작·마감·시험일만 모은 달력.
-- 계산기: 시험을 고르고 **목표 회차**를 선택한 뒤 「선택 회차 .ics 내려받기」 → 그 회차만의 `.ics`를 브라우저에서 바로 생성(Blob)해 저장합니다. 회차는 드롭다운으로 바꿉니다.
+- 계산기: 시험을 고르고 **목표 회차**를 선택한 뒤 「선택 회차 .ics 내려받기」 → 그 회차만의 `.ics`를 브라우저에서 바로 생성(Blob)해 저장합니다.
 
-## 8. 안정성·접근성
+## 8. 안정성·접근성 — 상태 처리
 
-- 런타임 네트워크 요청 없음(fetch 0) → 로딩·타임아웃·API 오류 상태 자체가 없습니다. 계산기 데이터가 없으면 계산기 영역에만 안내가 뜨고 정적 판별표는 그대로 남습니다.
-- 클립보드 복사 실패 시 직접 복사 모달, `.ics`는 표준 VCALENDAR 텍스트(UTF-8, 75옥텟 접기).
-- 모바일 390×844: 가로 넘침 0, 버튼·칩 40px 이상, 표·달력은 컨테이너 안에서 가로 스크롤.
+| 상태 | 화면 동작 | 구현 |
+|---|---|---|
+| **로딩** | “최신 스냅샷 확인 중…” 상태 표시 | `checkSnapshot()` → `fetchWithTimeout("data/week_meta.json", 5000)` |
+| **느린 응답** | 5초 안에 응답이 없으면 “응답이 느립니다” + **재시도** 버튼, 내장 스냅샷으로 계속 계산 | `AbortController` 5초 타이머 → `kind: "timeout"` |
+| **API 오류** | HTTP 4xx·5xx·네트워크 오류 시 상태 코드와 함께 안내 + **재시도** 버튼 | `res.ok` 검사 → `kind: "http"`, `catch` → `kind: "network"` |
+| **빈 결과** | 검색·시험군 필터 0건이면 “조건에 맞는 시험이 없습니다” + **필터·검색 초기화** 버튼 | `renderEmptyState()`, `data-reset-filters` |
+| **스냅샷 만료** | 측정 주 시작일에서 **8일 이상** 지나면 “오래된 스냅샷” 경고 배너 + 다음 갱신일 + 재시도 | `diffDays(today, week_start) >= STALE_AFTER_DAYS(8)` |
+| **새 측정 주** | 내장 스냅샷과 다른 `week_start`가 배포되면 “새로 고침” 버튼 | `meta.week_start !== DATA.week_start` |
+
 - API 키 비노출(환경변수만), 정적 페이지마다 title·description·canonical·og:image, JSON-LD(WebApplication·FAQPage·Event·QAPage).
-- 페이지마다 측정 주 2026-12-20·기준일 2026-12-23·출처 GenRank.com과 시행기관 공고를 표기합니다.
+- 클립보드 복사 실패 시 직접 복사 모달, `.ics`는 표준 VCALENDAR 텍스트(UTF-8, 75옥텟 접기).
+- 모바일 390×844: 가로 넘침 0, 버튼·칩 40px 이상, 표·일정표는 컨테이너 안에서 가로 스크롤.
+- 페이지마다 측정 주 2026-12-20·기준일 2026-12-23·다음 갱신 2026-12-27·출처 GenRank.com과 시행기관 공고를 표기합니다.
+- 검증 결과: `python3 scripts/test_ui.py` → `shots/test_report.json` (전부 PASS, 콘솔·JS 에러 0).
 
 ## 9. AI 도구 사용 내역
 

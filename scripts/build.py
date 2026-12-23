@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""정적 사이트 생성기 — 「📅 접수 마감 전에」 v8 (GenRank 개발 트랙 출품작 0151)
+"""정적 사이트 생성기 — 「접수 마감 전에」 v9 (GenRank 개발 트랙 출품작 0151)
 
 입력
   data/jury_data.json      GenRank.com API v2 주간 스냅샷 (측정 주 2026-12-20, 방법론 7.2)
@@ -13,11 +13,11 @@
   m/{AI}/index.html          AI 6곳 — 카테고리별 최다 언급 브랜드 · 질문별 1순위
   b/{카테고리}/{브랜드}/      교육 카테고리 Top 15 브랜드 60곳
   ics/{시험}.ics             2027 전 회차 캘린더 · ics/next-registrations.ics
-  data/v8_data.json          파생 데이터(검증·재현용)
+  data/site_data.json          파생 데이터(검증·재현용)
   sitemap.xml · robots.txt · .nojekyll
 
 실행:
-    python3 scripts/build_v8.py
+    python3 scripts/build.py
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ DATA = ROOT / "data"
 SITE = "https://lucyleeswiss-lab.github.io/genrank-ai-jury"
 GR = "https://www.genrank.com/ko-kr"
 BRAND = "접수 마감 전에"
-TITLE = "📅 접수 마감 전에 — AI 추천 자격증·어학원, 2027 시험일과 내 하루 공부시간으로 다시 짠 D-Day"
+TITLE = "접수 마감 전에 — AI 추천 자격증·어학원, 2027 시험일과 내 하루 공부시간으로 다시 짠 D-Day"
 TAGLINE = "2027년 자격증·어학을 준비하는 직장인·취준생이 학원·인강 결제 전날 밤, AI 추천 1위보다 내 하루 공부시간과 다음 시험 접수일 기준 실제로 붙을 수 있는 조합을 확인하는 도구"
 TODAY = date(2026, 12, 23)
 EDU_KEYS = [
@@ -66,6 +66,26 @@ WD = ["월", "화", "수", "목", "금", "토", "일"]
 GROUP_LABEL = {"tech": "국가기술자격", "gov": "공무원·한국사", "data": "데이터자격", "lang": "어학", "pro": "국가전문자격"}
 GROUP_ORDER = ["tech", "gov", "data", "lang", "pro"]
 BADGE_LABEL = {"ok": "추천", "warn": "주의", "next": "다음 회차", "pre": "공고 전"}
+STALE_AFTER_DAYS = 8
+
+
+def week_meta(jury):
+    """공개 스냅샷 메타 — 브라우저가 5초 타임아웃으로 읽어 신선도(8일 만료)를 판단합니다."""
+    ws = d_parse(jury["week_start"])
+    return {
+        "source": "GenRank.com API v2",
+        "week_start": jury["week_start"],
+        "previous_week": jury.get("previous_week"),
+        "methodology_version": jury.get("methodology_version"),
+        "generated_at": jury.get("generated_at"),
+        "collection_completed_utc": (jury.get("latest_run") or {}).get("completed_at"),
+        "build_as_of": TODAY.isoformat(),
+        "next_refresh": (ws + timedelta(days=7)).isoformat(),
+        "refresh_schedule": "매주 일요일 00:30 KST (토요일 15:30 UTC)",
+        "stale_after_days": STALE_AFTER_DAYS,
+        "site": SITE,
+        "attribution": "Source: GenRank.com",
+    }
 
 
 # ────────────────────────────── 공통 유틸 ──────────────────────────────
@@ -528,7 +548,7 @@ def exam_ics(exam) -> str:
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//genrank-ai-jury//v8//KO",
+        "PRODID:-//genrank-ai-jury//v9//KO",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         f"X-WR-CALNAME:{ics_escape('접수 마감 전에 · ' + exam['name'])}",
@@ -572,7 +592,7 @@ def exam_ics(exam) -> str:
 
 def next_ics(exams, today: date) -> str:
     lines = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//genrank-ai-jury//v8//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//genrank-ai-jury//v9//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
         "X-WR-CALNAME:접수 마감 전에 · 2027 다음 원서접수", "X-WR-TIMEZONE:Asia/Seoul",
     ]
     for e in exams:
@@ -625,7 +645,7 @@ def head(title, desc, path, depth=0, og_title=None, extra_ld=None):
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="📅 접수 마감 전에">
+<meta property="og:site_name" content="접수 마감 전에">
 <meta property="og:title" content="{esc(og)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
@@ -653,11 +673,12 @@ def topbar(depth=0, active=""):
   <div class="wrap topbar-inner">
     <a class="brand" href="{p or './'}">
       <span class="brand-seal" aria-hidden="true">D-DAY</span>
-      <span class="brand-text"><strong>접수 마감 전에</strong><span>AI 추천 자격증·어학원, 2027 시험일로 다시 짠 D-Day</span></span>
+      <span class="brand-text"><strong>접수 마감 전에</strong><span>공부시간 × 권장시간 × 접수 마감 판별 계산기</span></span>
     </a>
     <div class="topbar-meta">
       <span class="week-tag">기준일 <b>2026-12-23</b></span>
       <span class="week-tag">측정 주 <b>2026-12-20</b></span>
+      <span class="week-tag">다음 갱신 <b>2026-12-27</b></span>
       <a class="src-link" href="{GR}" target="_blank" rel="noopener">출처: GenRank.com ↗</a>
     </div>
   </div>
@@ -670,11 +691,11 @@ def footer(depth=0):
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="foot-brand">
-      <strong>📅 접수 마감 전에</strong>
+      <strong>접수 마감 전에</strong>
       <p>2027년 자격증·어학을 준비하는 직장인·취준생이 학원·인강 결제 전날 밤, AI 추천 1위보다 내 하루 공부시간과 다음 시험 접수일 기준 실제로 붙을 수 있는 조합을 확인하는 도구.</p>
     </div>
     <div class="foot-cols">
-      <div><b>데이터</b><span>GenRank.com 주간 인덱스(API v2) · 측정 주 2026-12-20 · 방법론 7.2</span><span>교육 카테고리 4곳 · 질문 4개의 6개 AI 응답 24개 · 브랜드 Top 15 × 4</span></div>
+      <div><b>데이터</b><span>GenRank.com 주간 인덱스(API v2) · 측정 주 2026-12-20 · 방법론 7.2</span><span>교육 카테고리 4곳 · 질문 4개의 6개 AI 응답 24개 · 브랜드 Top 15 × 4</span><span>마지막 수집 2026-12-19 UTC · 다음 갱신 2026-12-27 · 8일 경과 시 만료 경고</span></div>
       <div><b>일정 출처</b><span>한국산업인력공단(Q-Net) · 인사혁신처 · 국사편찬위원회 · 대한상공회의소 · 한국데이터산업진흥원 · YBM 한국TOEIC위원회 · JLPT 한국실시위원회</span><span>확인일 2026-12-23 · 일정·수수료는 접수 전 시행기관 공고 확인</span></div>
       <div><b>고지</b><span>권장 학습시간은 공식 기준이 아닌 이 도구의 가정입니다.</span><span>GenRank 개발 트랙 출품작 0151 · <a href="{SITE}/" target="_blank" rel="noopener">lucyleeswiss-lab.github.io/genrank-ai-jury</a></span></div>
     </div>
@@ -818,13 +839,29 @@ def render_index(edu, surfaces, exams, facts, events, sched):
     nd = next_deadline
     ne = next_exam
 
-    # KPI
-    kpi = f"""<div class="kpis">
-  <div class="kpi kpi-ok"><span class="kpi-num">{cnt2.get('ok', 0)}</span><span class="kpi-label">추천</span><span class="kpi-note">하루 2시간으로 다음 회차까지 권장 시간의 120% 이상</span></div>
-  <div class="kpi kpi-warn"><span class="kpi-num">{cnt2.get('warn', 0)}</span><span class="kpi-label">주의</span><span class="kpi-note">시간이 빠듯하거나 접수 마감이 14일 미만</span></div>
-  <div class="kpi kpi-next"><span class="kpi-num">{cnt2.get('next', 0)}</span><span class="kpi-label">다음 회차</span><span class="kpi-note">지금 결제하면 다음 회차까지 시간이 모자람</span></div>
-  <div class="kpi kpi-pre"><span class="kpi-num">{cnt2.get('pre', 0)}</span><span class="kpi-label">공고 전</span><span class="kpi-note">시행기관 2027년 일정 미공고(JLPT)</span></div>
-</div>"""
+    # 요약 한 줄 (반복되던 KPI 카드 4개를 없애고 판별표 머리말에 한 줄로 합칩니다)
+    summary_strip = (
+        f'<p class="summary-strip" id="summaryStrip">'
+        f'하루 2시간(직장인 기본): <b>추천 {cnt2.get("ok", 0)}</b> · 주의 {cnt2.get("warn", 0)} · 다음 회차 {cnt2.get("next", 0)} · 공고 전 {cnt2.get("pre", 0)}'
+        f'<span class="ss-sep">|</span>'
+        f'하루 4시간(취준생 기본): <b>추천 {cnt4.get("ok", 0)}</b> · 주의 {cnt4.get("warn", 0)} · 다음 회차 {cnt4.get("next", 0)} · 공고 전 {cnt4.get("pre", 0)}'
+        f'<span class="ss-rule">확보 시간 = (시험일 − 오늘)일 × 하루 공부시간 · 권장 시간은 공식 기준이 아닌 이 도구의 가정</span></p>'
+    )
+
+    # 숨은 사실 총량 헤드라인 — data(jury_data.json → edu)에서 직접 계산합니다 (하드코딩 금지)
+    zero_keys = [k for k in EDU_KEYS if edu[k]["rows"][0]["ai_first"] == 0]
+    zero_txt = " · ".join(
+        f'{edu[k]["official_top"]["name"]}({edu[k]["name"]}) AI 1순위 {edu[k]["rows"][0]["ai_first"]}/6' for k in zero_keys
+    )
+    coding_key = "services-education-coding"
+    coding_top = edu[coding_key]["rows"][0]
+    wow_headline = (
+        f'<div class="wow-headline" id="wow-headline">'
+        f'<span class="wh-k">총량 헤드라인 · GenRank 교육 4개 카테고리 공식 1위 × 해당 세부 질문 AI 1순위</span>'
+        f'<p class="wh-title">교육 4개 카테고리 공식 1위 중 <b>{len(zero_keys)}곳</b>이 해당 세부 질문에서 <b>AI 1순위 0/6</b></p>'
+        f'<p class="wh-sub">{esc(zero_txt)} — {esc(edu[coding_key]["name"])} 1위 {esc(coding_top["name"])}만 AI 1순위 {coding_top["ai_first"]}/6. '
+        f'측정 주 2026-12-20 · 질문 4개 × AI 6곳 실제 응답(entities 1순위) 기준.</p></div>'
+    )
 
     # 이벤트 리스트
     ev_html = "\n".join(
@@ -898,6 +935,9 @@ def render_index(edu, surfaces, exams, facts, events, sched):
         })
     app_payload = {
         "as_of": "2026-12-23", "week_start": "2026-12-20", "methodology": "7.2", "site": SITE,
+        "week_meta_url": "data/week_meta.json", "stale_after_days": STALE_AFTER_DAYS,
+        "next_refresh": (d_parse("2026-12-20") + timedelta(days=7)).isoformat(),
+        "collection_completed_utc": "2026-12-19T16:32:51Z",
         "groups": GROUP_ORDER, "group_label": GROUP_LABEL,
         "models": [{"id": s["model_id"], "short": s["short"], "name": s["name"], "provider": s["provider"], "slug": MODEL_SLUG[s["model_id"]]} for s in surfaces],
         "exams": app_exams,
@@ -964,16 +1004,15 @@ def render_index(edu, surfaces, exams, facts, events, sched):
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">GenRank 개발 트랙 출품작 0151 · 2027 시험 일정 × GenRank AI 추천 × 내 하루 공부시간</p>
-      <h1><span class="h1-cal" aria-hidden="true"><span class="h1-cal-top">2027</span><span class="h1-cal-main">D-DAY</span><span class="h1-cal-bot">접수 달력</span></span><span class="h1-text">접수 마감 전에</span></h1>
-      <p class="hero-sub"><b>2027년 자격증·어학을 준비하는 직장인·취준생</b>이 <b>학원·인강 결제 전날 밤</b>, AI 추천 1위보다 <b>내 하루 공부시간과 다음 시험 접수일 기준 실제로 붙을 수 있는 조합</b>을 확인하는 도구.</p>
-      <p class="hero-lede">AI가 많이 추천한 학원·앱에 <b>오늘</b> 나온 2027 공식 시험일과 <b>내 하루 공부시간</b>을 대면, 같은 1위라도 어떤 조합은 다음 회차에 시간이 모자라고 어떤 조합은 접수 마감이 먼저 옵니다. 아래 표는 <b>2026-12-23</b> 오늘 기준으로 직접 계산해 둔 결과이고, 계산기에서 내 시간으로 다시 계산할 수 있습니다.</p>
+      <p class="kicker">GenRank 개발 트랙 출품작 0151 · 공부시간 × 권장시간 × 접수 마감 판별 계산기</p>
+      <h1>접수 마감 전에</h1>
+      <p class="hero-sub"><b>2027년 자격증·어학</b>, <b>학원 결제 전날 밤</b> — <b>내 하루 공부시간</b>과 <b>다음 접수 마감</b>으로 실제 붙을 수 있는 회차를 계산합니다.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#calculator">내 하루 공부시간으로 다시 계산</a>
-        <a class="btn btn-ghost" href="#judge-table">오늘 기준 판별표 보기</a>
-        <a class="btn btn-ghost" href="ics/next-registrations.ics" download>다음 접수 일정 .ics</a>
+        <a class="btn btn-primary" href="#calculator">내 하루 공부시간으로 계산</a>
+        <a class="btn btn-ghost" href="#judge-table">오늘 기준 판별표</a>
       </div>
-      <p class="hero-meta">라이브: <a href="{SITE}/">{SITE.replace('https://', '')}</a> · 외부 라이브러리 없음 · 로그인·결제 없음</p>
+      <p class="refresh-badge" id="refreshBadge"><span class="rb-dot" aria-hidden="true"></span>매주 일요일 측정 주 갱신 · 마지막 수집 <b>2026-12-19 UTC</b> · 다음 갱신 <b>2026-12-27</b> · 8일 경과 시 만료 경고 · <a href="#stability">갱신·만료 기준</a></p>
+      <div class="data-status" id="dataStatus" role="status" aria-live="polite" hidden></div>
     </div>
     <aside class="hero-card" aria-label="오늘의 다음 관문">
       <div class="hc-head"><span>오늘의 다음 관문</span><span class="hc-date">2026-12-23(수)</span></div>
@@ -997,19 +1036,11 @@ def render_index(edu, surfaces, exams, facts, events, sched):
   </div>
 </section>
 
-<section class="wrap section" id="summary">
-  <div class="section-head">
-    <span class="kicker">오늘 기준 요약 · 하루 2시간(직장인 기본)</span>
-    <h2>9개 시험 중 추천 {cnt2.get('ok', 0)} · 주의 {cnt2.get('warn', 0)} · 다음 회차 {cnt2.get('next', 0)} · 공고 전 {cnt2.get('pre', 0)}</h2>
-    <p class="lede">하루 4시간(취준생 기본)이면 추천 {cnt4.get('ok', 0)} · 주의 {cnt4.get('warn', 0)} · 다음 회차 {cnt4.get('next', 0)} · 공고 전 {cnt4.get('pre', 0)}입니다. 확보 시간 = (시험일 − 오늘)일 × 하루 공부시간, 권장 시간은 공식 기준이 아닌 이 도구의 가정입니다.</p>
-  </div>
-  {kpi}
-</section>
-
 <section class="wrap section" id="judge-table">
   <div class="section-head">
-    <span class="kicker">정적 판별표 · 기준일 2026-12-23 · 자바스크립트 없이도 이 표가 먼저 보입니다</span>
+    <span class="kicker">오늘 기준 정적 판별표 · 기준일 2026-12-23 · 자바스크립트 없이도 이 표가 먼저 보입니다</span>
     <h2>2027 시험별 D-Day와 내 시간 — 지금 결제해도 다음 회차에 붙을 수 있나</h2>
+    {summary_strip}
     <p class="lede"><b>추천</b> = 확보 시간 ≥ 권장×1.2이고 원서접수 마감까지 D-14 이상 · <b>주의</b> = 확보 시간 ≥ 권장이지만 1.2배 미만, 또는 접수 마감 D-14 미만 · <b>다음 회차</b> = 확보 시간 &lt; 권장 · <b>공고 전</b> = 시행기관 2027년 일정 미공고. 각 시험 이름을 누르면 전체 회차 일정·AI 추천 준비처·체크리스트가 있는 시험 페이지로 갑니다.</p>
   </div>
   <div class="table-wrap">
@@ -1023,44 +1054,6 @@ def render_index(edu, surfaces, exams, facts, events, sched):
     </table>
   </div>
   <p class="table-note">GenRank 순위는 '공무원 및 자격증 학원'(231개 브랜드)·'외국어학원'(278)·'언어 학습 앱'(200)·'코딩 부트캠프'(206) 카테고리의 측정 주 2026-12-20 공식 순위입니다. 각 브랜드가 그 시험 과정을 여는지는 브랜드마다 다릅니다 — 과정 개설은 학원에서 확인하세요. 준비처를 누르면 브랜드별 AI 언급률 페이지로, 이름 옆 'GenRank' 링크는 genrank.com으로 연결됩니다.</p>
-</section>
-
-<section class="wrap section" id="discovery-sec">
-  <div class="section-head">
-    <span class="kicker">이 서비스 아니면 알 수 없는 사실 · GenRank × 2027 공식 일정 × 내 하루 시간</span>
-    <h2>오늘의 발견 — AI 1순위 추천을 결제 전에 시간으로 검산하면</h2>
-  </div>
-  {discovery}
-</section>
-
-<section class="wrap section" id="calendar-2027">
-  <div class="section-head">
-    <span class="kicker">2027년 1~12월 · 원서접수 기간과 시험일</span>
-    <h2>2027 시험 달력 — 접수는 시험보다 먼저 닫힌다</h2>
-    <p class="lede">막대는 원서접수 기간, 점은 시험일, 회색 점은 합격 발표, 파란 점은 실기·면접입니다. 각 줄의 시험 이름을 누르면 전 회차 일정이 있는 시험 페이지로 갑니다.</p>
-  </div>
-  {tl_chart(exams, TODAY)}
-</section>
-
-<section class="wrap section" id="hidden-facts">
-  <div class="section-head">
-    <span class="kicker">GenRank 주간 인덱스(API v2) · 측정 주 2026-12-20 · 방법론 7.2 · 6개 AI × 4개 질문</span>
-    <h2>GenRank 데이터에서 찾은 숨은 사실 4 — 공식 1위와 AI 1순위는 다르다</h2>
-    <p class="lede">'AI가 추천한 학원'은 하나가 아닙니다. GenRank 종합 순위 1위와, 실제 질문에 6개 AI가 1순위로 꼽은 브랜드가 어긋나는 곳을 원문 응답에서 세었습니다. 모든 수치는 질문 4개 × AI 6곳의 실제 응답(<code>entities</code>의 1순위)과 카테고리 언급 행렬에서 직접 계산했습니다.</p>
-  </div>
-  <div class="facts-grid">
-{facts_block}
-  </div>
-</section>
-
-<section class="wrap section" id="ai-ranking">
-  <div class="section-head">
-    <span class="kicker">AI별 추천 순위 — 같은 카테고리에서도 AI마다 1순위 브랜드가 다르다</span>
-    <h2>AI 6곳의 카테고리별 최다 언급 브랜드 (측정 주 2026-12-20)</h2>
-    <p class="lede">각 칸은 그 AI의 응답(시험 시도) 중 해당 브랜드를 언급한 비율이 가장 높은 곳입니다. 브랜드 이름을 누르면 그 브랜드의 AI별 언급률 페이지로, AI 이름을 누르면 그 AI가 4개 카테고리에서 어떻게 추천했는지 볼 수 있습니다.</p>
-  </div>
-  {ai_table}
-  <p class="table-note">GenRank 카테고리 원문: <a href="{cat_url('services-education-certification')}" target="_blank" rel="noopener">공무원 및 자격증 학원 ↗</a> · <a href="{cat_url('services-education-language')}" target="_blank" rel="noopener">외국어학원 ↗</a> · <a href="{cat_url('software-education-languages')}" target="_blank" rel="noopener">언어 학습 앱 ↗</a> · <a href="{cat_url('software-education-coding')}" target="_blank" rel="noopener">코딩 부트캠프 ↗</a> · 질문 원문: <a href="{q_url('education-certification-best-general')}" target="_blank" rel="noopener">9급 공무원 학원 ↗</a> · <a href="{q_url('education-language-best-general')}" target="_blank" rel="noopener">스페인어·프랑스어 학원 ↗</a> · <a href="{q_url('education-languages-best-general')}" target="_blank" rel="noopener">토익 공부 앱 ↗</a> · <a href="{q_url('education-coding-best-general')}" target="_blank" rel="noopener">코딩 부트캠프 ↗</a></p>
 </section>
 
 <section class="wrap section" id="calculator">
@@ -1091,6 +1084,11 @@ def render_index(edu, surfaces, exams, facts, events, sched):
         <button type="button" class="chip filter" data-group="lang">어학</button>
         <button type="button" class="chip filter" data-group="pro">국가전문자격</button>
       </div>
+      <div class="calc-search">
+        <label for="examSearch">시험·준비처 검색</label>
+        <input type="search" id="examSearch" placeholder="예: 정보처리, 토익, 에듀윌" autocomplete="off" spellcheck="false">
+        <span class="search-hint">검색·필터 결과가 0건이면 빈 결과 안내와 <b>필터·검색 초기화</b> 버튼이 나타납니다.</span>
+      </div>
       <p class="calc-summary" id="calcSummary" aria-live="polite">하루 2시간 기준 · 오늘 2026-12-23 · 9개 시험: 추천 {cnt2.get('ok', 0)} · 주의 {cnt2.get('warn', 0)} · 다음 회차 {cnt2.get('next', 0)} · 공고 전 {cnt2.get('pre', 0)}</p>
     </div>
     <div class="table-wrap">
@@ -1103,6 +1101,48 @@ def render_index(edu, surfaces, exams, facts, events, sched):
     </div>
     <div class="detail-panel" id="examDetail" hidden aria-live="polite"></div>
   </div>
+</section>
+
+<section class="wrap section" id="hidden-facts">
+  <div class="section-head">
+    <span class="kicker">GenRank 주간 인덱스(API v2) · 측정 주 2026-12-20 · 방법론 7.2 · 6개 AI × 4개 질문</span>
+    <h2>GenRank 데이터에서 찾은 숨은 사실 4 — 공식 1위와 AI 1순위는 다르다</h2>
+    <p class="lede">'AI가 추천한 학원'은 하나가 아닙니다. GenRank 종합 순위 1위와, 실제 질문에 6개 AI가 1순위로 꼽은 브랜드가 어긋나는 곳을 원문 응답에서 세었습니다. 모든 수치는 질문 4개 × AI 6곳의 실제 응답(<code>entities</code>의 1순위)과 카테고리 언급 행렬에서 직접 계산했습니다.</p>
+  </div>
+  {wow_headline}
+  <div class="facts-grid">
+{facts_block}
+  </div>
+</section>
+
+<section class="wrap section" id="discovery-sec">
+  <div class="section-head">
+    <span class="kicker">이 서비스 아니면 알 수 없는 사실 · GenRank × 2027 공식 일정 × 내 하루 시간</span>
+    <h2>오늘의 발견 — AI 1순위 추천을 결제 전에 시간으로 검산하면</h2>
+  </div>
+  {discovery}
+</section>
+
+<section class="wrap section" id="ai-ranking">
+  <div class="section-head">
+    <span class="kicker">AI별 추천 순위 — 같은 카테고리에서도 AI마다 1순위 브랜드가 다르다</span>
+    <h2>AI 6곳의 카테고리별 최다 언급 브랜드 (측정 주 2026-12-20)</h2>
+    <p class="lede">각 칸은 그 AI의 응답(시험 시도) 중 해당 브랜드를 언급한 비율이 가장 높은 곳입니다. 브랜드 이름을 누르면 그 브랜드의 AI별 언급률 페이지로, AI 이름을 누르면 그 AI가 4개 카테고리에서 어떻게 추천했는지 볼 수 있습니다.</p>
+  </div>
+  {ai_table}
+  <p class="table-note">GenRank 카테고리 원문: <a href="{cat_url('services-education-certification')}" target="_blank" rel="noopener">공무원 및 자격증 학원 ↗</a> · <a href="{cat_url('services-education-language')}" target="_blank" rel="noopener">외국어학원 ↗</a> · <a href="{cat_url('software-education-languages')}" target="_blank" rel="noopener">언어 학습 앱 ↗</a> · <a href="{cat_url('software-education-coding')}" target="_blank" rel="noopener">코딩 부트캠프 ↗</a> · 질문 원문: <a href="{q_url('education-certification-best-general')}" target="_blank" rel="noopener">9급 공무원 학원 ↗</a> · <a href="{q_url('education-language-best-general')}" target="_blank" rel="noopener">스페인어·프랑스어 학원 ↗</a> · <a href="{q_url('education-languages-best-general')}" target="_blank" rel="noopener">토익 공부 앱 ↗</a> · <a href="{q_url('education-coding-best-general')}" target="_blank" rel="noopener">코딩 부트캠프 ↗</a></p>
+</section>
+
+<section class="wrap section" id="calendar-2027">
+  <div class="section-head">
+    <span class="kicker">보조 자료 · 원서접수 기간과 시험일을 한 장에</span>
+    <h2>2027 연간 일정표 펼쳐 보기</h2>
+    <p class="lede">판별 계산에 쓰는 2027 공식 일정(시험 9종·원서접수 45회차)을 1~12월 타임라인으로 확인하려면 펼치세요. 막대는 원서접수 기간, 점은 시험일, 회색 점은 합격 발표, 파란 점은 실기·면접입니다.</p>
+  </div>
+  <details class="timeline-details">
+    <summary>2027년 1~12월 원서접수 기간·시험일 타임라인 펼치기</summary>
+    {tl_chart(exams, TODAY)}
+  </details>
 </section>
 
 <section class="wrap section" id="method">
@@ -1132,12 +1172,23 @@ def render_index(edu, surfaces, exams, facts, events, sched):
         <li>교육 카테고리 4곳: 공무원 및 자격증 학원(231개 브랜드) · 외국어학원(278) · 언어 학습 앱(200) · 코딩 부트캠프(206).</li>
         <li>질문 4개의 실제 AI 응답 24개(질문 1개 × AI 6곳). 발췌는 원문에서 마크다운만 정리했고 지어낸 문장은 없습니다. 추천 브랜드·순위·인용 수·공식 1위는 API 값 그대로입니다.</li>
         <li>AI 6곳: GPT-6 Luna · 네이버 AI 브리핑 · Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · 구글 AI 요약 · 네이버 AI탭.</li>
-        <li>측정 주가 새로 나오면 <code>scripts/fetch_genrank.py</code> → <code>scripts/build_v8.py</code> 순서로 다시 그립니다(API 키는 환경변수로만).</li>
+        <li>수집 API 경로: <code>GET /api/v2/categories/{{key}}/rankings</code> · <code>/matrix</code> · <code>/questions</code> · <code>GET /api/v2/questions/{{slug}}/results</code> (인증: <code>Authorization: Bearer $GENRANK_API_KEY</code>, 환경변수에서만 읽음).</li>
+        <li>측정 주가 새로 나오면 <code>scripts/fetch_genrank.py</code> → <code>scripts/build.py</code> 순서로 다시 그립니다(API 키는 환경변수로만).</li>
       </ul>
       <h3>2027 시험 일정 출처 (확인일 2026-12-23)</h3>
       {src_table}
     </article>
   </div>
+  <article class="panel stability-panel" id="stability">
+    <h3>상태 처리·안정성 — 느린 응답 · API 오류 · 빈 결과 · 스냅샷 만료 안내</h3>
+    <p class="lede">브라우저는 페이지를 열 때 공개 스냅샷 메타 <code>data/week_meta.json</code>을 5초 타임아웃으로 확인합니다. GenRank API 호출은 빌드·주간 갱신 스크립트에서만 서버 쪽(환경변수 <code>GENRANK_API_KEY</code>)으로 일어나고 브라우저에는 키가 전달되지 않습니다. 네 상태 모두 실제 화면 캡처가 README 상단에 있습니다.</p>
+    <div class="stability-grid">
+      <div><b>느린 응답 — 5초 타임아웃</b><span><code>fetchWithTimeout("data/week_meta.json", 5000)</code>이 5초 안에 응답을 받지 못하면 “응답이 느립니다” 안내와 <b>재시도</b> 버튼을 보여 주고, 내장 스냅샷(측정 주 2026-12-20)으로 계속 계산합니다.</span></div>
+      <div><b>API 오류</b><span>HTTP 4xx·5xx 또는 네트워크 오류면 상태 코드와 함께 “스냅샷을 불러오지 못했습니다 — 내장 스냅샷으로 계속 계산” 안내와 <b>재시도</b> 버튼을 띄웁니다. 마지막 성공 스냅샷은 index.html 안에 들어 있어 화면이 비지 않습니다.</span></div>
+      <div><b>빈 결과</b><span>계산기의 검색·시험군 필터 결과가 0건이면 “조건에 맞는 시험이 없습니다” 안내와 <b>필터·검색 초기화</b> 버튼을 보여 줍니다.</span></div>
+      <div><b>스냅샷 만료 — 8일 경과</b><span>측정 주 시작일(2026-12-20)부터 <b>8일</b>이 지나면 상단에 “오래된 스냅샷” 경고 배너가 뜨고 마지막 수집(2026-12-19 UTC)·다음 갱신일(2026-12-27)을 안내합니다. 갱신은 <code>scripts/weekly-refresh.sh</code>가 수집→빌드→배포 순서로 실행하며, GitHub Actions 템플릿 <code>scripts/weekly-refresh.workflow.yml</code>을 함께 둡니다(현재 저장소 연결에 Actions 권한이 없어 수동·크론 실행).</span></div>
+    </div>
+  </article>
 </section>
 
 <section class="wrap section" id="index">
@@ -1159,7 +1210,7 @@ def render_index(edu, surfaces, exams, facts, events, sched):
 </main>
 """
 
-    script_data = f'<script type="application/json" id="v8-data">{app_json}</script>\n'
+    script_data = f'<script type="application/json" id="site-data">{app_json}</script>\n'
     tail = f"""{script_data}<script src="assets/app.js" defer></script>
 {footer(0)}
 </body>
@@ -1571,9 +1622,9 @@ def main():
             write(ROOT / "ics" / f"{e['slug']}.ics", exam_ics(e))
     write(ROOT / "ics" / "next-registrations.ics", next_ics(exams, TODAY))
 
-    # v8_data.json (검증·재현용 파생 데이터)
+    # site_data.json (검증·재현용 파생 데이터) + week_meta.json (브라우저가 읽는 공개 스냅샷 메타)
     out = {
-        "meta": {"generated_for": "GenRank 개발 트랙 0151 · v8", "week_start": jury["week_start"],
+        "meta": {"generated_for": "GenRank 개발 트랙 0151 · v9", "week_start": jury["week_start"],
                  "methodology_version": jury["methodology_version"], "generated_at": jury["generated_at"],
                  "as_of": TODAY.isoformat(), "source": "GenRank.com", "source_url": GR},
         "surfaces": surfaces,
@@ -1587,7 +1638,8 @@ def main():
         } for e in exams],
         "facts": facts,
     }
-    write(ROOT / "data" / "v8_data.json", json.dumps(out, ensure_ascii=False, indent=1))
+    write(ROOT / "data" / "site_data.json", json.dumps(out, ensure_ascii=False, indent=1))
+    write(ROOT / "data" / "week_meta.json", json.dumps(week_meta(jury), ensure_ascii=False, indent=1) + "\n")
 
     # sitemap.xml · robots.txt · .nojekyll
     urls = [f"{SITE}/"]
