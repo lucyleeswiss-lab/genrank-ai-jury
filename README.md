@@ -55,7 +55,7 @@ GET /api/v2/questions/{slug}/results
 | 항목 | 내용 |
 |---|---|
 | 측정 주 | GenRank.com 주간 인덱스 **매주 일요일 갱신** · 마지막 수집 **2026-12-26 UTC** · 측정 주 **2026-12-27** · 다음 갱신 **2027-01-03** |
-| 주간 자동 갱신 | **GitHub Actions `.github/workflows/weekly-refresh.yml`** — 매주 일요일 00:30 KST(토 15:30 UTC)에 `fetch_genrank.py save-prev`(직전 주 축약본) → 수집 → `build` → `build-duels` → `scripts/build.py` → `main`·`gh-pages` 푸시. API 키는 GitHub Secret `GENRANK_API_KEY`로만 참조(코드·문서에 미기재). 수동 실행: Actions 탭 `workflow_dispatch` |
+| 주간 자동 갱신 | 매주 일요일 00:30 KST(토 15:30 UTC)에 ① **주간 예약 실행**(`scripts/weekly-refresh.sh` — save-prev → 수집 → `build` → `scripts/build.py` → `main`·`gh-pages` 푸시) ② **GitHub Actions `.github/workflows/weekly-refresh.yml`** — 정의는 `scripts/weekly-refresh.workflow.yml`과 동일, API 키는 GitHub Secret `GENRANK_API_KEY`로만 참조(코드·문서에 미기재). 저장소 연결 토큰(GitHub App)에는 workflows 파일 쓰기 권한이 없어 `.github/workflows/` 파일만 저장소 소유자 1회 커밋으로 남아 있고, 그 전까지 ①이 같은 갱신을 수행합니다. 수동 실행: Actions 탭 `workflow_dispatch` 또는 `scripts/weekly-refresh.sh` |
 | 수동·로컬 갱신 | `scripts/weekly-refresh.sh` — 같은 순서(직전 주 저장 → 캐시 비움 → 수집 → 재빌드). 검증은 `python3 scripts/test_ui.py` |
 | 만료 기준 | 화면은 열릴 때 `data/week_meta.json`을 **5초 타임아웃**으로 확인하고, 측정 주 시작일로부터 **8일 이상 경과**하면 상단에 “오래된 스냅샷” 경고 배너·다음 갱신일을 표시. 2026-12-30 기준 3일 경과 → 정상 |
 
@@ -280,7 +280,7 @@ python3 scripts/fetch_genrank.py build
 python3 scripts/build.py
 ```
 
-또는 한 번에: `scripts/weekly-refresh.sh` (GitHub Actions는 `.github/workflows/weekly-refresh.yml` — 매주 일요일 00:30 KST).
+또는 한 번에: `scripts/weekly-refresh.sh` — 주간 예약 실행과 GitHub Actions(`.github/workflows/weekly-refresh.yml`, 정의 `scripts/weekly-refresh.workflow.yml`)이 매주 일요일 00:30 KST에 같은 순서로 실행합니다.
 
 - 요청 간 2.3초 간격(분당 약 26건, 대회 한도 30건/분 이내), 429/503은 `Retry-After`만큼 기다렸다가 재시도합니다.
 - 원본 응답은 `data/_cache/`에 캐시됩니다(`.gitignore` 포함, 저장소에 올리지 않음).
