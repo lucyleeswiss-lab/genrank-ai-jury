@@ -468,6 +468,60 @@ def cmd_build_duels(_args):
     print(f"built duels into {OUT}: duels={len(duels)} ok_responses={n_resp} week={duels[0]['week_start'] if duels else None}")
 
 
+# ---------------------------------------------------------------------------
+# v10 주간 변동 — 직전 측정 주의 축약본을 data/prev_week.json 으로 남긴다.
+# 새 측정 주를 수집해 jury_data.json 을 덮어쓰기 전에 호출해야 두 주를 비교할 수 있다.
+# ---------------------------------------------------------------------------
+PREV_OUT = ROOT / "data" / "prev_week.json"
+EDU_KEYS = {
+    "services-education-certification", "services-education-language",
+    "software-education-languages", "services-education-coding",
+}
+
+
+def cmd_save_prev(_args):
+    if not OUT.exists():
+        print("save-prev: no jury_data.json — skipped")
+        return
+    p = json.loads(OUT.read_text(encoding="utf-8"))
+    prev = {
+        "week_start": p.get("week_start"),
+        "methodology_version": p.get("methodology_version"),
+        "saved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "categories": {},
+        "duels": {},
+    }
+    for c in p.get("categories", []):
+        entry = {"rankings": [[r.get("slug"), r.get("name"), r.get("rank"), r.get("score")] for r in (c.get("rankings") or [])[:15]]}
+        if c.get("key") in EDU_KEYS and (c.get("matrix") or {}).get("rows"):
+            mrows = []
+            for row in c["matrix"]["rows"][:15]:
+                cells = row.get("cells") or {}
+                mrows.append([row.get("slug"), row.get("name"), row.get("rank"), row.get("total"),
+                              [[mid, (cell or {}).get("trials", 0), (cell or {}).get("mentions", 0)] for mid, cell in cells.items()]])
+            entry["matrix"] = mrows
+        prev["categories"][c["key"]] = entry
+    for d in p.get("duels", []):
+        resp = {}
+        for r in d.get("responses", []):
+            ents = r.get("entities") or []
+            top1 = next((e.get("name") for e in ents if e.get("rank") == 1), None)
+            if top1 is None and ents:
+                top1 = ents[0].get("name")
+            resp[r.get("model_id")] = {
+                "status": r.get("status"),
+                "top1": top1,
+                "top3": [e.get("name") for e in ents if (e.get("rank") or 99) <= 3][:3] or [e.get("name") for e in ents[:3]],
+                "citations_total": r.get("citations_total", 0),
+                "domains": r.get("citation_domains") or [],
+            }
+        prev["duels"][d.get("category_key")] = {
+            "slug": d.get("slug"), "text": d.get("text"), "official_top": d.get("official_top"), "responses": resp,
+        }
+    PREV_OUT.write_text(json.dumps(prev, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"save-prev: {PREV_OUT.name} week_start={prev['week_start']} categories={len(prev['categories'])} duels={len(prev['duels'])}")
+
+
 def _excerpt(text: str, limit: int = 180) -> str:
     t = (text or "")
     t = re.sub(r"\[강조 표시 (?:시작|끝)\]", " ", t)
@@ -503,6 +557,9 @@ def cmd_build(_args):
     for r in runs_raw.get("runs", []):
         if r.get("scope") == "national" and r.get("status") == "completed" and (r.get("language") in ("ko", None)):
             if latest_run is None or r["week_start"] > latest_run["week_start"]:
+                latest_run = r
+            elif r["week_start"] == latest_run["week_start"] and (r.get("questions_total") or 0) > (latest_run.get("questions_total") or 0):
+                # 같은 측정 주에 완료된 실행이 여러 개면 전체 문항을 돈 실행(가장 큰 questions_total)을 대표 수집으로 남긴다
                 latest_run = r
 
     out_cats = []
@@ -668,10 +725,12 @@ def main():
     pd.add_argument("--start", type=int, default=0)
     pd.add_argument("--count", type=int, default=30)
     sub.add_parser("build-duels")
+    sub.add_parser("save-prev")
     sub.add_parser("build")
     args = ap.parse_args()
     {"discover": cmd_discover, "fetch-cats": cmd_fetch_cats, "fetch-witness": cmd_fetch_witness,
-     "fetch-duels": cmd_fetch_duels, "build-duels": cmd_build_duels, "build": cmd_build}[args.cmd](args)
+     "fetch-duels": cmd_fetch_duels, "build-duels": cmd_build_duels, "save-prev": cmd_save_prev,
+     "build": cmd_build}[args.cmd](args)
 
 
 if __name__ == "__main__":

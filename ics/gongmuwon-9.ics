@@ -11,7 +11,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 시작
-DESCRIPTION:인사혁신처 · 원서접수 2027-01-25 ~ 2027-01-29 (09:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:인사혁신처 · 원서접수 2027-01-25 ~ 2027-01-29 (09:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -25,7 +25,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 원서접수 마감
-DESCRIPTION:마감 2027-01-29 09:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-01-29 09:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -39,7 +39,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 시험일 (필기)
-DESCRIPTION:9급 공무원 2027년 국가직 9급 · 2027-03-27\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:9급 공무원 2027년 국가직 9급 · 2027-03-27\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -53,7 +53,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:[접수 마감 전에] 9급 공무원 2027년 국가직 9급 합격 발표
-DESCRIPTION:9급 공무원 2027년 국가직 9급 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:9급 공무원 2027년 국가직 9급 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongmuwon-9/\n출처: 2027년도 국가공무원 공개경쟁채용시험 등 일정 공고(인사혁신처 공고 제2026-595호\, 2026-11-05) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D

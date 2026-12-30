@@ -11,7 +11,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 1회 원서접수 시작
-DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-01-18 ~ 2027-01-21 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-01-18 ~ 2027-01-21 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -25,7 +25,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 1회 원서접수 마감
-DESCRIPTION:마감 2027-01-21 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-01-21 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -39,7 +39,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270303
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 1회 시험일 (필기)
-DESCRIPTION:정보처리기사 2027년 1회 · 2027-02-12 ~ 2027-03-02\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:정보처리기사 2027년 1회 · 2027-02-12 ~ 2027-03-02\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -53,7 +53,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 1회 합격 발표
-DESCRIPTION:정보처리기사 2027년 1회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:정보처리기사 2027년 1회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -123,7 +123,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 2회 원서접수 시작
-DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-04-12 ~ 2027-04-15 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-04-12 ~ 2027-04-15 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -137,7 +137,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 2회 원서접수 마감
-DESCRIPTION:마감 2027-04-15 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-04-15 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -151,7 +151,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270527
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 2회 시험일 (필기)
-DESCRIPTION:정보처리기사 2027년 2회 · 2027-05-07 ~ 2027-05-26\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:정보처리기사 2027년 2회 · 2027-05-07 ~ 2027-05-26\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -165,7 +165,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270602
 DTEND;VALUE=DATE:20270603
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 2회 합격 발표
-DESCRIPTION:정보처리기사 2027년 2회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:정보처리기사 2027년 2회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -235,7 +235,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270720
 DTEND;VALUE=DATE:20270721
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 3회 원서접수 시작
-DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-07-20 ~ 2027-07-23 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-07-20 ~ 2027-07-23 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -249,7 +249,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 3회 원서접수 마감
-DESCRIPTION:마감 2027-07-23 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-07-23 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -263,7 +263,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270813
 DTEND;VALUE=DATE:20270902
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 3회 시험일 (필기)
-DESCRIPTION:정보처리기사 2027년 3회 · 2027-08-13 ~ 2027-09-01\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:정보처리기사 2027년 3회 · 2027-08-13 ~ 2027-09-01\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -277,7 +277,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270908
 DTEND;VALUE=DATE:20270909
 SUMMARY:[접수 마감 전에] 정보처리기사 2027년 3회 합격 발표
-DESCRIPTION:정보처리기사 2027년 3회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:정보처리기사 2027년 3회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/jeongbogisa/\n출처: 2027년도 국가기술자격검정 시행공고(공고 제2026-195호\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D

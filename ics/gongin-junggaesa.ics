@@ -11,7 +11,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 시작
-DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-08-02 ~ 2027-08-06 (09:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:한국산업인력공단 (Q-Net) · 원서접수 2027-08-02 ~ 2027-08-06 (09:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -25,7 +25,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
 SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 원서접수 마감
-DESCRIPTION:마감 2027-08-06 09:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-08-06 09:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -67,7 +67,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271031
 SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 시험일 (1·2차)
-DESCRIPTION:공인중개사 제38회 (1·2차 동시) · 2027-10-30\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:공인중개사 제38회 (1·2차 동시) · 2027-10-30\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -81,7 +81,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271201
 DTEND;VALUE=DATE:20271202
 SUMMARY:[접수 마감 전에] 공인중개사 제38회 (1·2차 동시) 합격 발표
-DESCRIPTION:공인중개사 제38회 (1·2차 동시) 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:공인중개사 제38회 (1·2차 동시) 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/gongin-junggaesa/\n출처: 2027년도 국가전문자격시험 시행일정 사전 재공고(한국산업인력공단 공고 제2026-192호\, 2026-12-08) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D

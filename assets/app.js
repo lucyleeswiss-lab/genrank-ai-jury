@@ -1,4 +1,4 @@
-/* 접수 마감 전에 — v9 계산기 (바닐라 JS, 같은 출처의 스냅샷 메타 data/week_meta.json만 확인)
+/* 접수 마감 전에 — v10 계산기 + 주간 변동 워치리스트 (바닐라 JS, 같은 출처의 스냅샷 메타 data/week_meta.json만 확인)
    데이터: index.html 안의 <script type="application/json" id="site-data">
    판별 규칙은 index.html·e/ 페이지에 적힌 것과 동일하게 계산합니다.
    상태 처리: 5초 타임아웃(fetchWithTimeout) · API/네트워크 오류 + 재시도 · 빈 결과 + 초기화 · 8일 경과 스냅샷 만료 배너 */
@@ -37,9 +37,9 @@
 
   if (!DATA) {
     var fb = document.getElementById("calcSummary");
-    if (fb) fb.textContent = "계산기 데이터를 읽지 못했습니다. 위의 정적 판별표(2026-12-23 기준)를 이용해 주세요.";
+    if (fb) fb.textContent = "계산기 데이터를 읽지 못했습니다. 위의 정적 판별표(" + (DATA.as_of || "") + " 기준)를 이용해 주세요.";
     var st0 = document.getElementById("dataStatus");
-    if (st0) { st0.hidden = false; st0.className = "data-status ds-error"; st0.dataset.state = "error"; st0.innerHTML = '<span class="ds-dot" aria-hidden="true"></span><div class="ds-body"><b class="ds-title">계산기 데이터를 읽지 못했습니다</b><span class="ds-detail">위의 정적 판별표(2026-12-23 기준)는 그대로 사용할 수 있습니다. 페이지를 새로 고쳐 다시 시도해 주세요.</span></div>'; }
+    if (st0) { st0.hidden = false; st0.className = "data-status ds-error"; st0.dataset.state = "error"; st0.innerHTML = '<span class="ds-dot" aria-hidden="true"></span><div class="ds-body"><b class="ds-title">계산기 데이터를 읽지 못했습니다</b><span class="ds-detail">위의 정적 판별표(" + (DATA.as_of || "") + " 기준)는 그대로 사용할 수 있습니다. 페이지를 새로 고쳐 다시 시도해 주세요.</span></div>'; }
     return;
   }
 
@@ -54,8 +54,17 @@
     group: "all",
     query: "",
     selected: null,
-    roundIdx: {}
+    roundIdx: {},
+    watch: []
   };
+  try {
+    var wq = (typeof URLSearchParams !== "undefined") ? new URLSearchParams(location.search).get("watch") : null;
+    if (wq) state.watch = wq.split(",").filter(function (sl) { return !!EXAM_BY_SLUG[sl]; });
+    else {
+      var wl = JSON.parse(localStorage.getItem("v10_watch") || "[]");
+      if (wl instanceof Array) state.watch = wl.filter(function (sl) { return !!EXAM_BY_SLUG[sl]; });
+    }
+  } catch (e) { state.watch = []; }
   try {
     var saved = parseFloat(localStorage.getItem("v9_hours"));
     if (!isNaN(saved) && saved >= 0.5 && saved <= 6) state.hours = saved;
@@ -104,6 +113,74 @@
 
   function badgeHtml(kind, text) { return '<span class="badge badge-' + kind + '">' + esc(text || BADGE_LABEL[kind]) + "</span>"; }
 
+  // ── 워치리스트 (localStorage + ?watch= 공유 링크)
+  function isWatched(slug) { return state.watch.indexOf(slug) !== -1; }
+  function saveWatch() {
+    try { localStorage.setItem("v10_watch", JSON.stringify(state.watch)); } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      if (state.watch.length) u.searchParams.set("watch", state.watch.join(",")); else u.searchParams.delete("watch");
+      history.replaceState(null, "", u.toString());
+    } catch (e) {}
+  }
+  function toggleWatch(slug) {
+    if (!EXAM_BY_SLUG[slug]) return;
+    var i = state.watch.indexOf(slug);
+    if (i === -1) state.watch.push(slug); else state.watch.splice(i, 1);
+    saveWatch();
+    renderTable(); renderWatch(); renderDetail();
+    toast(i === -1 ? "워치리스트에 저장했습니다 — 이번 주 변동을 여기에 모아 보여 줍니다" : "워치리스트에서 뺐습니다");
+  }
+
+  function weekChangesForExam(e) {
+    var out = [];
+    var W = DATA.weekly || {};
+    var catKey = (e.genrank && e.genrank.category_key) || "";
+    (W.ai_changes || []).forEach(function (c) { if (c.cat === catKey) out.push(c.model + ": " + (c.prev || "—") + " → " + c.cur); });
+    return out;
+  }
+  function prepWeekLine(p) {
+    var b = [];
+    if (p.prev_rank != null && p.prev_rank !== p.rank) b.push("순위 " + p.prev_rank + "→" + p.rank + " (" + (p.rank_delta > 0 ? "▲" : "▼") + Math.abs(p.rank_delta) + ")");
+    if (p.mention_delta) b.push("언급률 " + (p.mention_delta > 0 ? "+" : "") + p.mention_delta + "%p");
+    if (p.first_gained && p.first_gained.length) b.push("AI 1순위 획득: " + p.first_gained.join(", "));
+    if (p.first_lost && p.first_lost.length) b.push("AI 1순위 상실: " + p.first_lost.join(", "));
+    return b.length ? "이번 주 변동: " + b.join(" · ") : "이번 주 변동 없음";
+  }
+  function renderWatch() {
+    var panel = document.getElementById("watchPanel"), list = document.getElementById("watchList"), meta = document.getElementById("watchMeta"), empty = document.getElementById("watchEmpty");
+    if (!panel || !list) return;
+    panel.hidden = false;
+    var W = DATA.weekly || {};
+    var nextR = W.next_refresh || DATA.next_refresh;
+    var w = state.watch;
+    meta.textContent = w.length + "개 저장 · 다음 갱신 " + nextR + " (D-" + diffDays(nextR, state.today) + ") · 매주 일요일 새 변동 반영";
+    if (empty) empty.hidden = w.length > 0;
+    list.innerHTML = w.map(function (slug) {
+      var e = EXAM_BY_SLUG[slug]; if (!e) return "";
+      var idx = nextRoundIndex(e, state.today); var rnd = idx == null ? null : e.rounds[idx];
+      var j = judge(e, rnd, state.today, state.hours);
+      var chg = weekChangesForExam(e);
+      var prepBits = (e.prep || []).filter(function (p) { return (p.rank_delta || 0) !== 0 || (p.mention_delta || 0) !== 0 || (p.first_gained && p.first_gained.length) || (p.first_lost && p.first_lost.length); }).map(function (p) {
+        var b = [];
+        if (p.rank_delta) b.push((p.rank_delta > 0 ? "▲" : "▼") + Math.abs(p.rank_delta) + "위");
+        if (p.mention_delta) b.push("언급률 " + (p.mention_delta > 0 ? "+" : "") + p.mention_delta + "%p");
+        if (p.first_gained && p.first_gained.length) b.push("1순위 획득 " + p.first_gained.join(","));
+        if (p.first_lost && p.first_lost.length) b.push("1순위 상실 " + p.first_lost.join(","));
+        return esc(p.name) + " " + b.join(" ");
+      });
+      var chParts = [];
+      if (chg.length) chParts.push("AI 1순위 변경 " + chg.join(" / "));
+      if (prepBits.length) chParts.push(prepBits.join(" · "));
+      var chHtml = chParts.length ? '<span class="wi-chg">이번 주 변동 · ' + esc(chParts.join(" · ")) + '</span>' : '<span class="wi-chg flat">이번 주 변동 없음</span>';
+      return '<div class="watch-item">' +
+        '<div class="wi-main"><button type="button" class="watch-btn is-on" data-watch="' + slug + '" aria-pressed="true" aria-label="' + esc(e.short) + ' 워치리스트에서 빼기" title="빼기">★</button>' +
+        '<a class="wi-name" href="e/' + slug + '/"><b>' + esc(e.short) + '</b></a>' + badgeHtml(j.badge) +
+        '<span class="wi-when">' + (rnd ? '접수 마감 ' + fmtMD(rnd.reg_end) + ' ' + dday(j.regDays) + ' · 시험 ' + fmtMD(rnd.exam_date) + ' ' + dday(j.days) + ' · ' + j.avail + 'h/' + j.req + 'h' : '공고 전') + '</span>' +
+        '<button type="button" class="row-btn wi-open" data-pick="' + slug + '">상세</button></div>' + chHtml + '</div>';
+    }).join("");
+  }
+
   // ── 검색·필터 매칭 (빈 결과 상태까지)
   function matchesQuery(exam, q) {
     if (!q) return true;
@@ -148,7 +225,25 @@
 
   // ── 렌더: 계산기 표
   function renderTable() {
-    var tbody = document.getElementById("calcRows");
+    var watchList = document.getElementById("watchList");
+  if (watchList) watchList.addEventListener("click", function (ev) {
+    var wb = ev.target.closest ? ev.target.closest("[data-watch]") : null;
+    if (wb) { toggleWatch(wb.dataset.watch); return; }
+    var pk = ev.target.closest ? ev.target.closest("[data-pick]") : null;
+    if (pk) { state.selected = pk.dataset.pick; var ex2 = EXAM_BY_SLUG[state.selected]; if (ex2 && state.roundIdx[ex2.slug] == null) { var ni2 = nextRoundIndex(ex2, state.today); if (ni2 != null) state.roundIdx[ex2.slug] = ni2; } renderTable(); renderDetail(); }
+  });
+  var btnWatchShare = document.getElementById("btnWatchShare");
+  if (btnWatchShare) btnWatchShare.addEventListener("click", function () {
+    var u;
+    try { u = new URL(location.href); if (state.watch.length) u.searchParams.set("watch", state.watch.join(",")); else u.searchParams.delete("watch"); u.hash = ""; } catch (e) { u = { toString: function () { return location.href; } }; }
+    copyText(u.toString(), state.watch.length ? "워치리스트 링크를 복사했습니다 — 링크를 연 사람도 같은 워치리스트를 봅니다" : "워치리스트가 비어 있어 페이지 주소만 복사했습니다");
+  });
+  var btnWatchClear = document.getElementById("btnWatchClear");
+  if (btnWatchClear) btnWatchClear.addEventListener("click", function () {
+    state.watch = []; saveWatch(); renderTable(); renderWatch();
+    toast("워치리스트를 비웠습니다");
+  });
+  var tbody = document.getElementById("calcRows");
     if (!tbody) return;
     var rows = [];
     EXAMS.forEach(function (e) {
@@ -162,7 +257,7 @@
         return '<a class="prep-item" href="b/' + p.category_key + "/" + encPath(p.slug) + '/"><b>' + esc(p.name) + "</b><span>#" + p.rank + " · " + p.score.toFixed(1) + "점</span></a>";
       }).join("");
       if (!rnd) {
-        rows.push('<tr data-exam="' + e.slug + '" class="' + (selected ? "is-selected" : "") + '"><td class="t-exam"><a class="exam-link" href="e/' + e.slug + '/"><b>' + esc(e.short) + '</b></a><span class="grp">' + esc(e.group) + '</span></td><td class="t-round"><span class="sub">공고 전</span></td><td class="t-deadline"><span class="sub">2026년 참고: 4/1~4/19</span></td><td class="t-examdate"><span class="sub">2026년 참고: 7/5 · 12/6</span></td><td class="t-budget"><span class="sub">공고 후 계산</span></td><td class="t-judge">' + badgeHtml("pre") + '</td><td class="t-prep">' + prep + '</td><td><button type="button" class="row-btn" data-pick="' + e.slug + '">상세</button></td></tr>');
+        rows.push('<tr data-exam="' + e.slug + '" class="' + (selected ? "is-selected" : "") + '"><td class="t-exam"><a class="exam-link" href="e/' + e.slug + '/"><b>' + esc(e.short) + '</b></a><span class="grp">' + esc(e.group) + '</span></td><td class="t-round"><span class="sub">공고 전</span></td><td class="t-deadline"><span class="sub">2026년 참고: 4/1~4/19</span></td><td class="t-examdate"><span class="sub">2026년 참고: 7/5 · 12/6</span></td><td class="t-budget"><span class="sub">공고 후 계산</span></td><td class="t-judge">' + badgeHtml("pre") + '</td><td class="t-prep">' + prep + '</td><td class="t-act"><button type="button" class="watch-btn' + (isWatched(e.slug) ? ' is-on' : '') + '" data-watch="' + e.slug + '" aria-pressed="' + isWatched(e.slug) + '" aria-label="' + esc(e.short) + ' 워치리스트에 저장" title="워치리스트에 저장">' + (isWatched(e.slug) ? '★' : '☆') + '</button><button type="button" class="row-btn" data-pick="' + e.slug + '">상세</button></td></tr>');
         return;
       }
       var ratioW = Math.min(100, Math.round((j.ratio || 0) * 100));
@@ -176,7 +271,7 @@
         '<td class="t-budget"><span class="num"><b>' + j.avail + "h</b> / " + j.req + 'h</span><span class="meter"><i style="width:' + ratioW + '%"></i></span><span class="sub">' + Math.round(j.ratio * 100) + "%</span></td>" +
         '<td class="t-judge">' + badgeHtml(j.badge) + '<span class="sub">' + esc(j.reason) + "</span></td>" +
         '<td class="t-prep">' + prep + "</td>" +
-        '<td><button type="button" class="row-btn" data-pick="' + e.slug + '">상세</button></td></tr>');
+        '<td class="t-act"><button type="button" class="watch-btn' + (isWatched(e.slug) ? ' is-on' : '') + '" data-watch="' + e.slug + '" aria-pressed="' + isWatched(e.slug) + '" aria-label="' + esc(e.short) + ' 워치리스트에 저장" title="워치리스트에 저장">' + (isWatched(e.slug) ? '★' : '☆') + '</button><button type="button" class="row-btn" data-pick="' + e.slug + '">상세</button></td></tr>');
     });
     if (!rows.length) renderEmptyState(tbody);
     else tbody.innerHTML = rows.join("");
@@ -256,6 +351,7 @@
     var prepHtml = (e.prep || []).map(function (p) {
       return '<li><a href="b/' + p.category_key + "/" + encPath(p.slug) + '/"><b>' + esc(p.name) + "</b></a>" +
         '<span class="prep-meta">GenRank #' + p.rank + " · " + p.score.toFixed(1) + "점 · 언급률 " + p.pct + "% · AI 1순위 " + p.ai_first + "/6</span>" +
+        '<span class="prep-week">' + esc(prepWeekLine(p)) + "</span>" +
         '<p class="prep-note">' + esc(p.verified) + "</p>" +
         '<div><a href="' + esc(grE(p.slug)) + '" target="_blank" rel="noopener">GenRank 브랜드 ↗</a> · <a href="' + GR_ENC + "/c/" + p.category_key + '" target="_blank" rel="noopener">카테고리 ↗</a> · <a href="c/' + p.category_key + '/">순위표</a></div></li>';
     }).join("") || '<li><span class="sub">연결된 준비처가 없습니다.</span></li>';
@@ -303,11 +399,12 @@
           (rnd ? '<button type="button" class="btn btn-primary" id="btnIcs">선택 회차 .ics 내려받기</button>' : '<button type="button" class="btn btn-primary" id="btnIcs" disabled>공고 후 .ics 제공</button>') +
           '<a class="btn btn-ghost" href="e/' + e.slug + '/">시험 페이지 열기</a>' +
           (rnd ? '<a class="btn btn-ghost" href="ics/' + e.slug + '.ics" download>전 회차 .ics</a>' : "") +
+          '<button type="button" class="btn btn-ghost" id="btnWatch">' + (isWatched(e.slug) ? "★ 워치리스트에서 빼기" : "☆ 워치리스트에 저장") + "</button>" +
         "</div>" +
         '<div class="panel-mini"><h4>주차별 공부 체크리스트 <span class="sub" style="display:inline">오늘부터 시험일까지 · 하루 ' + Number(state.hours).toFixed(1) + "시간 기준</span></h4><ol class=\"checklist\" id=\"checklist\">" + checklist.map(function (c) { return '<li><span class="wk">' + esc(c.wk) + "</span><span>" + esc(c.text) + "</span></li>"; }).join("") + '</ol><button type="button" class="btn btn-ghost btn-small" id="btnCopyChecklist">체크리스트 복사</button></div>' +
         '<div class="panel-mini"><h4>결제 전 체크 질문 3개</h4><ol class="step-list" id="checkQuestions">' + questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + '</ol><button type="button" class="btn btn-ghost btn-small" id="btnCopyQuestions">질문 3개 복사</button></div>' +
       "</div>" +
-      '<aside class="detail-side"><h4>AI 추천 준비처 <span class="sub">GenRank 측정 주 2026-12-20</span></h4><ul class="prep-list">' + prepHtml + "</ul>" +
+      '<aside class="detail-side"><h4>AI 추천 준비처 <span class="sub">GenRank 측정 주 ' + (DATA.week_start || "") + '</span></h4><ul class="prep-list">' + prepHtml + "</ul>" +
         '<div class="side-links">' +
           (qSlug ? '<a href="q/' + qSlug + '/">질문 “' + esc(examDuelText(qSlug)) + '” 6개 AI 응답 ＞</a>' : "") +
           (catKey ? '<a href="c/' + catKey + '/">카테고리 순위·AI별 언급률 ＞</a>' : "") +
@@ -333,6 +430,8 @@
     if (cc) cc.addEventListener("click", function () { copyText(panel.dataset.checklist, "체크리스트를 복사했습니다"); });
     var cq = document.getElementById("btnCopyQuestions");
     if (cq) cq.addEventListener("click", function () { copyText(panel.dataset.questions, "질문 3개를 복사했습니다"); });
+    var wb = document.getElementById("btnWatch");
+    if (wb) wb.addEventListener("click", function () { toggleWatch(e.slug); });
 
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -351,6 +450,7 @@
   function renderAll() {
     renderSummary();
     renderTable();
+    renderWatch();
     renderDetail();
     var out = document.getElementById("hoursOut");
     if (out) out.textContent = Number(state.hours).toFixed(1);
@@ -411,15 +511,15 @@
   function icsEvent(e, uid, start, summary, desc, days, opaque) {
     days = days || 1;
     var end = days > 1 ? addDays(start, days).replace(/-/g, "") : icsNext(start);
-    return ["BEGIN:VEVENT", "UID:" + uid + "@genrank-ai-jury", "DTSTAMP:20261223T000000Z", "DTSTART;VALUE=DATE:" + icsDate(start), "DTEND;VALUE=DATE:" + end,
+    return ["BEGIN:VEVENT", "UID:" + uid + "@genrank-ai-jury", "DTSTAMP:" + String(DATA.as_of || "").replace(/-/g, "") + "T000000Z", "DTSTART;VALUE=DATE:" + icsDate(start), "DTEND;VALUE=DATE:" + end,
       "SUMMARY:" + icsEsc(summary), "DESCRIPTION:" + icsEsc(desc), "TRANSP:" + (opaque ? "OPAQUE" : "TRANSPARENT"),
       "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(summary), "END:VALARM", "END:VEVENT"].join("\r\n");
   }
   function buildRoundIcs(e, rnd) {
-    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//genrank-ai-jury//v9//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + icsEsc("접수 마감 전에 · " + e.name + " " + rnd.label), "X-WR-TIMEZONE:Asia/Seoul"];
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//genrank-ai-jury//v10//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + icsEsc("접수 마감 전에 · " + e.name + " " + rnd.label), "X-WR-TIMEZONE:Asia/Seoul"];
     var lab = e.name + " " + rnd.label;
     var link = DATA.site + "/e/" + e.slug + "/";
-    var src = "출처: " + e.source_name + " · 확인일 " + e.checked_at + " · GenRank.com(측정 주 2026-12-20)";
+    var src = "출처: " + e.source_name + " · 확인일 " + e.checked_at + " · GenRank.com(측정 주 " + (DATA.week_start || "") + ")";
     L.push(icsEvent(e, e.slug + "-r-start", rnd.reg_start, "[접수 마감 전에] " + lab + " 원서접수 시작", e.issuer + " · 원서접수 " + rnd.reg_start + " ~ " + rnd.reg_end + " (" + (rnd.reg_time || "") + ")\n" + link + "\n" + src));
     L.push(icsEvent(e, e.slug + "-r-end", rnd.reg_end, "[접수 마감 전에] " + lab + " 원서접수 마감", "마감 " + rnd.reg_end + " " + (rnd.reg_time || "") + " — 이 날을 놓치면 다음 회차로 넘어갑니다.\n" + link + "\n" + src));
     if (rnd.alt_reg_end) {
@@ -514,11 +614,11 @@
         var age = diffDays(state.today, ws);
         var nextRefresh = meta && meta.next_refresh ? meta.next_refresh : DATA.next_refresh;
         if (age >= STALE_AFTER_DAYS) {
-          setDataStatus("stale", "오래된 스냅샷 — 측정 주 " + ws + " (오늘로부터 " + age + "일 경과 · 만료 기준 " + STALE_AFTER_DAYS + "일)", "마지막 수집 2026-12-19 UTC · 다음 갱신 " + nextRefresh + " · 화면은 내장 스냅샷으로 계속 계산합니다.", { retry: true });
+          setDataStatus("stale", "오래된 스냅샷 — 측정 주 " + ws + " (오늘로부터 " + age + "일 경과 · 만료 기준 " + STALE_AFTER_DAYS + "일)", "마지막 수집 " + String(DATA.collection_completed_utc || "").slice(0, 10) + " UTC · 다음 갱신 " + nextRefresh + " · 화면은 내장 스냅샷으로 계속 계산합니다.", { retry: true });
         } else if (meta && meta.week_start && meta.week_start !== DATA.week_start) {
           setDataStatus("stale", "새 측정 주 데이터가 있습니다 — " + meta.week_start, "내장 스냅샷은 " + DATA.week_start + "입니다. 새로 고침하면 최신 스냅샷으로 계산합니다.", { reload: true });
         } else {
-          setDataStatus("ok", "최신 스냅샷 확인됨 · 측정 주 " + ws + " · 오늘로부터 " + age + "일 경과", "출처 GenRank.com API v2 · 마지막 수집 2026-12-19 UTC · 다음 갱신 " + nextRefresh + " · 만료 기준 " + STALE_AFTER_DAYS + "일");
+          setDataStatus("ok", "최신 스냅샷 확인됨 · 측정 주 " + ws + " · 오늘로부터 " + age + "일 경과", "출처 GenRank.com API v2 · 마지막 수집 " + String(DATA.collection_completed_utc || "").slice(0, 10) + " UTC · 다음 갱신 " + nextRefresh + " · 만료 기준 " + STALE_AFTER_DAYS + "일");
         }
       })
       .catch(function (err) {
@@ -569,6 +669,8 @@
   var tbody = document.getElementById("calcRows");
   if (tbody) tbody.addEventListener("click", function (ev) {
     if (ev.target.closest && ev.target.closest("[data-reset-filters]")) { resetFilters(); return; }
+    var wb0 = ev.target.closest ? ev.target.closest("[data-watch]") : null;
+    if (wb0) { toggleWatch(wb0.dataset.watch); return; }
     var tr = ev.target.closest ? ev.target.closest("tr[data-exam]") : null;
     if (!tr) return;
     if (ev.target.closest && ev.target.closest("a")) return; // 시험 페이지·준비처 링크는 그대로 따라간다

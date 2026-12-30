@@ -11,7 +11,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 원서접수 시작
-DESCRIPTION:대한상공회의소 자격평가사업단 · 원서접수 2027-01-04 ~ 2027-01-04 (접수 개시 01-04 · 시험일 4일 전 마감)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:대한상공회의소 자격평가사업단 · 원서접수 2027-01-04 ~ 2027-01-04 (접수 개시 01-04 · 시험일 4일 전 마감)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -25,7 +25,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 원서접수 마감
-DESCRIPTION:마감 2027-01-04 접수 개시 01-04 · 시험일 4일 전 마감 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-01-04 접수 개시 01-04 · 시험일 4일 전 마감 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -39,7 +39,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:[접수 마감 전에] 컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) 시험일 (필기)
-DESCRIPTION:컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) · 2027-01-08\n상시검정 — 01-04 접수 개시\, 첫 시험 01-08(금). 이후 원하는 개설일을 골라 응시(시험일 4일 전 마감).\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:컴퓨터활용능력 1급 상시 첫 시험 (2027-01-08) · 2027-01-08\n상시검정 — 01-04 접수 개시\, 첫 시험 01-08(금). 이후 원하는 개설일을 골라 응시(시험일 4일 전 마감).\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/computer-1/\n출처: 2027년 상시 자격시험 시작일정 안내(대한상공회의소\, 2026-11-25) · 2027년 자격검정 시행일정(2026-12-01) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D

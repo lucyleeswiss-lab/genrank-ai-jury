@@ -11,7 +11,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제64회 원서접수 시작
-DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-02-01 ~ 2027-02-05 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-02-01 ~ 2027-02-05 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -25,7 +25,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제64회 원서접수 마감
-DESCRIPTION:마감 2027-02-05 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-02-05 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -39,7 +39,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제64회 시험일 (시험)
-DESCRIPTION:SQLD (SQL 개발자) 제64회 · 2027-03-13\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:SQLD (SQL 개발자) 제64회 · 2027-03-13\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -53,7 +53,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제64회 합격 발표
-DESCRIPTION:SQLD (SQL 개발자) 제64회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:SQLD (SQL 개발자) 제64회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -67,7 +67,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제65회 원서접수 시작
-DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-04-26 ~ 2027-04-30 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-04-26 ~ 2027-04-30 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -81,7 +81,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제65회 원서접수 마감
-DESCRIPTION:마감 2027-04-30 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-04-30 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -95,7 +95,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제65회 시험일 (시험)
-DESCRIPTION:SQLD (SQL 개발자) 제65회 · 2027-05-29\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:SQLD (SQL 개발자) 제65회 · 2027-05-29\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -109,7 +109,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제65회 합격 발표
-DESCRIPTION:SQLD (SQL 개발자) 제65회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:SQLD (SQL 개발자) 제65회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -123,7 +123,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제66회 원서접수 시작
-DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-07-26 ~ 2027-07-30 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-07-26 ~ 2027-07-30 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -137,7 +137,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270730
 DTEND;VALUE=DATE:20270731
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제66회 원서접수 마감
-DESCRIPTION:마감 2027-07-30 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-07-30 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -151,7 +151,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제66회 시험일 (시험)
-DESCRIPTION:SQLD (SQL 개발자) 제66회 · 2027-08-28\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:SQLD (SQL 개발자) 제66회 · 2027-08-28\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -165,7 +165,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제66회 합격 발표
-DESCRIPTION:SQLD (SQL 개발자) 제66회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:SQLD (SQL 개발자) 제66회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -179,7 +179,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271012
 DTEND;VALUE=DATE:20271013
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제67회 원서접수 시작
-DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-10-12 ~ 2027-10-18 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:한국데이터산업진흥원 (데이터자격검정) · 원서접수 2027-10-12 ~ 2027-10-18 (10:00~18:00)\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -193,7 +193,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271018
 DTEND;VALUE=DATE:20271019
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제67회 원서접수 마감
-DESCRIPTION:마감 2027-10-18 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:마감 2027-10-18 10:00~18:00 — 이 날을 놓치면 다음 회차로 넘어갑니다.\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -207,7 +207,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제67회 시험일 (시험)
-DESCRIPTION:SQLD (SQL 개발자) 제67회 · 2027-11-14\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:SQLD (SQL 개발자) 제67회 · 2027-11-14\n\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:OPAQUE
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -221,7 +221,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271210
 DTEND;VALUE=DATE:20271211
 SUMMARY:[접수 마감 전에] SQLD (SQL 개발자) 제67회 합격 발표
-DESCRIPTION:SQLD (SQL 개발자) 제67회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-20)
+DESCRIPTION:SQLD (SQL 개발자) 제67회 결과 발표일\nhttps://lucyleeswiss-lab.github.io/genrank-ai-jury/e/sqld/\n출처: 2027년도 데이터자격검정 시행 공고(한국데이터산업진흥원\, 2026-11-27) · 확인일 2026-12-23 · GenRank.com(측정 주 2026-12-27)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P1D
